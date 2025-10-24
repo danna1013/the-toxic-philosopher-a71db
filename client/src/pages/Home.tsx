@@ -31,6 +31,15 @@ export default function Home() {
               <span className="absolute bottom-0 left-0 w-0 h-px bg-black group-hover:w-full transition-all duration-300"></span>
             </a>
             <a 
+              href="https://nops.woa.com/pigeon/v1/tools/add_chat?chatId=ww235627801068712&msgContent=hi，欢迎加入“毒舌哲学家”建议反馈群～%20" 
+              target="_blank" 
+              rel="noopener noreferrer"
+              className="relative text-sm text-gray-600 hover:text-black transition-colors group"
+            >
+              意见反馈 ↗
+              <span className="absolute bottom-0 left-0 w-0 h-px bg-black group-hover:w-full transition-all duration-300"></span>
+            </a>
+            <a 
               href="https://teko.woa.com/event/ai-agent/246" 
               target="_blank" 
               rel="noopener noreferrer"
