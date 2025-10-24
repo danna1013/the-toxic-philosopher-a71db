@@ -1,9 +1,15 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { useLocation } from "wouter";
 
 export default function Home() {
   const [isExploding, setIsExploding] = useState(false);
   const [, setLocation] = useLocation();
+  const [isLoaded, setIsLoaded] = useState(false);
+
+  useEffect(() => {
+    // 页面加载动画
+    setTimeout(() => setIsLoaded(true), 100);
+  }, []);
 
   const handleLogoClick = () => {
     setIsExploding(true);
@@ -13,12 +19,15 @@ export default function Home() {
   };
 
   return (
-    <div className="min-h-screen bg-white flex flex-col relative overflow-hidden">
+    <div className={`min-h-screen bg-white flex flex-col relative overflow-hidden transition-opacity duration-1000 ${isLoaded ? 'opacity-100' : 'opacity-0'}`}>
       {/* 导航栏 */}
-      <nav className="fixed top-0 left-0 right-0 z-50 bg-white/80 backdrop-blur-sm">
-        <div className="px-8 py-4 flex items-center justify-between">
-          {/* 左侧品牌名 */}
-          <div className="text-sm font-medium tracking-wider">THE TOXIC PHILOSOPHER</div>
+      <nav className="fixed top-0 left-0 right-0 z-50 bg-white/90 backdrop-blur-sm">
+        <div className="px-8 py-5 flex items-center justify-between">
+          {/* 左侧品牌名 - 中英文组合 */}
+          <div className="flex flex-col gap-0.5">
+            <div className="text-lg font-bold tracking-wide">毒舌哲学家</div>
+            <div className="text-[10px] font-medium tracking-[0.2em] text-gray-500">THE TOXIC PHILOSOPHER</div>
+          </div>
           
           {/* 右侧导航 */}
           <div className="flex items-center gap-8">
@@ -52,68 +61,55 @@ export default function Home() {
         </div>
       </nav>
 
-      {/* 背景纹理和几何图案组合 */}
+      {/* 分层背景设计 */}
       <div className="absolute inset-0 pointer-events-none">
-        {/* 网格纹理背景 */}
-        <div className="absolute inset-0 opacity-[0.03]" style={{
+        {/* 第一层: 极浅网格纹理 */}
+        <div className="absolute inset-0 opacity-[0.02]" style={{
           backgroundImage: 'linear-gradient(0deg, transparent 24%, rgba(0, 0, 0, .05) 25%, rgba(0, 0, 0, .05) 26%, transparent 27%, transparent 74%, rgba(0, 0, 0, .05) 75%, rgba(0, 0, 0, .05) 76%, transparent 77%, transparent), linear-gradient(90deg, transparent 24%, rgba(0, 0, 0, .05) 25%, rgba(0, 0, 0, .05) 26%, transparent 27%, transparent 74%, rgba(0, 0, 0, .05) 75%, rgba(0, 0, 0, .05) 76%, transparent 77%, transparent)',
-          backgroundSize: '50px 50px'
+          backgroundSize: '60px 60px'
         }}></div>
         
-        {/* 几何图案层 */}
+        {/* 第二层: 大型几何图案 (远景) */}
+        <div className="absolute inset-0 opacity-[0.04]">
+          <div className="absolute top-[10%] left-[8%] w-40 h-40 border border-black rounded-full animate-float-slow"></div>
+          <div className="absolute top-[15%] right-[12%] w-32 h-32 border border-black rotate-12 animate-rotate-slow"></div>
+          <div className="absolute bottom-[20%] left-[10%] w-48 h-48 border border-black rounded-full animate-float-slower"></div>
+          <div className="absolute bottom-[15%] right-[8%] w-36 h-36 border border-black rotate-45 animate-rotate-slower"></div>
+          <div className="absolute top-[40%] right-[35%] w-44 h-44 border border-black rounded-full animate-float-slow"></div>
+          <div className="absolute bottom-[45%] left-[15%] w-38 h-38 border border-black rotate-[25deg] animate-rotate-slow"></div>
+        </div>
+        
+        {/* 第三层: 中型几何图案 (中景) */}
         <div className="absolute inset-0 opacity-[0.06]">
-        {/* 随机散落的圆形 */}
-        <div className="absolute top-[8%] left-[12%] w-24 h-24 border border-black rounded-full"></div>
-        <div className="absolute top-[15%] right-[18%] w-16 h-16 border-2 border-black rounded-full"></div>
-        <div className="absolute bottom-[25%] left-[8%] w-32 h-32 border border-black rounded-full"></div>
-        <div className="absolute bottom-[12%] right-[15%] w-20 h-20 border border-black rounded-full"></div>
-        <div className="absolute top-[45%] left-[25%] w-12 h-12 border border-black rounded-full"></div>
-        <div className="absolute top-[60%] right-[30%] w-28 h-28 border border-black rounded-full"></div>
+          <div className="absolute top-[25%] left-[20%] w-24 h-24 border border-black rounded-full animate-float"></div>
+          <div className="absolute top-[35%] right-[18%] w-20 h-20 border border-black rotate-[18deg] animate-rotate"></div>
+          <div className="absolute bottom-[30%] left-[25%] w-28 h-28 border border-black rounded-full animate-float-slow"></div>
+          <div className="absolute bottom-[40%] right-[22%] w-22 h-22 border border-black rotate-[-22deg] animate-rotate-slow"></div>
+          <div className="absolute top-[55%] left-[35%] w-26 h-26 border border-black rounded-full animate-float"></div>
+          <div className="absolute top-[48%] right-[28%] w-24 h-24 border border-black rotate-[32deg] animate-rotate"></div>
+          
+          {/* 三角形 */}
+          <div className="absolute top-[30%] right-[40%] w-0 h-0 border-l-[20px] border-l-transparent border-r-[20px] border-r-transparent border-b-[35px] border-b-black rotate-[35deg] animate-float-slow"></div>
+          <div className="absolute bottom-[35%] left-[40%] w-0 h-0 border-l-[18px] border-l-transparent border-r-[18px] border-r-transparent border-b-[31px] border-b-black rotate-[-20deg] animate-float"></div>
+        </div>
         
-        {/* 随机散落的方形 */}
-        <div className="absolute top-[22%] left-[35%] w-20 h-20 border border-black rotate-12"></div>
-        <div className="absolute top-[38%] right-[12%] w-24 h-24 border-2 border-black rotate-[-15deg]"></div>
-        <div className="absolute bottom-[35%] left-[45%] w-16 h-16 border border-black rotate-45"></div>
-        <div className="absolute bottom-[18%] right-[40%] w-18 h-18 border border-black rotate-[25deg]"></div>
-        <div className="absolute top-[70%] left-[15%] w-14 h-14 border border-black rotate-[-8deg]"></div>
-        
-        {/* 随机散落的三角形 */}
-        <div className="absolute top-[28%] right-[25%] w-0 h-0 border-l-[14px] border-l-transparent border-r-[14px] border-r-transparent border-b-[24px] border-b-black rotate-[35deg]"></div>
-        <div className="absolute bottom-[40%] right-[8%] w-0 h-0 border-l-[18px] border-l-transparent border-r-[18px] border-r-transparent border-b-[31px] border-b-black rotate-[-20deg]"></div>
-        <div className="absolute top-[52%] left-[38%] w-0 h-0 border-l-[12px] border-l-transparent border-r-[12px] border-r-transparent border-b-[21px] border-b-black rotate-[15deg]"></div>
-        
-        {/* 随机散落的小点 */}
-        <div className="absolute top-[18%] left-[28%] w-2 h-2 bg-black rounded-full"></div>
-        <div className="absolute top-[42%] right-[22%] w-3 h-3 bg-black rounded-full"></div>
-        <div className="absolute bottom-[28%] left-[32%] w-2 h-2 bg-black rounded-full"></div>
-        <div className="absolute bottom-[45%] right-[35%] w-3 h-3 bg-black rounded-full"></div>
-        <div className="absolute top-[65%] left-[48%] w-2 h-2 bg-black rounded-full"></div>
-        <div className="absolute top-[35%] left-[18%] w-2 h-2 bg-black rounded-full"></div>
-        <div className="absolute bottom-[55%] right-[12%] w-2 h-2 bg-black rounded-full"></div>
-        <div className="absolute top-[48%] left-[52%] w-2 h-2 bg-black rounded-full"></div>
-        <div className="absolute bottom-[38%] left-[22%] w-2 h-2 bg-black rounded-full"></div>
-        
-        {/* 随机散落的线条 */}
-        <div className="absolute top-[25%] left-[42%] w-16 h-px bg-black rotate-[25deg]"></div>
-        <div className="absolute bottom-[32%] right-[28%] w-20 h-px bg-black rotate-[-35deg]"></div>
-        <div className="absolute top-[55%] right-[45%] w-12 h-px bg-black rotate-[15deg]"></div>
-        <div className="absolute top-[32%] right-[18%] w-14 h-px bg-black rotate-[45deg]"></div>
-        <div className="absolute bottom-[48%] left-[28%] w-18 h-px bg-black rotate-[-25deg]"></div>
-        <div className="absolute top-[62%] left-[38%] w-16 h-px bg-black rotate-[35deg]"></div>
-        
-        {/* 更多圆形 */}
-        <div className="absolute top-[35%] right-[38%] w-20 h-20 border border-black rounded-full"></div>
-        <div className="absolute bottom-[52%] left-[18%] w-18 h-18 border border-black rounded-full"></div>
-        <div className="absolute top-[58%] right-[22%] w-22 h-22 border border-black rounded-full"></div>
-        
-        {/* 更多方形 */}
-        <div className="absolute top-[48%] left-[12%] w-16 h-16 border border-black rotate-[18deg]"></div>
-        <div className="absolute bottom-[42%] right-[32%] w-20 h-20 border border-black rotate-[-22deg]"></div>
-        <div className="absolute top-[25%] left-[48%] w-14 h-14 border border-black rotate-[32deg]"></div>
-        
-        {/* 更多三角形 */}
-        <div className="absolute bottom-[58%] left-[42%] w-0 h-0 border-l-[16px] border-l-transparent border-r-[16px] border-r-transparent border-b-[28px] border-b-black rotate-[42deg]"></div>
-        <div className="absolute top-[38%] right-[48%] w-0 h-0 border-l-[14px] border-l-transparent border-r-[14px] border-r-transparent border-b-[24px] border-b-black rotate-[-28deg]"></div>
+        {/* 第四层: 小型装饰 (近景) */}
+        <div className="absolute inset-0 opacity-[0.08]">
+          {/* 小圆点 */}
+          <div className="absolute top-[18%] left-[28%] w-3 h-3 bg-black rounded-full animate-pulse-subtle"></div>
+          <div className="absolute top-[42%] right-[32%] w-4 h-4 bg-black rounded-full animate-pulse-subtle" style={{animationDelay: '0.5s'}}></div>
+          <div className="absolute bottom-[28%] left-[42%] w-3 h-3 bg-black rounded-full animate-pulse-subtle" style={{animationDelay: '1s'}}></div>
+          <div className="absolute bottom-[45%] right-[45%] w-4 h-4 bg-black rounded-full animate-pulse-subtle" style={{animationDelay: '1.5s'}}></div>
+          <div className="absolute top-[65%] left-[18%] w-3 h-3 bg-black rounded-full animate-pulse-subtle" style={{animationDelay: '2s'}}></div>
+          
+          {/* 小线条 */}
+          <div className="absolute top-[22%] left-[45%] w-20 h-px bg-black rotate-[25deg]"></div>
+          <div className="absolute bottom-[38%] right-[38%] w-24 h-px bg-black rotate-[-35deg]"></div>
+          <div className="absolute top-[58%] right-[15%] w-16 h-px bg-black rotate-[15deg]"></div>
+          
+          {/* 小方形 */}
+          <div className="absolute top-[50%] left-[15%] w-12 h-12 border border-black rotate-[15deg] animate-rotate-slow"></div>
+          <div className="absolute bottom-[50%] right-[20%] w-14 h-14 border border-black rotate-[-18deg] animate-rotate"></div>
         </div>
       </div>
 
@@ -161,34 +157,34 @@ export default function Home() {
           isExploding ? "opacity-0" : "opacity-100"
         }`}
       >
-        {/* 主标题区域 */}
-        <div className="text-center mb-12 md:mb-16 lg:mb-20 max-w-6xl">
+        {/* 主标题区域 - 添加渐入动画 */}
+        <div className="text-center mb-12 md:mb-16 lg:mb-20 max-w-6xl animate-fade-in-up">
           <h1 className="text-5xl md:text-6xl lg:text-7xl xl:text-8xl font-bold text-black tracking-tight leading-[1.1] mb-4 md:mb-6">
             真相往往不太礼貌
           </h1>
           
-          <h2 className="text-3xl md:text-4xl lg:text-5xl xl:text-6xl font-light text-gray-600 tracking-tight leading-[1.2]">
+          <h2 className="text-3xl md:text-4xl lg:text-5xl xl:text-6xl font-light text-gray-600 tracking-tight leading-[1.2] animate-fade-in-up" style={{animationDelay: '0.2s'}}>
             但总比谎言有用
           </h2>
         </div>
 
         {/* 副标题 - 哲学家名字 */}
-        <p className="text-base md:text-lg lg:text-xl text-gray-500 mb-12 md:mb-16 lg:mb-20 text-center leading-relaxed tracking-wide">
+        <p className="text-base md:text-lg lg:text-xl text-gray-500 mb-12 md:mb-16 lg:mb-20 text-center leading-relaxed tracking-wide animate-fade-in-up" style={{animationDelay: '0.4s'}}>
           苏格拉底、尼采、维特根斯坦、康德、弗洛伊德
           <br className="hidden md:block" />
           <span className="md:inline-block md:ml-2">在此等你</span>
         </p>
 
-        {/* Logo区域 - 可点击 */}
-        <div className="flex flex-col items-center mb-12 md:mb-16 lg:mb-20">
+        {/* Logo区域 - 可点击,增大尺寸 */}
+        <div className="flex flex-col items-center mb-12 md:mb-16 lg:mb-20 animate-fade-in-up" style={{animationDelay: '0.6s'}}>
           <div
-            className="cursor-pointer transition-all duration-300 hover:scale-105 active:scale-95 group mb-6"
+            className="cursor-pointer transition-all duration-500 hover:scale-110 hover:drop-shadow-2xl active:scale-95 group mb-6"
             onClick={handleLogoClick}
           >
             <img
               src="/logo.png"
               alt="The Toxic Philosopher"
-              className="w-56 h-56 md:w-72 md:h-72 lg:w-80 lg:h-80 xl:w-96 xl:h-96 object-contain opacity-90 group-hover:opacity-100 transition-opacity"
+              className="w-64 h-64 md:w-80 md:h-80 lg:w-96 lg:h-96 xl:w-[28rem] xl:h-[28rem] 2xl:w-[32rem] 2xl:h-[32rem] object-contain opacity-90 group-hover:opacity-100 transition-all duration-500"
             />
           </div>
 
@@ -221,12 +217,12 @@ export default function Home() {
         </div>
 
         {/* 底部区域 */}
-        <div className="text-center space-y-5 md:space-y-6 max-w-2xl mb-12 md:mb-0">
+        <div className="text-center space-y-5 md:space-y-6 max-w-2xl mb-12 md:mb-0 animate-fade-in-up" style={{animationDelay: '0.8s'}}>
           {/* 装饰性分割 */}
           <div className="flex items-center justify-center gap-2 mb-4">
-            <div className="w-1 h-1 bg-gray-300 rounded-full"></div>
-            <div className="w-1 h-1 bg-gray-300 rounded-full"></div>
-            <div className="w-1 h-1 bg-gray-300 rounded-full"></div>
+            <div className="w-1 h-1 bg-gray-300 rounded-full animate-pulse-subtle"></div>
+            <div className="w-1 h-1 bg-gray-300 rounded-full animate-pulse-subtle" style={{animationDelay: '0.5s'}}></div>
+            <div className="w-1 h-1 bg-gray-300 rounded-full animate-pulse-subtle" style={{animationDelay: '1s'}}></div>
           </div>
 
           {/* 品牌名称 */}
@@ -263,6 +259,112 @@ export default function Home() {
             transform: translate(calc(-50% + var(--tx)), calc(-50% + var(--ty))) rotate(var(--rotation)) scale(0.5);
             opacity: 0;
           }
+        }
+        
+        @keyframes fade-in-up {
+          from {
+            opacity: 0;
+            transform: translateY(20px);
+          }
+          to {
+            opacity: 1;
+            transform: translateY(0);
+          }
+        }
+        
+        @keyframes float {
+          0%, 100% {
+            transform: translateY(0px) rotate(0deg);
+          }
+          50% {
+            transform: translateY(-15px) rotate(5deg);
+          }
+        }
+        
+        @keyframes float-slow {
+          0%, 100% {
+            transform: translateY(0px) rotate(0deg);
+          }
+          50% {
+            transform: translateY(-10px) rotate(3deg);
+          }
+        }
+        
+        @keyframes float-slower {
+          0%, 100% {
+            transform: translateY(0px) rotate(0deg);
+          }
+          50% {
+            transform: translateY(-8px) rotate(2deg);
+          }
+        }
+        
+        @keyframes rotate {
+          from {
+            transform: rotate(0deg);
+          }
+          to {
+            transform: rotate(360deg);
+          }
+        }
+        
+        @keyframes rotate-slow {
+          from {
+            transform: rotate(0deg);
+          }
+          to {
+            transform: rotate(360deg);
+          }
+        }
+        
+        @keyframes rotate-slower {
+          from {
+            transform: rotate(0deg);
+          }
+          to {
+            transform: rotate(360deg);
+          }
+        }
+        
+        @keyframes pulse-subtle {
+          0%, 100% {
+            opacity: 0.6;
+          }
+          50% {
+            opacity: 1;
+          }
+        }
+        
+        .animate-fade-in-up {
+          animation: fade-in-up 0.8s ease-out forwards;
+        }
+        
+        .animate-float {
+          animation: float 6s ease-in-out infinite;
+        }
+        
+        .animate-float-slow {
+          animation: float-slow 8s ease-in-out infinite;
+        }
+        
+        .animate-float-slower {
+          animation: float-slower 10s ease-in-out infinite;
+        }
+        
+        .animate-rotate {
+          animation: rotate 20s linear infinite;
+        }
+        
+        .animate-rotate-slow {
+          animation: rotate-slow 30s linear infinite;
+        }
+        
+        .animate-rotate-slower {
+          animation: rotate-slower 40s linear infinite;
+        }
+        
+        .animate-pulse-subtle {
+          animation: pulse-subtle 3s ease-in-out infinite;
         }
       `}</style>
     </div>
