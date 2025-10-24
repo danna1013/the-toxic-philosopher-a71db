@@ -31,7 +31,7 @@ export default function Home() {
               <span className="absolute bottom-0 left-0 w-0 h-px bg-black group-hover:w-full transition-all duration-300"></span>
             </a>
             <a 
-              href="https://nops.woa.com/pigeon/v1/tools/add_chat?chatId=ww235627801068712&msgContent=hi，欢迎加入“毒舌哲学家”建议反馈群～%20" 
+              href="https://nops.woa.com/pigeon/v1/tools/add_chat?chatId=ww235627801068712&msgContent=hi%EF%BC%8C%E6%AC%A2%E8%BF%8E%E5%8A%A0%E5%85%A5%E2%80%9C%E6%AF%92%E8%88%8C%E5%93%B2%E5%AD%A6%E5%AE%B6%E2%80%9D%E5%BB%BA%E8%AE%AE%E5%8F%8D%E9%A6%88%E7%BE%A4%EF%BD%9E%20" 
               target="_blank" 
               rel="noopener noreferrer"
               className="relative text-sm text-gray-600 hover:text-black transition-colors group"
@@ -133,25 +133,25 @@ export default function Home() {
         }`}
       >
         {/* 主标题区域 */}
-        <div className="text-center mb-16 md:mb-20 lg:mb-24 max-w-5xl">
-          <h1 className="text-4xl md:text-6xl lg:text-8xl xl:text-9xl 2xl:text-[10rem] font-bold text-black tracking-tight leading-[1.15] mb-2">
+        <div className="text-center mb-12 md:mb-16 lg:mb-20 max-w-6xl">
+          <h1 className="text-5xl md:text-6xl lg:text-7xl xl:text-8xl font-bold text-black tracking-tight leading-[1.1] mb-4 md:mb-6">
             真相往往不太礼貌
           </h1>
           
-          <h2 className="text-2xl md:text-4xl lg:text-6xl xl:text-7xl 2xl:text-8xl font-light text-gray-700 tracking-tight leading-[1.2]">
+          <h2 className="text-3xl md:text-4xl lg:text-5xl xl:text-6xl font-light text-gray-600 tracking-tight leading-[1.2]">
             但总比谎言有用
           </h2>
         </div>
 
-        {/* 副标题 */}
-        <p className="text-sm md:text-base lg:text-lg text-gray-500 mb-14 md:mb-16 lg:mb-20 text-center leading-relaxed tracking-wide">
+        {/* 副标题 - 哲学家名字 */}
+        <p className="text-base md:text-lg lg:text-xl text-gray-500 mb-12 md:mb-16 lg:mb-20 text-center leading-relaxed tracking-wide">
           苏格拉底、尼采、维特根斯坦、康德、弗洛伊德
           <br className="hidden md:block" />
           <span className="md:inline-block md:ml-2">在此等你</span>
         </p>
 
         {/* Logo区域 - 可点击 */}
-        <div className="flex flex-col items-center mb-14 md:mb-16 lg:mb-20">
+        <div className="flex flex-col items-center mb-12 md:mb-16 lg:mb-20">
           <div
             className="cursor-pointer transition-all duration-300 hover:scale-105 active:scale-95 group mb-6"
             onClick={handleLogoClick}
@@ -159,7 +159,7 @@ export default function Home() {
             <img
               src="/logo.png"
               alt="The Toxic Philosopher"
-              className="w-48 h-48 md:w-64 md:h-64 lg:w-80 lg:h-80 xl:w-96 xl:h-96 2xl:w-[28rem] 2xl:h-[28rem] object-contain opacity-90 group-hover:opacity-100 transition-opacity"
+              className="w-56 h-56 md:w-72 md:h-72 lg:w-80 lg:h-80 xl:w-96 xl:h-96 object-contain opacity-90 group-hover:opacity-100 transition-opacity"
             />
           </div>
 
@@ -192,21 +192,21 @@ export default function Home() {
         </div>
 
         {/* 底部区域 */}
-        <div className="text-center space-y-6 md:space-y-8 max-w-2xl mb-12 md:mb-0">
+        <div className="text-center space-y-5 md:space-y-6 max-w-2xl mb-12 md:mb-0">
           {/* 装饰性分割 */}
-          <div className="flex items-center justify-center gap-2 mb-6">
+          <div className="flex items-center justify-center gap-2 mb-4">
             <div className="w-1 h-1 bg-gray-300 rounded-full"></div>
             <div className="w-1 h-1 bg-gray-300 rounded-full"></div>
             <div className="w-1 h-1 bg-gray-300 rounded-full"></div>
           </div>
 
           {/* 品牌名称 */}
-          <h3 className="text-lg md:text-xl lg:text-2xl font-light tracking-[0.35em] text-black uppercase">
+          <h3 className="text-base md:text-lg lg:text-xl font-light tracking-[0.35em] text-black uppercase">
             The Toxic Philosopher
           </h3>
           
           {/* 引言和说明 */}
-          <div className="space-y-3 md:space-y-4">
+          <div className="space-y-2 md:space-y-3">
             <p className="text-xs md:text-sm text-gray-500 italic tracking-wide">
               "语言是世界的边界"
             </p>
