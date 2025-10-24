@@ -134,11 +134,11 @@ export default function Home() {
       >
         {/* 主标题区域 */}
         <div className="text-center mb-16 md:mb-20 lg:mb-24 max-w-5xl">
-          <h1 className="text-4xl md:text-6xl lg:text-7xl xl:text-8xl font-bold text-black tracking-tight leading-[1.15] mb-2">
+          <h1 className="text-4xl md:text-6xl lg:text-8xl xl:text-9xl 2xl:text-[10rem] font-bold text-black tracking-tight leading-[1.15] mb-2">
             真相往往不太礼貌
           </h1>
           
-          <h2 className="text-2xl md:text-4xl lg:text-5xl xl:text-6xl font-light text-gray-700 tracking-tight leading-[1.2]">
+          <h2 className="text-2xl md:text-4xl lg:text-6xl xl:text-7xl 2xl:text-8xl font-light text-gray-700 tracking-tight leading-[1.2]">
             但总比谎言有用
           </h2>
         </div>
@@ -159,7 +159,7 @@ export default function Home() {
             <img
               src="/logo.png"
               alt="The Toxic Philosopher"
-              className="w-48 h-48 md:w-64 md:h-64 lg:w-72 lg:h-72 object-contain opacity-90 group-hover:opacity-100 transition-opacity"
+              className="w-48 h-48 md:w-64 md:h-64 lg:w-80 lg:h-80 xl:w-96 xl:h-96 2xl:w-[28rem] 2xl:h-[28rem] object-contain opacity-90 group-hover:opacity-100 transition-opacity"
             />
           </div>
 
