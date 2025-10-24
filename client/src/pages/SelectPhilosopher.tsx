@@ -53,97 +53,153 @@ const philosophers = [
   }
 ];
 
+interface Meteor {
+  id: number;
+  startX: number;
+  startY: number;
+  angle: number;
+  duration: number;
+}
+
 export default function SelectPhilosopher() {
   const [hoveredId, setHoveredId] = useState<string | null>(null);
   const [isLoaded, setIsLoaded] = useState(false);
+  const [meteors, setMeteors] = useState<Meteor[]>([]);
 
   useEffect(() => {
     setTimeout(() => setIsLoaded(true), 100);
+  }, []);
+
+  // 流星生成
+  useEffect(() => {
+    const generateMeteor = () => {
+      const newMeteor: Meteor = {
+        id: Date.now(),
+        startX: Math.random() * 100,
+        startY: Math.random() * 50,
+        angle: Math.random() * 60 - 30, // -30 to 30 degrees
+        duration: Math.random() * 1 + 1.5 // 1.5-2.5s
+      };
+      
+      setMeteors(prev => [...prev, newMeteor]);
+      
+      // 移除已完成的流星
+      setTimeout(() => {
+        setMeteors(prev => prev.filter(m => m.id !== newMeteor.id));
+      }, newMeteor.duration * 1000);
+    };
+
+    const interval = setInterval(generateMeteor, 3000);
+    return () => clearInterval(interval);
   }, []);
 
   const handleClick = (id: string) => {
     window.location.href = `/chat/${id}`;
   };
 
+  // 生成星星
+  const stars = Array.from({ length: 350 }, (_, i) => ({
+    id: i,
+    x: Math.random() * 100,
+    y: Math.random() * 100,
+    size: Math.random() * 2 + 1,
+    opacity: Math.random() * 0.5 + 0.3,
+    delay: Math.random() * 3,
+    layer: i < 200 ? 'far' : i < 300 ? 'mid' : 'near'
+  }));
+
   return (
-    <div className={`min-h-screen bg-white text-black overflow-hidden relative transition-opacity duration-1000 ${isLoaded ? 'opacity-100' : 'opacity-0'}`}>
-      {/* 导航栏 - 与首页完全一致 */}
-      <nav className="fixed top-0 left-0 right-0 z-50 bg-white/90 backdrop-blur-sm">
+    <div className={`min-h-screen bg-black text-white overflow-hidden relative transition-opacity duration-1000 ${isLoaded ? 'opacity-100' : 'opacity-0'}`}>
+      {/* 导航栏 */}
+      <nav className="fixed top-0 left-0 right-0 z-50 bg-black/80 backdrop-blur-sm border-b border-white/10">
         <div className="px-8 py-5 flex items-center justify-between">
           <a href="/" className="flex flex-col gap-0.5 hover:opacity-70 transition-opacity">
-            <div className="text-lg font-bold tracking-wide">毒舌哲学家</div>
-            <div className="text-[10px] font-medium tracking-[0.2em] text-gray-500">THE TOXIC PHILOSOPHER</div>
+            <div className="text-lg font-bold tracking-wide text-white">毒舌哲学家</div>
+            <div className="text-[10px] font-medium tracking-[0.2em] text-gray-400">THE TOXIC PHILOSOPHER</div>
           </a>
           <div className="flex items-center gap-8">
-            <a href="/" className="relative text-base text-gray-600 hover:text-black transition-colors group">
+            <a href="/" className="relative text-base text-gray-400 hover:text-white transition-colors group">
               首页
-              <span className="absolute bottom-0 left-0 w-0 h-px bg-black group-hover:w-full transition-all duration-300"></span>
+              <span className="absolute bottom-0 left-0 w-0 h-px bg-white group-hover:w-full transition-all duration-300"></span>
             </a>
-            <a href="/about" className="relative text-base text-gray-600 hover:text-black transition-colors group">
+            <a href="/about" className="relative text-base text-gray-400 hover:text-white transition-colors group">
               设计理念
-              <span className="absolute bottom-0 left-0 w-0 h-px bg-black group-hover:w-full transition-all duration-300"></span>
-            </a>
-            <a href="https://help.manus.im" target="_blank" rel="noopener noreferrer" className="relative text-base text-gray-600 hover:text-black transition-colors group">
-              意见反馈 ↗
-              <span className="absolute bottom-0 left-0 w-0 h-px bg-black group-hover:w-full transition-all duration-300"></span>
-            </a>
-            <a href="https://help.manus.im" target="_blank" rel="noopener noreferrer" className="relative text-base text-gray-600 hover:text-black transition-colors group">
-              求点赞评论 ↗
-              <span className="absolute bottom-0 left-0 w-0 h-px bg-black group-hover:w-full transition-all duration-300"></span>
+              <span className="absolute bottom-0 left-0 w-0 h-px bg-white group-hover:w-full transition-all duration-300"></span>
             </a>
           </div>
         </div>
       </nav>
 
-      {/* 背景装饰层 - 与首页一致的极简几何图案 */}
-      <div className="absolute inset-0 pointer-events-none">
-        {/* 第一层: 极浅网格纹理 */}
-        <div className="absolute inset-0 opacity-[0.02]" style={{
-          backgroundImage: 'linear-gradient(0deg, transparent 24%, rgba(0, 0, 0, .05) 25%, rgba(0, 0, 0, .05) 26%, transparent 27%, transparent 74%, rgba(0, 0, 0, .05) 75%, rgba(0, 0, 0, .05) 76%, transparent 77%, transparent), linear-gradient(90deg, transparent 24%, rgba(0, 0, 0, .05) 25%, rgba(0, 0, 0, .05) 26%, transparent 27%, transparent 74%, rgba(0, 0, 0, .05) 75%, rgba(0, 0, 0, .05) 76%, transparent 77%, transparent)',
-          backgroundSize: '60px 60px'
-        }}></div>
-        
-        {/* 第二层: 大型几何图案 (远景) */}
-        <div className="absolute inset-0 opacity-[0.04]">
-          <div className="absolute top-[10%] left-[8%] w-40 h-40 border border-black rounded-full animate-float-slow"></div>
-          <div className="absolute top-[15%] right-[12%] w-32 h-32 border border-black rotate-12 animate-rotate-slow"></div>
-          <div className="absolute bottom-[20%] left-[10%] w-48 h-48 border border-black rounded-full animate-float-slower"></div>
-          <div className="absolute bottom-[15%] right-[8%] w-36 h-36 border border-black rotate-45 animate-rotate-slower"></div>
-        </div>
-        
-        {/* 第三层: 中型几何图案 (中景) */}
-        <div className="absolute inset-0 opacity-[0.06]">
-          <div className="absolute top-[25%] left-[20%] w-24 h-24 border border-black rounded-full animate-float"></div>
-          <div className="absolute top-[35%] right-[18%] w-20 h-20 border border-black rotate-[18deg] animate-rotate"></div>
-          <div className="absolute bottom-[30%] left-[25%] w-28 h-28 border border-black rounded-full animate-float-slow"></div>
-          <div className="absolute bottom-[40%] right-[22%] w-22 h-22 border border-black rotate-[-22deg] animate-rotate-slow"></div>
-        </div>
-        
-        {/* 第四层: 小型装饰 (近景) */}
-        <div className="absolute inset-0 opacity-[0.08]">
-          <div className="absolute top-[18%] left-[28%] w-3 h-3 bg-black rounded-full animate-pulse-subtle"></div>
-          <div className="absolute top-[42%] right-[32%] w-4 h-4 bg-black rounded-full animate-pulse-subtle" style={{animationDelay: '0.5s'}}></div>
-          <div className="absolute bottom-[28%] left-[42%] w-3 h-3 bg-black rounded-full animate-pulse-subtle" style={{animationDelay: '1s'}}></div>
-          <div className="absolute top-[22%] left-[45%] w-20 h-px bg-black rotate-[25deg]"></div>
-          <div className="absolute bottom-[38%] right-[38%] w-24 h-px bg-black rotate-[-35deg]"></div>
-        </div>
+      {/* 宇宙背景 */}
+      <div className="absolute inset-0 pointer-events-none overflow-hidden">
+        {/* 星星 */}
+        {stars.map(star => (
+          <div
+            key={star.id}
+            className={`absolute rounded-full bg-white animate-twinkle-${star.layer}`}
+            style={{
+              left: `${star.x}%`,
+              top: `${star.y}%`,
+              width: `${star.size}px`,
+              height: `${star.size}px`,
+              opacity: star.opacity,
+              animationDelay: `${star.delay}s`
+            }}
+          />
+        ))}
+
+        {/* 流星 */}
+        {meteors.map(meteor => (
+          <div
+            key={meteor.id}
+            className="absolute"
+            style={{
+              left: `${meteor.startX}%`,
+              top: `${meteor.startY}%`,
+              transform: `rotate(${meteor.angle}deg)`
+            }}
+          >
+            <div 
+              className="w-1 h-1 bg-white rounded-full"
+              style={{
+                animation: `meteor-move ${meteor.duration}s linear forwards`,
+                boxShadow: '0 0 6px 2px rgba(255,255,255,0.8)'
+              }}
+            >
+              {/* 流星尾迹 */}
+              <div 
+                className="absolute right-0 top-1/2 -translate-y-1/2 h-px"
+                style={{
+                  width: '80px',
+                  background: 'linear-gradient(to left, rgba(255,255,255,0.9), transparent)',
+                  animation: `meteor-tail ${meteor.duration}s linear forwards`
+                }}
+              />
+            </div>
+          </div>
+        ))}
+
+        {/* 星云/光雾 */}
+        <div className="absolute top-[20%] left-[15%] w-96 h-96 bg-white/[0.02] rounded-full blur-3xl animate-nebula-1" />
+        <div className="absolute top-[60%] right-[20%] w-80 h-80 bg-white/[0.03] rounded-full blur-3xl animate-nebula-2" />
+        <div className="absolute bottom-[30%] left-[40%] w-72 h-72 bg-white/[0.02] rounded-full blur-3xl animate-nebula-3" />
       </div>
 
       {/* 主内容区 */}
       <div className="relative z-10 pt-32 pb-16 px-8">
         {/* 标题 */}
         <div className="text-center mb-20 animate-fade-in-up">
-          <h1 className="text-6xl font-bold mb-6 text-black">
+          <h1 className="text-6xl font-bold mb-6 text-white">
             选择你的哲学导师
           </h1>
-          <p className="text-xl text-gray-500 tracking-wide">
-            五位思想之光,在此等待
+          <p className="text-xl text-gray-400 tracking-wide">
+            五位思想之光,在宇宙中等待
           </p>
         </div>
 
         {/* 哲学家星球 */}
         <div className="relative w-full max-w-6xl mx-auto" style={{ minHeight: '600px' }}>
-          {philosophers.map((phil) => {
+          {philosophers.map((phil, index) => {
             const isHovered = hoveredId === phil.id;
             
             return (
@@ -152,92 +208,92 @@ export default function SelectPhilosopher() {
                 className="absolute transition-all duration-700 cursor-pointer"
                 style={{
                   ...phil.position,
-                  transform: isHovered ? 'translate(-50%, -50%) scale(1.1)' : 'translate(-50%, -50%)',
+                  transform: isHovered ? 'translate(-50%, -50%) scale(1.2)' : 'translate(-50%, -50%)',
                   zIndex: isHovered ? 30 : 10,
-                  filter: hoveredId && !isHovered ? 'opacity(0.3) blur(2px)' : 'none'
+                  filter: hoveredId && !isHovered ? 'opacity(0.3) blur(3px)' : 'none',
+                  animationDelay: `${index * 0.2}s`
                 }}
                 onMouseEnter={() => setHoveredId(phil.id)}
                 onMouseLeave={() => setHoveredId(null)}
                 onClick={() => handleClick(phil.id)}
               >
-                <div className="relative">
+                <div className="relative animate-planet-enter">
                   {/* 星球主体 */}
                   <div 
-                    className="relative transition-all duration-700"
+                    className={`relative transition-all duration-700 ${isHovered ? '' : 'animate-planet-breathe'}`}
                     style={{
-                      width: isHovered ? '280px' : '140px',
-                      height: isHovered ? '280px' : '140px'
+                      width: isHovered ? '200px' : '120px',
+                      height: isHovered ? '200px' : '120px'
                     }}
                   >
-                    {/* 椭圆光圈 - 银色 */}
+                    {/* 外围光晕圈(多层) */}
                     {isHovered && (
-                      <>
-                        {/* 外层椭圆光圈 */}
-                        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2">
-                          <div 
-                            className="border border-gray-300 rounded-full animate-orbit-ring-1"
+                      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2">
+                        {[1, 2, 3, 4, 5].map(i => (
+                          <div
+                            key={i}
+                            className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 border border-white/20 rounded-full animate-glow-expand"
                             style={{
-                              width: '360px',
-                              height: '140px',
-                              transformStyle: 'preserve-3d',
-                              transform: 'rotateX(75deg)'
+                              width: `${200 + i * 40}px`,
+                              height: `${200 + i * 40}px`,
+                              animationDelay: `${i * 0.1}s`
                             }}
                           />
-                        </div>
-                        {/* 内层椭圆光圈 */}
-                        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2">
-                          <div 
-                            className="border border-gray-400 rounded-full animate-orbit-ring-2"
-                            style={{
-                              width: '300px',
-                              height: '120px',
-                              transformStyle: 'preserve-3d',
-                              transform: 'rotateX(75deg)'
-                            }}
-                          />
-                        </div>
-                      </>
+                        ))}
+                      </div>
                     )}
 
-                    {/* 星球本体 - 银色/浅灰色 */}
+                    {/* 主光晕圈(椭圆) */}
+                    <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2">
+                      <div 
+                        className={`border-2 border-white rounded-full ${isHovered ? 'animate-ring-rotate-fast' : 'animate-ring-rotate-slow'}`}
+                        style={{
+                          width: isHovered ? '320px' : '180px',
+                          height: isHovered ? '120px' : '70px',
+                          transformStyle: 'preserve-3d',
+                          transform: 'rotateX(75deg)',
+                          boxShadow: '0 0 20px rgba(255,255,255,0.5)'
+                        }}
+                      />
+                      {/* 内层光晕 */}
+                      <div 
+                        className={`absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 border border-white/60 rounded-full ${isHovered ? 'animate-ring-rotate-fast-reverse' : 'animate-ring-rotate-slow-reverse'}`}
+                        style={{
+                          width: isHovered ? '280px' : '160px',
+                          height: isHovered ? '105px' : '60px',
+                          transformStyle: 'preserve-3d',
+                          transform: 'rotateX(75deg)',
+                          boxShadow: '0 0 15px rgba(255,255,255,0.3)'
+                        }}
+                      />
+                    </div>
+
+                    {/* 星球核心 */}
                     <div 
-                      className="relative w-full h-full rounded-full overflow-hidden transition-all duration-700 border-2 border-gray-400"
+                      className="relative w-full h-full rounded-full bg-white border-2 border-white overflow-hidden"
                       style={{
-                        background: `
-                          radial-gradient(circle at 35% 35%, #f5f5f5 0%, #e5e5e5 25%, #d4d4d4 50%, #a3a3a3 75%, #737373 100%)
-                        `,
                         boxShadow: `
-                          0 0 40px rgba(0,0,0,0.1),
-                          inset -20px -20px 60px rgba(0,0,0,0.2),
-                          inset 20px 20px 60px rgba(255,255,255,0.5)
+                          0 0 40px rgba(255,255,255,0.6),
+                          inset -10px -10px 30px rgba(0,0,0,0.3),
+                          inset 10px 10px 30px rgba(255,255,255,0.2)
                         `
                       }}
                     >
-                      {/* 高光 */}
-                      <div 
-                        className="absolute top-[20%] left-[30%] w-[40%] h-[40%] rounded-full opacity-60 blur-2xl"
-                        style={{
-                          background: 'radial-gradient(circle, rgba(255,255,255,0.9) 0%, transparent 70%)'
-                        }}
-                      />
-
                       {/* 肖像或首字 */}
                       {isHovered ? (
-                        <div className="absolute inset-0 flex items-center justify-center animate-fade-in">
+                        <div className="absolute inset-0 flex items-center justify-center bg-white animate-fade-in">
                           <img 
                             src={`/portrait-minimal-${phil.id}.png`}
                             alt={phil.name}
-                            className="w-[75%] h-[75%] object-contain opacity-80"
+                            className="w-[70%] h-[70%] object-contain"
                             style={{
-                              filter: 'grayscale(100%) contrast(1.1)'
+                              filter: 'grayscale(100%) contrast(1.2)'
                             }}
                           />
                         </div>
                       ) : (
-                        <div className="absolute inset-0 flex items-center justify-center">
-                          <span 
-                            className="text-6xl font-bold text-gray-700"
-                          >
+                        <div className="absolute inset-0 flex items-center justify-center bg-black">
+                          <span className="text-4xl font-bold text-white">
                             {phil.name.charAt(0)}
                           </span>
                         </div>
@@ -245,69 +301,67 @@ export default function SelectPhilosopher() {
                     </div>
                   </div>
 
-                  {/* 未悬停时只显示完整名字 */}
+                  {/* 未悬停时显示名字 */}
                   {!isHovered && (
-                    <div className="absolute top-full left-1/2 -translate-x-1/2 mt-8 text-center whitespace-nowrap animate-fade-in">
-                      <div className="text-2xl font-bold mb-2 text-black">
+                    <div className="absolute top-full left-1/2 -translate-x-1/2 mt-6 text-center whitespace-nowrap animate-fade-in">
+                      <div className="text-xl font-bold mb-1 text-white">
                         {phil.name}
                       </div>
-                      <div className="text-sm text-gray-500 tracking-wider">
+                      <div className="text-xs text-gray-400 tracking-wider">
                         {phil.fullName}
                       </div>
                     </div>
                   )}
 
-                  {/* 悬停信息面板 - 极简黑白风格 */}
+                  {/* 悬停信息面板 */}
                   {isHovered && (
                     <div 
-                      className="absolute top-full left-1/2 -translate-x-1/2 mt-16 w-[420px] bg-white border-2 border-black p-10 shadow-2xl animate-slide-up rounded-none"
+                      className="absolute top-full left-1/2 -translate-x-1/2 mt-12 w-[400px] bg-black/90 border-2 border-white p-8 shadow-2xl animate-slide-up backdrop-blur-sm"
                     >
-                      {/* 顶部装饰线 */}
+                      {/* 顶部装饰 */}
                       <div className="flex items-center gap-2 mb-6">
-                        <div className="w-2 h-2 bg-black"></div>
-                        <div className="flex-1 h-px bg-black"></div>
-                        <div className="w-2 h-2 bg-black"></div>
+                        <div className="w-2 h-2 bg-white"></div>
+                        <div className="flex-1 h-px bg-white"></div>
+                        <div className="w-2 h-2 bg-white"></div>
                       </div>
 
-                      {/* 中文名 */}
-                      <h3 className="text-5xl font-bold mb-3 text-black">
+                      {/* 名字 */}
+                      <h3 className="text-4xl font-bold mb-2 text-white">
                         {phil.name}
                       </h3>
-                      {/* 英文全名 */}
-                      <p className="text-xl text-gray-600 mb-2 tracking-wide font-light">{phil.fullName}</p>
-                      {/* 年代 */}
-                      <p className="text-sm text-gray-500 mb-8 font-mono">{phil.years}</p>
+                      <p className="text-lg text-gray-300 mb-1 tracking-wide">{phil.fullName}</p>
+                      <p className="text-sm text-gray-500 mb-6 font-mono">{phil.years}</p>
                       
-                      {/* 警告标签 */}
-                      <div className="inline-block px-6 py-3 border-2 border-black mb-8 font-bold text-base bg-black text-white">
+                      {/* 警告 */}
+                      <div className="inline-block px-5 py-2 border-2 border-white mb-6 font-bold text-sm bg-white text-black">
                         ⚠️ 毒舌预警: {phil.warning}
                       </div>
 
                       {/* 分隔线 */}
-                      <div className="h-px bg-black mb-8"></div>
+                      <div className="h-px bg-white mb-6"></div>
 
                       {/* 描述 */}
-                      <p className="text-gray-700 mb-8 leading-relaxed text-base">
+                      <p className="text-gray-300 mb-6 leading-relaxed">
                         {phil.description}
                       </p>
 
                       {/* 名言 */}
-                      <blockquote className="border-l-4 border-black pl-6 py-4 mb-10 italic text-gray-600 text-sm leading-relaxed bg-gray-50">
+                      <blockquote className="border-l-4 border-white pl-4 py-3 mb-8 italic text-gray-400 text-sm bg-white/5">
                         {phil.quote}
                       </blockquote>
 
                       {/* 按钮 */}
                       <button 
-                        className="w-full bg-black text-white py-5 px-10 transition-all duration-300 font-bold text-xl hover:bg-gray-800 hover:shadow-lg"
+                        className="w-full bg-white text-black py-4 px-8 font-bold text-lg hover:bg-gray-200 transition-all duration-300"
                       >
                         准备被怼 →
                       </button>
 
-                      {/* 底部装饰线 */}
+                      {/* 底部装饰 */}
                       <div className="flex items-center gap-2 mt-6">
-                        <div className="w-2 h-2 bg-black"></div>
-                        <div className="flex-1 h-px bg-black"></div>
-                        <div className="w-2 h-2 bg-black"></div>
+                        <div className="w-2 h-2 bg-white"></div>
+                        <div className="flex-1 h-px bg-white"></div>
+                        <div className="w-2 h-2 bg-white"></div>
                       </div>
                     </div>
                   )}
@@ -320,49 +374,150 @@ export default function SelectPhilosopher() {
         {/* 底部提示 */}
         <div className="text-center mt-32 text-gray-500 text-sm">
           <p className="flex items-center justify-center gap-2">
-            <span className="inline-block w-1.5 h-1.5 bg-gray-400"></span>
+            <span className="inline-block w-1.5 h-1.5 bg-gray-600"></span>
             悬停星球查看详情 · 点击开始对话
-            <span className="inline-block w-1.5 h-1.5 bg-gray-400"></span>
+            <span className="inline-block w-1.5 h-1.5 bg-gray-600"></span>
           </p>
         </div>
       </div>
 
       <style>{`
-        @keyframes float {
-          0%, 100% { transform: translateY(0); }
-          50% { transform: translateY(-20px); }
-        }
-        
-        @keyframes float-slow {
-          0%, 100% { transform: translateY(0); }
-          50% { transform: translateY(-15px); }
-        }
-        
-        @keyframes float-slower {
-          0%, 100% { transform: translateY(0); }
-          50% { transform: translateY(-10px); }
-        }
-        
-        @keyframes rotate {
-          0% { transform: rotate(0deg); }
-          100% { transform: rotate(360deg); }
-        }
-        
-        @keyframes rotate-slow {
-          0% { transform: rotate(0deg); }
-          100% { transform: rotate(360deg); }
-        }
-        
-        @keyframes rotate-slower {
-          0% { transform: rotate(0deg); }
-          100% { transform: rotate(360deg); }
-        }
-        
-        @keyframes pulse-subtle {
+        /* 星星闪烁动画 */
+        @keyframes twinkle-far {
           0%, 100% { opacity: 0.3; }
           50% { opacity: 0.8; }
         }
         
+        @keyframes twinkle-mid {
+          0%, 100% { opacity: 0.4; }
+          50% { opacity: 1; }
+        }
+        
+        @keyframes twinkle-near {
+          0%, 100% { opacity: 0.5; }
+          50% { opacity: 1; }
+        }
+        
+        .animate-twinkle-far {
+          animation: twinkle-far 4s ease-in-out infinite;
+        }
+        
+        .animate-twinkle-mid {
+          animation: twinkle-mid 3s ease-in-out infinite;
+        }
+        
+        .animate-twinkle-near {
+          animation: twinkle-near 2s ease-in-out infinite;
+        }
+
+        /* 流星动画 */
+        @keyframes meteor-move {
+          0% { transform: translateX(0) translateY(0); opacity: 1; }
+          100% { transform: translateX(300px) translateY(300px); opacity: 0; }
+        }
+        
+        @keyframes meteor-tail {
+          0% { opacity: 0.9; }
+          100% { opacity: 0; }
+        }
+
+        /* 星云漂移 */
+        @keyframes nebula-1 {
+          0%, 100% { transform: translate(0, 0); }
+          50% { transform: translate(30px, -20px); }
+        }
+        
+        @keyframes nebula-2 {
+          0%, 100% { transform: translate(0, 0); }
+          50% { transform: translate(-25px, 15px); }
+        }
+        
+        @keyframes nebula-3 {
+          0%, 100% { transform: translate(0, 0); }
+          50% { transform: translate(20px, 25px); }
+        }
+        
+        .animate-nebula-1 {
+          animation: nebula-1 60s ease-in-out infinite;
+        }
+        
+        .animate-nebula-2 {
+          animation: nebula-2 70s ease-in-out infinite;
+        }
+        
+        .animate-nebula-3 {
+          animation: nebula-3 80s ease-in-out infinite;
+        }
+
+        /* 星球动画 */
+        @keyframes planet-breathe {
+          0%, 100% { transform: scale(0.98); }
+          50% { transform: scale(1.02); }
+        }
+        
+        @keyframes planet-enter {
+          0% { transform: scale(0); opacity: 0; }
+          60% { transform: scale(1.1); }
+          100% { transform: scale(1); opacity: 1; }
+        }
+        
+        .animate-planet-breathe {
+          animation: planet-breathe 4s ease-in-out infinite;
+        }
+        
+        .animate-planet-enter {
+          animation: planet-enter 0.8s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+        }
+
+        /* 光圈旋转 */
+        @keyframes ring-rotate-slow {
+          0% { transform: rotateX(75deg) rotateZ(0deg); }
+          100% { transform: rotateX(75deg) rotateZ(360deg); }
+        }
+        
+        @keyframes ring-rotate-slow-reverse {
+          0% { transform: rotateX(75deg) rotateZ(0deg); }
+          100% { transform: rotateX(75deg) rotateZ(-360deg); }
+        }
+        
+        @keyframes ring-rotate-fast {
+          0% { transform: rotateX(75deg) rotateZ(0deg); }
+          100% { transform: rotateX(75deg) rotateZ(360deg); }
+        }
+        
+        @keyframes ring-rotate-fast-reverse {
+          0% { transform: rotateX(75deg) rotateZ(0deg); }
+          100% { transform: rotateX(75deg) rotateZ(-360deg); }
+        }
+        
+        .animate-ring-rotate-slow {
+          animation: ring-rotate-slow 40s linear infinite;
+        }
+        
+        .animate-ring-rotate-slow-reverse {
+          animation: ring-rotate-slow-reverse 35s linear infinite;
+        }
+        
+        .animate-ring-rotate-fast {
+          animation: ring-rotate-fast 20s linear infinite;
+        }
+        
+        .animate-ring-rotate-fast-reverse {
+          animation: ring-rotate-fast-reverse 15s linear infinite;
+        }
+
+        /* 光晕扩散 */
+        @keyframes glow-expand {
+          0% { transform: translate(-50%, -50%) scale(0.8); opacity: 0; }
+          50% { opacity: 0.3; }
+          100% { transform: translate(-50%, -50%) scale(1.2); opacity: 0; }
+        }
+        
+        .animate-glow-expand {
+          animation: glow-expand 2s ease-out infinite;
+        }
+
+        /* 通用动画 */
         @keyframes fade-in-up {
           from { opacity: 0; transform: translateY(30px); }
           to { opacity: 1; transform: translateY(0); }
@@ -378,62 +533,16 @@ export default function SelectPhilosopher() {
           to { opacity: 1; transform: translate(-50%, 0); }
         }
         
-        @keyframes orbit-ring-1 {
-          0% { transform: rotateX(75deg) rotateZ(0deg); }
-          100% { transform: rotateX(75deg) rotateZ(360deg); }
-        }
-        
-        @keyframes orbit-ring-2 {
-          0% { transform: rotateX(75deg) rotateZ(0deg); }
-          100% { transform: rotateX(75deg) rotateZ(-360deg); }
-        }
-        
-        .animate-float {
-          animation: float 8s ease-in-out infinite;
-        }
-        
-        .animate-float-slow {
-          animation: float-slow 12s ease-in-out infinite;
-        }
-        
-        .animate-float-slower {
-          animation: float-slower 16s ease-in-out infinite;
-        }
-        
-        .animate-rotate {
-          animation: rotate 20s linear infinite;
-        }
-        
-        .animate-rotate-slow {
-          animation: rotate-slow 30s linear infinite;
-        }
-        
-        .animate-rotate-slower {
-          animation: rotate-slower 40s linear infinite;
-        }
-        
-        .animate-pulse-subtle {
-          animation: pulse-subtle 3s ease-in-out infinite;
-        }
-        
         .animate-fade-in-up {
           animation: fade-in-up 0.8s ease-out forwards;
         }
         
         .animate-fade-in {
-          animation: fade-in 0.6s ease-out forwards;
+          animation: fade-in 0.4s ease-out forwards;
         }
         
         .animate-slide-up {
-          animation: slide-up 0.6s ease-out forwards;
-        }
-        
-        .animate-orbit-ring-1 {
-          animation: orbit-ring-1 30s linear infinite;
-        }
-        
-        .animate-orbit-ring-2 {
-          animation: orbit-ring-2 25s linear infinite;
+          animation: slide-up 0.5s ease-out forwards;
         }
       `}</style>
     </div>
