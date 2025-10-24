@@ -15,29 +15,29 @@ export default function Home() {
   return (
     <div className="min-h-screen bg-white flex flex-col relative overflow-hidden">
       {/* 导航栏 */}
-      <nav className="fixed top-0 left-0 right-0 z-50 bg-white/80 backdrop-blur-sm border-b border-gray-100">
-        <div className="max-w-7xl mx-auto px-6 py-3 flex items-center justify-between">
-          {/* 左侧 Logo + 品牌名 */}
-          <div className="flex items-center gap-3">
-            <img src="/logo.png" alt="Logo" className="w-8 h-8 object-contain" />
-            <div className="text-sm font-medium tracking-wider">THE TOXIC PHILOSOPHER</div>
-          </div>
+      <nav className="fixed top-0 left-0 right-0 z-50 bg-white/80 backdrop-blur-sm">
+        <div className="px-8 py-4 flex items-center justify-between">
+          {/* 左侧品牌名 */}
+          <div className="text-sm font-medium tracking-wider">THE TOXIC PHILOSOPHER</div>
           
           {/* 右侧导航 */}
           <div className="flex items-center gap-8">
-            <a href="#home" className="text-sm text-gray-600 hover:text-black transition-colors">
+            <a href="#home" className="relative text-sm text-gray-600 hover:text-black transition-colors group">
               首页
+              <span className="absolute bottom-0 left-0 w-0 h-px bg-black group-hover:w-full transition-all duration-300"></span>
             </a>
-            <a href="#concept" className="text-sm text-gray-600 hover:text-black transition-colors">
+            <a href="#concept" className="relative text-sm text-gray-600 hover:text-black transition-colors group">
               设计理念
+              <span className="absolute bottom-0 left-0 w-0 h-px bg-black group-hover:w-full transition-all duration-300"></span>
             </a>
             <a 
               href="https://teko.woa.com/event/ai-agent/246" 
               target="_blank" 
               rel="noopener noreferrer"
-              className="text-sm text-gray-600 hover:text-black transition-colors"
+              className="relative text-sm text-gray-600 hover:text-black transition-colors group"
             >
               求点赞评论 ↗
+              <span className="absolute bottom-0 left-0 w-0 h-px bg-black group-hover:w-full transition-all duration-300"></span>
             </a>
           </div>
         </div>
