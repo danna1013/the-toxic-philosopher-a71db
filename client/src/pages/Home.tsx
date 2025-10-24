@@ -57,21 +57,24 @@ export default function Home() {
           isExploding ? "opacity-0" : "opacity-100"
         }`}
       >
-        {/* 顶部小字说明 */}
+        {/* 顶部小字 */}
         <div className="text-center mb-8">
-          <p className="text-xs md:text-sm text-gray-500 tracking-wider">
-            AN AI EXPERIMENT IN PHILOSOPHICAL ROASTING
+          <p className="text-xs md:text-sm text-gray-400 tracking-wider">
+            哲学家也会说人话，只是比较毒
           </p>
         </div>
 
         {/* 主标题 */}
-        <h1 className="text-5xl md:text-7xl lg:text-8xl font-bold mb-4 text-black tracking-tight text-center px-4">
-          停止自我安慰
+        <h1 className="text-5xl md:text-7xl lg:text-8xl font-bold mb-4 text-black tracking-tight text-center px-4 leading-tight">
+          被怼一下
+          <br />
+          清醒一点
         </h1>
 
         {/* 副标题 */}
-        <p className="text-lg md:text-2xl text-gray-600 mb-12 text-center">
-          五位哲学家在此等你
+        <p className="text-base md:text-lg text-gray-600 mb-12 text-center max-w-lg">
+          苏格拉底、尼采、维特根斯坦、康德、弗洛伊德<br />
+          等你来被怒
         </p>
 
         {/* Logo - 可点击 */}
@@ -88,15 +91,23 @@ export default function Home() {
 
         {/* 点击提示 */}
         <p className="text-sm text-gray-500 mb-12 animate-pulse">
-          点击进入
+          点击开始
         </p>
 
         {/* 特性标签 */}
-        <div className="flex flex-wrap items-center justify-center gap-4 md:gap-6 mb-12 text-xs md:text-sm text-gray-600">
-          <span className="border border-gray-300 px-3 py-1">毒舌但精准</span>
-          <span className="border border-gray-300 px-3 py-1">AI 实时对话</span>
-          <span className="border border-gray-300 px-3 py-1">5 位哲学导师</span>
-          <span className="border border-gray-300 px-3 py-1">每句不超过 30 字</span>
+        <div className="flex flex-wrap items-center justify-center gap-3 md:gap-4 mb-12 text-xs text-gray-600">
+          <span className="px-3 py-1.5 border border-gray-300 hover:bg-black hover:text-white transition-colors cursor-default">
+            AI 驱动
+          </span>
+          <span className="px-3 py-1.5 border border-gray-300 hover:bg-black hover:text-white transition-colors cursor-default">
+            实时对话
+          </span>
+          <span className="px-3 py-1.5 border border-gray-300 hover:bg-black hover:text-white transition-colors cursor-default">
+            句句见血
+          </span>
+          <span className="px-3 py-1.5 border border-gray-300 hover:bg-black hover:text-white transition-colors cursor-default">
+            不超 30 字
+          </span>
         </div>
 
         {/* 底部标题和说明 */}
@@ -104,13 +115,8 @@ export default function Home() {
           <h2 className="text-xl md:text-2xl font-light tracking-[0.3em] text-black">
             THE TOXIC PHILOSOPHER
           </h2>
-          <p className="text-xs text-gray-500 max-w-md">
-            苏格拉底会反问你 · 尼采会鄙视你 · 维特根斯坦会解构你
-            <br />
-            康德会审判你 · 弗洛伊德会揭穿你
-          </p>
-          <p className="text-xs text-gray-400 italic pt-2">
-            "语言是世界的边界" — Ludwig Wittgenstein
+          <p className="text-xs text-gray-500 leading-relaxed">
+            苏格拉底 · 尼采 · 维特根斯坦 · 康德 · 弗洛伊德
           </p>
         </div>
       </div>
@@ -118,7 +124,7 @@ export default function Home() {
       {/* 页脚 */}
       <div className="py-4 text-center">
         <p className="text-xs text-gray-400">
-          Powered by GPT-4o · Made with philosophical brutality
+          Powered by GPT-4o
         </p>
       </div>
 
