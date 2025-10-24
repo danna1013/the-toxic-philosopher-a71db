@@ -51,12 +51,15 @@ export default function Home() {
         </div>
       )}
 
-      {/* 主要内容 - PC端不完全居中 */}
+      {/* 主要内容 */}
       <div
         className={`flex-1 flex flex-col items-center justify-center md:justify-start px-6 md:px-8 py-12 md:pt-24 lg:pt-32 transition-opacity duration-500 ${
           isExploding ? "opacity-0" : "opacity-100"
         }`}
       >
+        {/* 顶部装饰线 */}
+        <div className="w-16 h-px bg-black mb-12 md:mb-16"></div>
+
         {/* 主标题区域 */}
         <div className="text-center mb-16 md:mb-20 lg:mb-24 max-w-5xl">
           <h1 className="text-4xl md:text-6xl lg:text-7xl xl:text-8xl font-bold text-black tracking-tight leading-[1.15] mb-2">
@@ -68,6 +71,13 @@ export default function Home() {
           </h2>
         </div>
 
+        {/* 分割线装饰 */}
+        <div className="flex items-center gap-3 mb-14 md:mb-16 lg:mb-20">
+          <div className="w-8 h-px bg-gray-300"></div>
+          <div className="w-2 h-2 border border-gray-300 rotate-45"></div>
+          <div className="w-8 h-px bg-gray-300"></div>
+        </div>
+
         {/* 副标题 */}
         <p className="text-sm md:text-base lg:text-lg text-gray-500 mb-14 md:mb-16 lg:mb-20 text-center leading-relaxed tracking-wide">
           苏格拉底、尼采、维特根斯坦、康德、弗洛伊德
@@ -75,20 +85,56 @@ export default function Home() {
           <span className="md:inline-block md:ml-2">在此等你</span>
         </p>
 
-        {/* Logo - 可点击 */}
-        <div
-          className="cursor-pointer transition-all duration-300 hover:scale-105 active:scale-95 mb-14 md:mb-16 lg:mb-20 group"
-          onClick={handleLogoClick}
-        >
-          <img
-            src="/logo.png"
-            alt="The Toxic Philosopher"
-            className="w-48 h-48 md:w-64 md:h-64 lg:w-72 lg:h-72 object-contain opacity-90 group-hover:opacity-100 transition-opacity"
-          />
+        {/* Logo区域 - 可点击 */}
+        <div className="flex flex-col items-center mb-14 md:mb-16 lg:mb-20">
+          <div
+            className="cursor-pointer transition-all duration-300 hover:scale-105 active:scale-95 group mb-6"
+            onClick={handleLogoClick}
+          >
+            <img
+              src="/logo.png"
+              alt="The Toxic Philosopher"
+              className="w-48 h-48 md:w-64 md:h-64 lg:w-72 lg:h-72 object-contain opacity-90 group-hover:opacity-100 transition-opacity"
+            />
+          </div>
+
+          {/* 点击提示 */}
+          <div 
+            className="flex flex-col items-center cursor-pointer group"
+            onClick={handleLogoClick}
+          >
+            <div className="flex items-center gap-2 mb-2">
+              <div className="w-6 h-px bg-gray-400 group-hover:bg-black transition-colors"></div>
+              <p className="text-sm text-gray-500 group-hover:text-black transition-colors tracking-wider">
+                点击进入
+              </p>
+              <div className="w-6 h-px bg-gray-400 group-hover:bg-black transition-colors"></div>
+            </div>
+            
+            {/* 向下箭头动画 */}
+            <svg 
+              className="w-5 h-5 text-gray-400 group-hover:text-black transition-colors animate-bounce" 
+              fill="none" 
+              strokeLinecap="round" 
+              strokeLinejoin="round" 
+              strokeWidth="2" 
+              viewBox="0 0 24 24" 
+              stroke="currentColor"
+            >
+              <path d="M19 14l-7 7m0 0l-7-7m7 7V3"></path>
+            </svg>
+          </div>
         </div>
 
         {/* 底部区域 */}
         <div className="text-center space-y-6 md:space-y-8 max-w-2xl mb-12 md:mb-0">
+          {/* 装饰性分割 */}
+          <div className="flex items-center justify-center gap-2 mb-6">
+            <div className="w-1 h-1 bg-gray-300 rounded-full"></div>
+            <div className="w-1 h-1 bg-gray-300 rounded-full"></div>
+            <div className="w-1 h-1 bg-gray-300 rounded-full"></div>
+          </div>
+
           {/* 品牌名称 */}
           <h3 className="text-lg md:text-xl lg:text-2xl font-light tracking-[0.35em] text-black uppercase">
             The Toxic Philosopher
@@ -106,7 +152,7 @@ export default function Home() {
         </div>
       </div>
 
-      {/* 页脚 - 固定在底部 */}
+      {/* 页脚 */}
       <div className="py-6 text-center mt-auto">
         <p className="text-xs text-gray-400 tracking-wide">
           Made by elisedai · Powered by GPT-4o
