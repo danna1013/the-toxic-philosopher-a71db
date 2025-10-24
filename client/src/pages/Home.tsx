@@ -22,11 +22,11 @@ export default function Home() {
           
           {/* 右侧导航 */}
           <div className="flex items-center gap-8">
-            <a href="#home" className="relative text-sm text-gray-600 hover:text-black transition-colors group">
+            <a href="#home" className="relative text-base text-gray-600 hover:text-black transition-colors group">
               首页
               <span className="absolute bottom-0 left-0 w-0 h-px bg-black group-hover:w-full transition-all duration-300"></span>
             </a>
-            <a href="#concept" className="relative text-sm text-gray-600 hover:text-black transition-colors group">
+            <a href="#concept" className="relative text-base text-gray-600 hover:text-black transition-colors group">
               设计理念
               <span className="absolute bottom-0 left-0 w-0 h-px bg-black group-hover:w-full transition-all duration-300"></span>
             </a>
@@ -34,7 +34,7 @@ export default function Home() {
               href="https://nops.woa.com/pigeon/v1/tools/add_chat?chatId=ww235627801068712&msgContent=hi%EF%BC%8C%E6%AC%A2%E8%BF%8E%E5%8A%A0%E5%85%A5%E2%80%9C%E6%AF%92%E8%88%8C%E5%93%B2%E5%AD%A6%E5%AE%B6%E2%80%9D%E5%BB%BA%E8%AE%AE%E5%8F%8D%E9%A6%88%E7%BE%A4%EF%BD%9E%20" 
               target="_blank" 
               rel="noopener noreferrer"
-              className="relative text-sm text-gray-600 hover:text-black transition-colors group"
+              className="relative text-base text-gray-600 hover:text-black transition-colors group"
             >
               意见反馈 ↗
               <span className="absolute bottom-0 left-0 w-0 h-px bg-black group-hover:w-full transition-all duration-300"></span>
@@ -43,7 +43,7 @@ export default function Home() {
               href="https://teko.woa.com/event/ai-agent/246" 
               target="_blank" 
               rel="noopener noreferrer"
-              className="relative text-sm text-gray-600 hover:text-black transition-colors group"
+              className="relative text-base text-gray-600 hover:text-black transition-colors group"
             >
               求点赞评论 ↗
               <span className="absolute bottom-0 left-0 w-0 h-px bg-black group-hover:w-full transition-all duration-300"></span>
@@ -52,8 +52,16 @@ export default function Home() {
         </div>
       </nav>
 
-      {/* 随机分布的背景几何图案 */}
-      <div className="absolute inset-0 opacity-[0.04] pointer-events-none">
+      {/* 背景纹理和几何图案组合 */}
+      <div className="absolute inset-0 pointer-events-none">
+        {/* 网格纹理背景 */}
+        <div className="absolute inset-0 opacity-[0.03]" style={{
+          backgroundImage: 'linear-gradient(0deg, transparent 24%, rgba(0, 0, 0, .05) 25%, rgba(0, 0, 0, .05) 26%, transparent 27%, transparent 74%, rgba(0, 0, 0, .05) 75%, rgba(0, 0, 0, .05) 76%, transparent 77%, transparent), linear-gradient(90deg, transparent 24%, rgba(0, 0, 0, .05) 25%, rgba(0, 0, 0, .05) 26%, transparent 27%, transparent 74%, rgba(0, 0, 0, .05) 75%, rgba(0, 0, 0, .05) 76%, transparent 77%, transparent)',
+          backgroundSize: '50px 50px'
+        }}></div>
+        
+        {/* 几何图案层 */}
+        <div className="absolute inset-0 opacity-[0.06]">
         {/* 随机散落的圆形 */}
         <div className="absolute top-[8%] left-[12%] w-24 h-24 border border-black rounded-full"></div>
         <div className="absolute top-[15%] right-[18%] w-16 h-16 border-2 border-black rounded-full"></div>
@@ -81,11 +89,32 @@ export default function Home() {
         <div className="absolute bottom-[45%] right-[35%] w-3 h-3 bg-black rounded-full"></div>
         <div className="absolute top-[65%] left-[48%] w-2 h-2 bg-black rounded-full"></div>
         <div className="absolute top-[35%] left-[18%] w-2 h-2 bg-black rounded-full"></div>
+        <div className="absolute bottom-[55%] right-[12%] w-2 h-2 bg-black rounded-full"></div>
+        <div className="absolute top-[48%] left-[52%] w-2 h-2 bg-black rounded-full"></div>
+        <div className="absolute bottom-[38%] left-[22%] w-2 h-2 bg-black rounded-full"></div>
         
         {/* 随机散落的线条 */}
         <div className="absolute top-[25%] left-[42%] w-16 h-px bg-black rotate-[25deg]"></div>
         <div className="absolute bottom-[32%] right-[28%] w-20 h-px bg-black rotate-[-35deg]"></div>
         <div className="absolute top-[55%] right-[45%] w-12 h-px bg-black rotate-[15deg]"></div>
+        <div className="absolute top-[32%] right-[18%] w-14 h-px bg-black rotate-[45deg]"></div>
+        <div className="absolute bottom-[48%] left-[28%] w-18 h-px bg-black rotate-[-25deg]"></div>
+        <div className="absolute top-[62%] left-[38%] w-16 h-px bg-black rotate-[35deg]"></div>
+        
+        {/* 更多圆形 */}
+        <div className="absolute top-[35%] right-[38%] w-20 h-20 border border-black rounded-full"></div>
+        <div className="absolute bottom-[52%] left-[18%] w-18 h-18 border border-black rounded-full"></div>
+        <div className="absolute top-[58%] right-[22%] w-22 h-22 border border-black rounded-full"></div>
+        
+        {/* 更多方形 */}
+        <div className="absolute top-[48%] left-[12%] w-16 h-16 border border-black rotate-[18deg]"></div>
+        <div className="absolute bottom-[42%] right-[32%] w-20 h-20 border border-black rotate-[-22deg]"></div>
+        <div className="absolute top-[25%] left-[48%] w-14 h-14 border border-black rotate-[32deg]"></div>
+        
+        {/* 更多三角形 */}
+        <div className="absolute bottom-[58%] left-[42%] w-0 h-0 border-l-[16px] border-l-transparent border-r-[16px] border-r-transparent border-b-[28px] border-b-black rotate-[42deg]"></div>
+        <div className="absolute top-[38%] right-[48%] w-0 h-0 border-l-[14px] border-l-transparent border-r-[14px] border-r-transparent border-b-[24px] border-b-black rotate-[-28deg]"></div>
+        </div>
       </div>
 
       {/* 粒子爆炸效果容器 */}
