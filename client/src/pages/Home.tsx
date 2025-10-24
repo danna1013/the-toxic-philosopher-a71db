@@ -13,10 +13,10 @@ export default function Home() {
   };
 
   return (
-    <div className="min-h-screen bg-white flex flex-col items-center justify-center relative overflow-hidden">
+    <div className="min-h-screen bg-white flex flex-col relative overflow-hidden">
       {/* 粒子爆炸效果容器 */}
       {isExploding && (
-        <div className="absolute inset-0 pointer-events-none">
+        <div className="absolute inset-0 pointer-events-none z-50">
           {Array.from({ length: 80 }).map((_, i) => (
             <div
               key={i}
@@ -53,51 +53,73 @@ export default function Home() {
 
       {/* 主要内容 */}
       <div
-        className={`flex flex-col items-center transition-opacity duration-500 ${
+        className={`flex-1 flex flex-col items-center justify-center p-6 md:p-8 transition-opacity duration-500 ${
           isExploding ? "opacity-0" : "opacity-100"
         }`}
       >
+        {/* 顶部小字说明 */}
+        <div className="text-center mb-8">
+          <p className="text-xs md:text-sm text-gray-500 tracking-wider">
+            AN AI EXPERIMENT IN PHILOSOPHICAL ROASTING
+          </p>
+        </div>
+
         {/* 主标题 */}
-        <h1 className="text-5xl md:text-7xl font-bold mb-6 text-black tracking-tight text-center px-4">
+        <h1 className="text-5xl md:text-7xl lg:text-8xl font-bold mb-4 text-black tracking-tight text-center px-4">
           停止自我安慰
         </h1>
 
         {/* 副标题 */}
-        <p className="text-xl md:text-2xl text-gray-600 mb-16 text-center">
-          让哲学家用毒舌给你智慧
+        <p className="text-lg md:text-2xl text-gray-600 mb-12 text-center">
+          五位哲学家在此等你
         </p>
 
         {/* Logo - 可点击 */}
         <div
-          className="cursor-pointer transition-transform hover:scale-105 active:scale-95 mb-8"
+          className="cursor-pointer transition-transform hover:scale-105 active:scale-95 mb-6 group"
           onClick={handleLogoClick}
         >
           <img
             src="/logo.png"
             alt="The Toxic Philosopher"
-            className="w-64 h-64 md:w-80 md:h-80 object-contain"
+            className="w-56 h-56 md:w-72 md:h-72 object-contain"
           />
         </div>
 
-        {/* 交互提示 */}
-        <div className="flex flex-col items-center animate-bounce mb-8">
-          <svg
-            className="w-8 h-8 text-black"
-            fill="none"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            strokeWidth="2"
-            viewBox="0 0 24 24"
-            stroke="currentColor"
-          >
-            <path d="M19 14l-7 7m0 0l-7-7m7 7V3"></path>
-          </svg>
+        {/* 点击提示 */}
+        <p className="text-sm text-gray-500 mb-12 animate-pulse">
+          点击进入
+        </p>
+
+        {/* 特性标签 */}
+        <div className="flex flex-wrap items-center justify-center gap-4 md:gap-6 mb-12 text-xs md:text-sm text-gray-600">
+          <span className="border border-gray-300 px-3 py-1">毒舌但精准</span>
+          <span className="border border-gray-300 px-3 py-1">AI 实时对话</span>
+          <span className="border border-gray-300 px-3 py-1">5 位哲学导师</span>
+          <span className="border border-gray-300 px-3 py-1">每句不超过 30 字</span>
         </div>
 
-        {/* 底部标题 */}
-        <h2 className="text-2xl md:text-3xl font-light tracking-[0.3em] text-black">
-          THE TOXIC PHILOSOPHER
-        </h2>
+        {/* 底部标题和说明 */}
+        <div className="text-center space-y-3">
+          <h2 className="text-xl md:text-2xl font-light tracking-[0.3em] text-black">
+            THE TOXIC PHILOSOPHER
+          </h2>
+          <p className="text-xs text-gray-500 max-w-md">
+            苏格拉底会反问你 · 尼采会鄙视你 · 维特根斯坦会解构你
+            <br />
+            康德会审判你 · 弗洛伊德会揭穿你
+          </p>
+          <p className="text-xs text-gray-400 italic pt-2">
+            "语言是世界的边界" — Ludwig Wittgenstein
+          </p>
+        </div>
+      </div>
+
+      {/* 页脚 */}
+      <div className="py-4 text-center">
+        <p className="text-xs text-gray-400">
+          Powered by GPT-4o · Made with philosophical brutality
+        </p>
       </div>
 
       <style>{`
