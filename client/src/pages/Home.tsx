@@ -14,76 +14,63 @@ export default function Home() {
 
   return (
     <div className="min-h-screen bg-white flex flex-col relative overflow-hidden">
-      {/* 精心设计的背景几何图案 */}
-      <div className="absolute inset-0 opacity-[0.03] pointer-events-none">
-        {/* 左上角 - 同心圆组合 */}
-        <div className="absolute top-16 left-16">
-          <div className="w-40 h-40 border-2 border-black rounded-full"></div>
-          <div className="absolute top-6 left-6 w-28 h-28 border border-black rounded-full"></div>
-          <div className="absolute top-12 left-12 w-16 h-16 border border-black rounded-full"></div>
-        </div>
-        
-        {/* 右上角 - 旋转方形组合 */}
-        <div className="absolute top-24 right-20">
-          <div className="w-32 h-32 border-2 border-black rotate-45"></div>
-          <div className="absolute top-8 left-8 w-16 h-16 border border-black rotate-45"></div>
-        </div>
-        
-        {/* 左侧中部 - 三角形阵列 */}
-        <div className="absolute top-1/2 left-12 -translate-y-1/2 space-y-4">
-          <div className="w-0 h-0 border-l-[20px] border-l-transparent border-r-[20px] border-r-transparent border-b-[35px] border-b-black"></div>
-          <div className="w-0 h-0 border-l-[16px] border-l-transparent border-r-[16px] border-r-transparent border-b-[28px] border-b-black ml-8"></div>
-          <div className="w-0 h-0 border-l-[12px] border-l-transparent border-r-[12px] border-r-transparent border-b-[21px] border-b-black ml-4"></div>
-        </div>
-        
-        {/* 右侧中部 - 六边形 */}
-        <div className="absolute top-1/3 right-16">
-          <div className="relative w-24 h-28">
-            <div className="absolute inset-0" style={{
-              clipPath: 'polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%)',
-              border: '2px solid black',
-            }}></div>
+      {/* 导航栏 */}
+      <nav className="fixed top-0 left-0 right-0 z-50 bg-white/80 backdrop-blur-sm border-b border-gray-100">
+        <div className="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
+          <div className="text-sm font-medium tracking-wider">THE TOXIC PHILOSOPHER</div>
+          <div className="flex items-center gap-8">
+            <a href="#home" className="text-sm text-gray-600 hover:text-black transition-colors">
+              首页
+            </a>
+            <a href="#concept" className="text-sm text-gray-600 hover:text-black transition-colors">
+              设计理念
+            </a>
+            <a 
+              href="https://teko.woa.com/event/ai-agent/246" 
+              target="_blank" 
+              rel="noopener noreferrer"
+              className="text-sm text-gray-600 hover:text-black transition-colors"
+            >
+              求点赞评论 ↗
+            </a>
           </div>
         </div>
+      </nav>
+
+      {/* 随机分布的背景几何图案 */}
+      <div className="absolute inset-0 opacity-[0.04] pointer-events-none">
+        {/* 随机散落的圆形 */}
+        <div className="absolute top-[8%] left-[12%] w-24 h-24 border border-black rounded-full"></div>
+        <div className="absolute top-[15%] right-[18%] w-16 h-16 border-2 border-black rounded-full"></div>
+        <div className="absolute bottom-[25%] left-[8%] w-32 h-32 border border-black rounded-full"></div>
+        <div className="absolute bottom-[12%] right-[15%] w-20 h-20 border border-black rounded-full"></div>
+        <div className="absolute top-[45%] left-[25%] w-12 h-12 border border-black rounded-full"></div>
+        <div className="absolute top-[60%] right-[30%] w-28 h-28 border border-black rounded-full"></div>
         
-        {/* 左下角 - 网格图案 */}
-        <div className="absolute bottom-20 left-20 grid grid-cols-3 gap-3">
-          <div className="w-8 h-8 border border-black"></div>
-          <div className="w-8 h-8 border border-black"></div>
-          <div className="w-8 h-8 border border-black"></div>
-          <div className="w-8 h-8 border border-black"></div>
-          <div className="w-8 h-8 bg-black"></div>
-          <div className="w-8 h-8 border border-black"></div>
-          <div className="w-8 h-8 border border-black"></div>
-          <div className="w-8 h-8 border border-black"></div>
-          <div className="w-8 h-8 border border-black"></div>
-        </div>
+        {/* 随机散落的方形 */}
+        <div className="absolute top-[22%] left-[35%] w-20 h-20 border border-black rotate-12"></div>
+        <div className="absolute top-[38%] right-[12%] w-24 h-24 border-2 border-black rotate-[-15deg]"></div>
+        <div className="absolute bottom-[35%] left-[45%] w-16 h-16 border border-black rotate-45"></div>
+        <div className="absolute bottom-[18%] right-[40%] w-18 h-18 border border-black rotate-[25deg]"></div>
+        <div className="absolute top-[70%] left-[15%] w-14 h-14 border border-black rotate-[-8deg]"></div>
         
-        {/* 右下角 - 螺旋方形 */}
-        <div className="absolute bottom-32 right-24">
-          <div className="w-36 h-36 border-2 border-black"></div>
-          <div className="absolute top-4 left-4 w-28 h-28 border border-black rotate-12"></div>
-          <div className="absolute top-8 left-8 w-20 h-20 border border-black rotate-24"></div>
-          <div className="absolute top-12 left-12 w-12 h-12 border border-black rotate-45"></div>
-        </div>
+        {/* 随机散落的三角形 */}
+        <div className="absolute top-[28%] right-[25%] w-0 h-0 border-l-[14px] border-l-transparent border-r-[14px] border-r-transparent border-b-[24px] border-b-black rotate-[35deg]"></div>
+        <div className="absolute bottom-[40%] right-[8%] w-0 h-0 border-l-[18px] border-l-transparent border-r-[18px] border-r-transparent border-b-[31px] border-b-black rotate-[-20deg]"></div>
+        <div className="absolute top-[52%] left-[38%] w-0 h-0 border-l-[12px] border-l-transparent border-r-[12px] border-r-transparent border-b-[21px] border-b-black rotate-[15deg]"></div>
         
-        {/* 顶部中央 - 对称圆点 */}
-        <div className="absolute top-12 left-1/2 -translate-x-1/2 flex gap-8">
-          <div className="w-3 h-3 bg-black rounded-full"></div>
-          <div className="w-4 h-4 bg-black rounded-full"></div>
-          <div className="w-5 h-5 bg-black rounded-full"></div>
-          <div className="w-4 h-4 bg-black rounded-full"></div>
-          <div className="w-3 h-3 bg-black rounded-full"></div>
-        </div>
+        {/* 随机散落的小点 */}
+        <div className="absolute top-[18%] left-[28%] w-2 h-2 bg-black rounded-full"></div>
+        <div className="absolute top-[42%] right-[22%] w-3 h-3 bg-black rounded-full"></div>
+        <div className="absolute bottom-[28%] left-[32%] w-2 h-2 bg-black rounded-full"></div>
+        <div className="absolute bottom-[45%] right-[35%] w-3 h-3 bg-black rounded-full"></div>
+        <div className="absolute top-[65%] left-[48%] w-2 h-2 bg-black rounded-full"></div>
+        <div className="absolute top-[35%] left-[18%] w-2 h-2 bg-black rounded-full"></div>
         
-        {/* 底部中央 - 交叉线条 */}
-        <div className="absolute bottom-16 left-1/2 -translate-x-1/2">
-          <div className="w-32 h-32 relative">
-            <div className="absolute top-0 left-1/2 w-px h-full bg-black"></div>
-            <div className="absolute top-1/2 left-0 w-full h-px bg-black"></div>
-            <div className="absolute inset-0 border border-black rotate-45"></div>
-          </div>
-        </div>
+        {/* 随机散落的线条 */}
+        <div className="absolute top-[25%] left-[42%] w-16 h-px bg-black rotate-[25deg]"></div>
+        <div className="absolute bottom-[32%] right-[28%] w-20 h-px bg-black rotate-[-35deg]"></div>
+        <div className="absolute top-[55%] right-[45%] w-12 h-px bg-black rotate-[15deg]"></div>
       </div>
 
       {/* 粒子爆炸效果容器 */}
@@ -125,7 +112,8 @@ export default function Home() {
 
       {/* 主要内容 */}
       <div
-        className={`flex-1 flex flex-col items-center justify-center md:justify-start px-6 md:px-8 py-12 md:pt-24 lg:pt-32 transition-opacity duration-500 relative z-10 ${
+        id="home"
+        className={`flex-1 flex flex-col items-center justify-center px-6 md:px-8 py-12 pt-24 md:pt-32 transition-opacity duration-500 relative z-10 ${
           isExploding ? "opacity-0" : "opacity-100"
         }`}
       >
@@ -214,8 +202,40 @@ export default function Home() {
         </div>
       </div>
 
+      {/* 设计理念区域 */}
+      <div id="concept" className="relative z-10 bg-gray-50 py-20 md:py-32 px-6 md:px-8">
+        <div className="max-w-4xl mx-auto">
+          <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold text-black text-center mb-12 md:mb-16">
+            设计理念
+          </h2>
+          
+          <div className="space-y-8 md:space-y-12 text-gray-700">
+            <div>
+              <h3 className="text-xl md:text-2xl font-semibold mb-4">极简主义美学</h3>
+              <p className="text-base md:text-lg leading-relaxed">
+                纯黑白配色,去除一切冗余装饰,让思想的力量通过文字直接传达。正如维特根斯坦所说:"凡是可以说的,都可以说清楚。"
+              </p>
+            </div>
+            
+            <div>
+              <h3 className="text-xl md:text-2xl font-semibold mb-4">清醒的幽默</h3>
+              <p className="text-base md:text-lg leading-relaxed">
+                不是愤怒的批判,而是冷静的洞察。五位哲学家用"毒舌"的方式,戳破自我欺骗的泡沫,让你在会心一笑中获得清醒。
+              </p>
+            </div>
+            
+            <div>
+              <h3 className="text-xl md:text-2xl font-semibold mb-4">短小而精悍</h3>
+              <p className="text-base md:text-lg leading-relaxed">
+                每句回复不超过30字,拒绝长篇大论。真理往往简洁有力,一针见血胜过千言万语。
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+
       {/* 页脚 */}
-      <div className="py-6 text-center mt-auto relative z-10">
+      <div className="py-6 text-center relative z-10 bg-white">
         <p className="text-xs text-gray-400 tracking-wide">
           Made by elisedai · Powered by GPT-4o
         </p>
