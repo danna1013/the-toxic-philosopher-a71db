@@ -16,8 +16,14 @@ export default function Home() {
     <div className="min-h-screen bg-white flex flex-col relative overflow-hidden">
       {/* 导航栏 */}
       <nav className="fixed top-0 left-0 right-0 z-50 bg-white/80 backdrop-blur-sm border-b border-gray-100">
-        <div className="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
-          <div className="text-sm font-medium tracking-wider">THE TOXIC PHILOSOPHER</div>
+        <div className="max-w-7xl mx-auto px-6 py-3 flex items-center justify-between">
+          {/* 左侧 Logo + 品牌名 */}
+          <div className="flex items-center gap-3">
+            <img src="/logo.png" alt="Logo" className="w-8 h-8 object-contain" />
+            <div className="text-sm font-medium tracking-wider">THE TOXIC PHILOSOPHER</div>
+          </div>
+          
+          {/* 右侧导航 */}
           <div className="flex items-center gap-8">
             <a href="#home" className="text-sm text-gray-600 hover:text-black transition-colors">
               首页
@@ -198,38 +204,6 @@ export default function Home() {
             <p className="text-xs md:text-sm text-gray-600 leading-relaxed max-w-xl mx-auto">
               让哲学的思考与毒舌的态度陪伴前行中的你
             </p>
-          </div>
-        </div>
-      </div>
-
-      {/* 设计理念区域 */}
-      <div id="concept" className="relative z-10 bg-gray-50 py-20 md:py-32 px-6 md:px-8">
-        <div className="max-w-4xl mx-auto">
-          <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold text-black text-center mb-12 md:mb-16">
-            设计理念
-          </h2>
-          
-          <div className="space-y-8 md:space-y-12 text-gray-700">
-            <div>
-              <h3 className="text-xl md:text-2xl font-semibold mb-4">极简主义美学</h3>
-              <p className="text-base md:text-lg leading-relaxed">
-                纯黑白配色,去除一切冗余装饰,让思想的力量通过文字直接传达。正如维特根斯坦所说:"凡是可以说的,都可以说清楚。"
-              </p>
-            </div>
-            
-            <div>
-              <h3 className="text-xl md:text-2xl font-semibold mb-4">清醒的幽默</h3>
-              <p className="text-base md:text-lg leading-relaxed">
-                不是愤怒的批判,而是冷静的洞察。五位哲学家用"毒舌"的方式,戳破自我欺骗的泡沫,让你在会心一笑中获得清醒。
-              </p>
-            </div>
-            
-            <div>
-              <h3 className="text-xl md:text-2xl font-semibold mb-4">短小而精悍</h3>
-              <p className="text-base md:text-lg leading-relaxed">
-                每句回复不超过30字,拒绝长篇大论。真理往往简洁有力,一针见血胜过千言万语。
-              </p>
-            </div>
           </div>
         </div>
       </div>
