@@ -14,32 +14,76 @@ export default function Home() {
 
   return (
     <div className="min-h-screen bg-white flex flex-col relative overflow-hidden">
-      {/* 背景装饰图案 */}
-      <div className="absolute inset-0 opacity-5 pointer-events-none">
-        {/* 左上角几何图案 */}
-        <div className="absolute top-20 left-10 w-32 h-32 border-2 border-black rotate-45"></div>
-        <div className="absolute top-40 left-32 w-16 h-16 border border-black"></div>
-        
-        {/* 右上角图案 */}
-        <div className="absolute top-32 right-16 w-24 h-24">
-          <div className="w-full h-full border-2 border-black rounded-full"></div>
-        </div>
-        <div className="absolute top-16 right-40 w-12 h-12 border border-black rotate-45"></div>
-        
-        {/* 左下角图案 */}
-        <div className="absolute bottom-32 left-20 w-28 h-28">
-          <div className="absolute inset-0 border-2 border-black"></div>
-          <div className="absolute inset-4 border border-black rotate-45"></div>
+      {/* 精心设计的背景几何图案 */}
+      <div className="absolute inset-0 opacity-[0.03] pointer-events-none">
+        {/* 左上角 - 同心圆组合 */}
+        <div className="absolute top-16 left-16">
+          <div className="w-40 h-40 border-2 border-black rounded-full"></div>
+          <div className="absolute top-6 left-6 w-28 h-28 border border-black rounded-full"></div>
+          <div className="absolute top-12 left-12 w-16 h-16 border border-black rounded-full"></div>
         </div>
         
-        {/* 右下角图案 */}
-        <div className="absolute bottom-40 right-24 w-20 h-20 border-2 border-black rounded-full"></div>
-        <div className="absolute bottom-20 right-48 w-16 h-16 border border-black"></div>
+        {/* 右上角 - 旋转方形组合 */}
+        <div className="absolute top-24 right-20">
+          <div className="w-32 h-32 border-2 border-black rotate-45"></div>
+          <div className="absolute top-8 left-8 w-16 h-16 border border-black rotate-45"></div>
+        </div>
         
-        {/* 中间区域的细微装饰 */}
-        <div className="absolute top-1/3 left-1/4 w-8 h-8 border border-black rotate-12"></div>
-        <div className="absolute top-2/3 right-1/3 w-6 h-6 bg-black rounded-full"></div>
-        <div className="absolute top-1/2 left-1/3 w-10 h-10 border border-black rotate-45"></div>
+        {/* 左侧中部 - 三角形阵列 */}
+        <div className="absolute top-1/2 left-12 -translate-y-1/2 space-y-4">
+          <div className="w-0 h-0 border-l-[20px] border-l-transparent border-r-[20px] border-r-transparent border-b-[35px] border-b-black"></div>
+          <div className="w-0 h-0 border-l-[16px] border-l-transparent border-r-[16px] border-r-transparent border-b-[28px] border-b-black ml-8"></div>
+          <div className="w-0 h-0 border-l-[12px] border-l-transparent border-r-[12px] border-r-transparent border-b-[21px] border-b-black ml-4"></div>
+        </div>
+        
+        {/* 右侧中部 - 六边形 */}
+        <div className="absolute top-1/3 right-16">
+          <div className="relative w-24 h-28">
+            <div className="absolute inset-0" style={{
+              clipPath: 'polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%)',
+              border: '2px solid black',
+            }}></div>
+          </div>
+        </div>
+        
+        {/* 左下角 - 网格图案 */}
+        <div className="absolute bottom-20 left-20 grid grid-cols-3 gap-3">
+          <div className="w-8 h-8 border border-black"></div>
+          <div className="w-8 h-8 border border-black"></div>
+          <div className="w-8 h-8 border border-black"></div>
+          <div className="w-8 h-8 border border-black"></div>
+          <div className="w-8 h-8 bg-black"></div>
+          <div className="w-8 h-8 border border-black"></div>
+          <div className="w-8 h-8 border border-black"></div>
+          <div className="w-8 h-8 border border-black"></div>
+          <div className="w-8 h-8 border border-black"></div>
+        </div>
+        
+        {/* 右下角 - 螺旋方形 */}
+        <div className="absolute bottom-32 right-24">
+          <div className="w-36 h-36 border-2 border-black"></div>
+          <div className="absolute top-4 left-4 w-28 h-28 border border-black rotate-12"></div>
+          <div className="absolute top-8 left-8 w-20 h-20 border border-black rotate-24"></div>
+          <div className="absolute top-12 left-12 w-12 h-12 border border-black rotate-45"></div>
+        </div>
+        
+        {/* 顶部中央 - 对称圆点 */}
+        <div className="absolute top-12 left-1/2 -translate-x-1/2 flex gap-8">
+          <div className="w-3 h-3 bg-black rounded-full"></div>
+          <div className="w-4 h-4 bg-black rounded-full"></div>
+          <div className="w-5 h-5 bg-black rounded-full"></div>
+          <div className="w-4 h-4 bg-black rounded-full"></div>
+          <div className="w-3 h-3 bg-black rounded-full"></div>
+        </div>
+        
+        {/* 底部中央 - 交叉线条 */}
+        <div className="absolute bottom-16 left-1/2 -translate-x-1/2">
+          <div className="w-32 h-32 relative">
+            <div className="absolute top-0 left-1/2 w-px h-full bg-black"></div>
+            <div className="absolute top-1/2 left-0 w-full h-px bg-black"></div>
+            <div className="absolute inset-0 border border-black rotate-45"></div>
+          </div>
+        </div>
       </div>
 
       {/* 粒子爆炸效果容器 */}
@@ -85,15 +129,8 @@ export default function Home() {
           isExploding ? "opacity-0" : "opacity-100"
         }`}
       >
-        {/* 顶部装饰线 */}
-        <div className="w-16 h-px bg-black mb-12 md:mb-16"></div>
-
         {/* 主标题区域 */}
-        <div className="text-center mb-16 md:mb-20 lg:mb-24 max-w-5xl relative">
-          {/* 标题周围的装饰图案 */}
-          <div className="absolute -left-20 top-10 w-12 h-12 border border-gray-200 rotate-45 hidden lg:block"></div>
-          <div className="absolute -right-16 top-20 w-8 h-8 border border-gray-200 hidden lg:block"></div>
-          
+        <div className="text-center mb-16 md:mb-20 lg:mb-24 max-w-5xl">
           <h1 className="text-4xl md:text-6xl lg:text-7xl xl:text-8xl font-bold text-black tracking-tight leading-[1.15] mb-2">
             真相往往不太礼貌
           </h1>
@@ -101,13 +138,6 @@ export default function Home() {
           <h2 className="text-2xl md:text-4xl lg:text-5xl xl:text-6xl font-light text-gray-700 tracking-tight leading-[1.2]">
             但总比谎言有用
           </h2>
-        </div>
-
-        {/* 分割线装饰 */}
-        <div className="flex items-center gap-3 mb-14 md:mb-16 lg:mb-20">
-          <div className="w-8 h-px bg-gray-300"></div>
-          <div className="w-2 h-2 border border-gray-300 rotate-45"></div>
-          <div className="w-8 h-px bg-gray-300"></div>
         </div>
 
         {/* 副标题 */}
@@ -118,11 +148,7 @@ export default function Home() {
         </p>
 
         {/* Logo区域 - 可点击 */}
-        <div className="flex flex-col items-center mb-14 md:mb-16 lg:mb-20 relative">
-          {/* Logo周围的装饰图案 */}
-          <div className="absolute -left-24 top-1/3 w-16 h-16 border border-gray-200 rotate-12 hidden lg:block"></div>
-          <div className="absolute -right-20 top-1/2 w-10 h-10 border border-gray-200 rounded-full hidden lg:block"></div>
-          
+        <div className="flex flex-col items-center mb-14 md:mb-16 lg:mb-20">
           <div
             className="cursor-pointer transition-all duration-300 hover:scale-105 active:scale-95 group mb-6"
             onClick={handleLogoClick}
