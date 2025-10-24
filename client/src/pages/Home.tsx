@@ -14,6 +14,25 @@ export default function Home() {
 
   return (
     <div className="min-h-screen bg-white flex flex-col relative overflow-hidden">
+      {/* 左侧装饰元素 */}
+      <div className="hidden lg:block absolute left-8 xl:left-16 top-1/4 space-y-8">
+        <div className="w-px h-24 bg-gray-200"></div>
+        <div className="w-3 h-3 border border-gray-300 rotate-45"></div>
+        <div className="w-px h-16 bg-gray-200"></div>
+        <div className="w-2 h-2 bg-gray-300 rounded-full"></div>
+        <div className="w-px h-32 bg-gray-200"></div>
+      </div>
+
+      {/* 右侧装饰元素 */}
+      <div className="hidden lg:block absolute right-8 xl:right-16 top-1/3 space-y-8">
+        <div className="w-2 h-2 bg-gray-300"></div>
+        <div className="w-px h-20 bg-gray-200"></div>
+        <div className="w-3 h-3 border border-gray-300"></div>
+        <div className="w-px h-24 bg-gray-200"></div>
+        <div className="w-2 h-2 border border-gray-300 rounded-full"></div>
+        <div className="w-px h-16 bg-gray-200"></div>
+      </div>
+
       {/* 粒子爆炸效果容器 */}
       {isExploding && (
         <div className="absolute inset-0 pointer-events-none z-50">
@@ -85,7 +104,7 @@ export default function Home() {
           <span className="md:inline-block md:ml-2">在此等你</span>
         </p>
 
-        {/* Logo区域 - 可点击 */}
+        {/* Logo区域 - 可点击,放大尺寸 */}
         <div className="flex flex-col items-center mb-14 md:mb-16 lg:mb-20">
           <div
             className="cursor-pointer transition-all duration-300 hover:scale-105 active:scale-95 group mb-6"
@@ -94,7 +113,7 @@ export default function Home() {
             <img
               src="/logo.png"
               alt="The Toxic Philosopher"
-              className="w-48 h-48 md:w-64 md:h-64 lg:w-72 lg:h-72 object-contain opacity-90 group-hover:opacity-100 transition-opacity"
+              className="w-64 h-64 md:w-80 md:h-80 lg:w-96 lg:h-96 object-contain opacity-90 group-hover:opacity-100 transition-opacity"
             />
           </div>
 
