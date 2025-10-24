@@ -57,29 +57,25 @@ export default function Home() {
           isExploding ? "opacity-0" : "opacity-100"
         }`}
       >
-        {/* 顶部小字 */}
-        <div className="text-center mb-8">
-          <p className="text-xs md:text-sm text-gray-400 tracking-wider">
-            哲学家也会说人话，只是比较毒
-          </p>
-        </div>
-
         {/* 主标题 */}
-        <h1 className="text-5xl md:text-7xl lg:text-8xl font-bold mb-4 text-black tracking-tight text-center px-4 leading-tight">
-          被怼一下
-          <br />
-          清醒一点
+        <h1 className="text-4xl md:text-6xl lg:text-7xl font-bold mb-3 text-black tracking-tight text-center px-4 leading-tight">
+          真相往往不太礼貌
         </h1>
+        
+        <h2 className="text-3xl md:text-5xl lg:text-6xl font-bold mb-12 text-black tracking-tight text-center px-4 leading-tight">
+          但总比谎言有用
+        </h2>
 
         {/* 副标题 */}
-        <p className="text-base md:text-lg text-gray-600 mb-12 text-center max-w-lg">
-          苏格拉底、尼采、维特根斯坦、康德、弗洛伊德<br />
-          等你来被怒
+        <p className="text-base md:text-lg text-gray-600 mb-12 text-center leading-relaxed">
+          苏格拉底、尼采、维特根斯坦、康德、弗洛伊德
+          <br />
+          在此等你
         </p>
 
         {/* Logo - 可点击 */}
         <div
-          className="cursor-pointer transition-transform hover:scale-105 active:scale-95 mb-6 group"
+          className="cursor-pointer transition-transform hover:scale-105 active:scale-95 mb-16 group"
           onClick={handleLogoClick}
         >
           <img
@@ -89,42 +85,23 @@ export default function Home() {
           />
         </div>
 
-        {/* 点击提示 */}
-        <p className="text-sm text-gray-500 mb-12 animate-pulse">
-          点击开始
-        </p>
-
-        {/* 特性标签 */}
-        <div className="flex flex-wrap items-center justify-center gap-3 md:gap-4 mb-12 text-xs text-gray-600">
-          <span className="px-3 py-1.5 border border-gray-300 hover:bg-black hover:text-white transition-colors cursor-default">
-            AI 驱动
-          </span>
-          <span className="px-3 py-1.5 border border-gray-300 hover:bg-black hover:text-white transition-colors cursor-default">
-            实时对话
-          </span>
-          <span className="px-3 py-1.5 border border-gray-300 hover:bg-black hover:text-white transition-colors cursor-default">
-            句句见血
-          </span>
-          <span className="px-3 py-1.5 border border-gray-300 hover:bg-black hover:text-white transition-colors cursor-default">
-            不超 30 字
-          </span>
-        </div>
-
         {/* 底部标题和说明 */}
-        <div className="text-center space-y-3">
-          <h2 className="text-xl md:text-2xl font-light tracking-[0.3em] text-black">
+        <div className="text-center space-y-4 max-w-2xl">
+          <h3 className="text-xl md:text-2xl font-light tracking-[0.3em] text-black">
             THE TOXIC PHILOSOPHER
-          </h2>
-          <p className="text-xs text-gray-500 leading-relaxed">
-            苏格拉底 · 尼采 · 维特根斯坦 · 康德 · 弗洛伊德
-          </p>
+          </h3>
+          
+          <div className="text-sm md:text-base text-gray-600 leading-relaxed space-y-2">
+            <p className="italic">"语言是世界的边界"</p>
+            <p>让哲学的思考与毒舌的态度陪伴前行中的你</p>
+          </div>
         </div>
       </div>
 
       {/* 页脚 */}
       <div className="py-4 text-center">
         <p className="text-xs text-gray-400">
-          Powered by GPT-4o
+          Made by elisedai · Powered by GPT-4o
         </p>
       </div>
 
