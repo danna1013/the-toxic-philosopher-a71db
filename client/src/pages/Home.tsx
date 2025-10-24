@@ -178,41 +178,38 @@ export default function Home() {
         {/* Logo区域 - 可点击,增大尺寸 */}
         <div className="flex flex-col items-center mb-12 md:mb-16 lg:mb-20 animate-fade-in-up" style={{animationDelay: '0.6s'}}>
           <div
-            className="cursor-pointer transition-all duration-500 hover:scale-110 hover:drop-shadow-2xl active:scale-95 group mb-6"
+            className="cursor-pointer transition-all duration-500 hover:scale-110 hover:drop-shadow-2xl active:scale-95 group flex flex-col items-center"
             onClick={handleLogoClick}
           >
             <img
               src="/logo.png"
               alt="The Toxic Philosopher"
-              className="w-64 h-64 md:w-80 md:h-80 lg:w-96 lg:h-96 xl:w-[28rem] xl:h-[28rem] 2xl:w-[32rem] 2xl:h-[32rem] object-contain opacity-90 group-hover:opacity-100 transition-all duration-500"
+              className="w-64 h-64 md:w-80 md:h-80 lg:w-96 lg:h-96 xl:w-[28rem] xl:h-[28rem] 2xl:w-[32rem] 2xl:h-[32rem] object-contain opacity-90 group-hover:opacity-100 transition-all duration-500 mb-6"
             />
-          </div>
-
-          {/* 点击提示 */}
-          <div 
-            className="flex flex-col items-center cursor-pointer group"
-            onClick={handleLogoClick}
-          >
-            <div className="flex items-center gap-2 mb-2">
-              <div className="w-6 h-px bg-gray-400 group-hover:bg-black transition-colors"></div>
-              <p className="text-sm text-gray-500 group-hover:text-black transition-colors tracking-wider">
-                点击进入
-              </p>
-              <div className="w-6 h-px bg-gray-400 group-hover:bg-black transition-colors"></div>
-            </div>
             
-            {/* 向下箭头动画 */}
-            <svg 
-              className="w-5 h-5 text-gray-400 group-hover:text-black transition-colors animate-bounce" 
-              fill="none" 
-              strokeLinecap="round" 
-              strokeLinejoin="round" 
-              strokeWidth="2" 
-              viewBox="0 0 24 24" 
-              stroke="currentColor"
-            >
-              <path d="M19 14l-7 7m0 0l-7-7m7 7V3"></path>
-            </svg>
+            {/* 点击提示 */}
+            <div className="flex flex-col items-center">
+              <div className="flex items-center gap-2 mb-2">
+                <div className="w-6 h-px bg-gray-400 group-hover:bg-black transition-colors"></div>
+                <p className="text-sm text-gray-500 group-hover:text-black transition-colors tracking-wider">
+                  点击进入
+                </p>
+                <div className="w-6 h-px bg-gray-400 group-hover:bg-black transition-colors"></div>
+              </div>
+              
+              {/* 向下箭头动画 */}
+              <svg 
+                className="w-5 h-5 text-gray-400 group-hover:text-black transition-colors animate-bounce" 
+                fill="none" 
+                strokeLinecap="round" 
+                strokeLinejoin="round" 
+                strokeWidth="2" 
+                viewBox="0 0 24 24" 
+                stroke="currentColor"
+              >
+                <path d="M19 14l-7 7m0 0l-7-7m7 7V3"></path>
+              </svg>
+            </div>
           </div>
         </div>
 
