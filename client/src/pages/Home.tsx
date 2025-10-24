@@ -242,7 +242,7 @@ export default function Home() {
       {/* 页脚 */}
       <div className="py-6 text-center relative z-10 bg-white">
         <p className="text-xs text-gray-400 tracking-wide">
-          Made by elisedai · Powered by GPT-4o
+          CSIG 云产品一部 Elisedai · Powered by GPT-4o
         </p>
       </div>
 
