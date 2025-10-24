@@ -53,54 +53,62 @@ export default function Home() {
 
       {/* 主要内容 */}
       <div
-        className={`flex-1 flex flex-col items-center justify-center p-6 md:p-8 transition-opacity duration-500 ${
+        className={`flex-1 flex flex-col items-center justify-center px-6 md:px-8 py-12 md:py-16 transition-opacity duration-500 ${
           isExploding ? "opacity-0" : "opacity-100"
         }`}
       >
-        {/* 主标题 */}
-        <h1 className="text-4xl md:text-6xl lg:text-7xl font-bold mb-3 text-black tracking-tight text-center px-4 leading-tight">
-          真相往往不太礼貌
-        </h1>
-        
-        <h2 className="text-3xl md:text-5xl lg:text-6xl font-bold mb-12 text-black tracking-tight text-center px-4 leading-tight">
-          但总比谎言有用
-        </h2>
+        {/* 主标题区域 */}
+        <div className="text-center mb-16 md:mb-20 max-w-5xl">
+          <h1 className="text-4xl md:text-6xl lg:text-7xl xl:text-8xl font-bold text-black tracking-tight leading-[1.15] mb-2">
+            真相往往不太礼貌
+          </h1>
+          
+          <h2 className="text-2xl md:text-4xl lg:text-5xl xl:text-6xl font-light text-gray-700 tracking-tight leading-[1.2]">
+            但总比谎言有用
+          </h2>
+        </div>
 
         {/* 副标题 */}
-        <p className="text-base md:text-lg text-gray-600 mb-12 text-center leading-relaxed">
+        <p className="text-sm md:text-base lg:text-lg text-gray-500 mb-14 md:mb-16 text-center leading-relaxed tracking-wide">
           苏格拉底、尼采、维特根斯坦、康德、弗洛伊德
-          <br />
-          在此等你
+          <br className="hidden md:block" />
+          <span className="md:inline-block md:ml-2">在此等你</span>
         </p>
 
         {/* Logo - 可点击 */}
         <div
-          className="cursor-pointer transition-transform hover:scale-105 active:scale-95 mb-16 group"
+          className="cursor-pointer transition-all duration-300 hover:scale-105 active:scale-95 mb-14 md:mb-16 group"
           onClick={handleLogoClick}
         >
           <img
             src="/logo.png"
             alt="The Toxic Philosopher"
-            className="w-56 h-56 md:w-72 md:h-72 object-contain"
+            className="w-48 h-48 md:w-64 md:h-64 lg:w-72 lg:h-72 object-contain opacity-90 group-hover:opacity-100 transition-opacity"
           />
         </div>
 
-        {/* 底部标题和说明 */}
-        <div className="text-center space-y-4 max-w-2xl">
-          <h3 className="text-xl md:text-2xl font-light tracking-[0.3em] text-black">
-            THE TOXIC PHILOSOPHER
+        {/* 底部区域 */}
+        <div className="text-center space-y-6 md:space-y-8 max-w-2xl">
+          {/* 品牌名称 */}
+          <h3 className="text-lg md:text-xl lg:text-2xl font-light tracking-[0.35em] text-black uppercase">
+            The Toxic Philosopher
           </h3>
           
-          <div className="text-sm md:text-base text-gray-600 leading-relaxed space-y-2">
-            <p className="italic">"语言是世界的边界"</p>
-            <p>让哲学的思考与毒舌的态度陪伴前行中的你</p>
+          {/* 引言和说明 */}
+          <div className="space-y-3 md:space-y-4">
+            <p className="text-xs md:text-sm text-gray-500 italic tracking-wide">
+              "语言是世界的边界"
+            </p>
+            <p className="text-xs md:text-sm text-gray-600 leading-relaxed max-w-xl mx-auto">
+              让哲学的思考与毒舌的态度陪伴前行中的你
+            </p>
           </div>
         </div>
       </div>
 
       {/* 页脚 */}
-      <div className="py-4 text-center">
-        <p className="text-xs text-gray-400">
+      <div className="py-6 text-center">
+        <p className="text-xs text-gray-400 tracking-wide">
           Made by elisedai · Powered by GPT-4o
         </p>
       </div>
