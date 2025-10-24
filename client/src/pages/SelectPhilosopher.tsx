@@ -7,6 +7,7 @@ const philosophers = [
     nameEn: "Socrates",
     tagline: "无知即智慧",
     description: "用提问摧毁你的自信",
+    icon: "/icon-socrates.png",
   },
   {
     id: "nietzsche",
@@ -14,6 +15,7 @@ const philosophers = [
     nameEn: "Nietzsche",
     tagline: "上帝已死",
     description: "用真理击碎你的幻想",
+    icon: "/icon-nietzsche.png",
   },
   {
     id: "wittgenstein",
@@ -21,6 +23,7 @@ const philosophers = [
     nameEn: "Wittgenstein",
     tagline: "凡不可说的,应当沉默",
     description: "用逻辑解构你的废话",
+    icon: "/icon-wittgenstein.png",
   },
   {
     id: "kant",
@@ -28,6 +31,7 @@ const philosophers = [
     nameEn: "Kant",
     tagline: "人为自然立法",
     description: "用理性审判你的行为",
+    icon: "/icon-kant.png",
   },
   {
     id: "freud",
@@ -35,6 +39,7 @@ const philosophers = [
     nameEn: "Freud",
     tagline: "潜意识支配一切",
     description: "用本能揭穿你的伪装",
+    icon: "/icon-freud.png",
   },
 ];
 
@@ -68,16 +73,9 @@ export default function SelectPhilosopher() {
               animationDelay: `${index * 0.1}s`,
             }}
           >
-            {/* 装饰性几何图形 */}
-            <div className="absolute top-0 right-0 w-20 h-20 opacity-10 group-hover:opacity-20 transition-opacity">
-              <svg viewBox="0 0 100 100" className="w-full h-full">
-                <polygon
-                  points="50,10 90,90 10,90"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="2"
-                />
-              </svg>
+            {/* 哲学家图标 */}
+            <div className="absolute top-4 right-4 w-16 h-16 opacity-20 group-hover:opacity-40 transition-opacity">
+              <img src={philosopher.icon} alt="" className="w-full h-full object-contain" />
             </div>
 
             {/* 内容 */}

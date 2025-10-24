@@ -1,5 +1,7 @@
 import { useState, useRef, useEffect } from "react";
 import { useLocation, useRoute } from "wouter";
+import { getPhilosopherResponse } from "@/lib/ai-service";
+import ShareButton from "@/components/ShareButton";
 
 interface Message {
   role: "user" | "philosopher";
@@ -48,46 +50,7 @@ const philosopherInfo: Record<
   },
 };
 
-// 模拟的哲学家回复 - 后续会接入真实AI
-const getMockResponse = (philosopherId: string, userMessage: string): string => {
-  const responses: Record<string, string[]> = {
-    socrates: [
-      "你确定你真的理解自己在说什么吗?",
-      "为什么你会这么想?你有证据吗?",
-      "这个问题的前提本身就是错误的,你意识到了吗?",
-      "你真的思考过,还是只是在重复别人的话?",
-    ],
-    nietzsche: [
-      "这就是你的全部追求?多么平庸。",
-      "你的问题暴露了你精神的贫瘠。",
-      "停止自欺欺人,面对真实的自己。",
-      "弱者才需要这样的安慰。",
-    ],
-    wittgenstein: [
-      "你的表述毫无逻辑可言。",
-      "这个问题本身就是语言的误用。",
-      "你在用词语的迷雾掩盖思维的空洞。",
-      "凡不可说的,你为何要说?",
-    ],
-    kant: [
-      "你的行为违背了道德律令。",
-      "这种想法经不起理性的检验。",
-      "你是否能接受这成为普遍法则?",
-      "你把自己当作了目的,还是手段?",
-    ],
-    freud: [
-      "你的潜意识在说谎。",
-      "这不过是你压抑欲望的投射。",
-      "你在逃避什么?",
-      "你的问题根源在童年,不在这里。",
-    ],
-  };
 
-  const philosopherResponses = responses[philosopherId] || responses.socrates;
-  return philosopherResponses[
-    Math.floor(Math.random() * philosopherResponses.length)
-  ];
-};
 
 export default function Chat() {
   const [, params] = useRoute("/chat/:id");
@@ -127,17 +90,38 @@ export default function Chat() {
     setInput("");
     setIsTyping(true);
 
-    // 模拟思考延迟
-    setTimeout(() => {
-      const response = getMockResponse(philosopherId, input);
+    // 调用AI获取回复
+    try {
+      // 转换消息历史格式
+      const conversationHistory = messages.map((msg) => ({
+        role: msg.role === "philosopher" ? "assistant" as const : "user" as const,
+        content: msg.content,
+      }));
+
+      const response = await getPhilosopherResponse(
+        philosopherId,
+        input,
+        conversationHistory
+      );
+
       const philosopherMessage: Message = {
         role: "philosopher",
         content: response,
         timestamp: Date.now(),
       };
       setMessages((prev) => [...prev, philosopherMessage]);
+    } catch (error) {
+      console.error("Failed to get response:", error);
+      // 错误时显示一个通用回复
+      const errorMessage: Message = {
+        role: "philosopher",
+        content: "...(沉思中)",
+        timestamp: Date.now(),
+      };
+      setMessages((prev) => [...prev, errorMessage]);
+    } finally {
       setIsTyping(false);
-    }, 1000 + Math.random() * 1000);
+    }
   };
 
   const handleKeyPress = (e: React.KeyboardEvent) => {
@@ -211,16 +195,24 @@ export default function Chat() {
                 {message.content}
               </p>
 
-              <span
-                className={`text-xs mt-2 block ${
-                  message.role === "user" ? "text-gray-300" : "text-gray-500"
-                }`}
-              >
-                {new Date(message.timestamp).toLocaleTimeString("zh-CN", {
-                  hour: "2-digit",
-                  minute: "2-digit",
-                })}
-              </span>
+              <div className="flex items-center justify-between mt-2">
+                <span
+                  className={`text-xs ${
+                    message.role === "user" ? "text-gray-300" : "text-gray-500"
+                  }`}
+                >
+                  {new Date(message.timestamp).toLocaleTimeString("zh-CN", {
+                    hour: "2-digit",
+                    minute: "2-digit",
+                  })}
+                </span>
+                {message.role === "philosopher" && (
+                  <ShareButton
+                    message={message.content}
+                    philosopher={philosopher.name}
+                  />
+                )}
+              </div>
             </div>
           </div>
         ))}
