@@ -51,14 +51,14 @@ export default function Home() {
         </div>
       )}
 
-      {/* 主要内容 */}
+      {/* 主要内容 - PC端不完全居中 */}
       <div
-        className={`flex-1 flex flex-col items-center justify-center px-6 md:px-8 py-12 md:py-16 transition-opacity duration-500 ${
+        className={`flex-1 flex flex-col items-center justify-center md:justify-start px-6 md:px-8 py-12 md:pt-24 lg:pt-32 transition-opacity duration-500 ${
           isExploding ? "opacity-0" : "opacity-100"
         }`}
       >
         {/* 主标题区域 */}
-        <div className="text-center mb-16 md:mb-20 max-w-5xl">
+        <div className="text-center mb-16 md:mb-20 lg:mb-24 max-w-5xl">
           <h1 className="text-4xl md:text-6xl lg:text-7xl xl:text-8xl font-bold text-black tracking-tight leading-[1.15] mb-2">
             真相往往不太礼貌
           </h1>
@@ -69,7 +69,7 @@ export default function Home() {
         </div>
 
         {/* 副标题 */}
-        <p className="text-sm md:text-base lg:text-lg text-gray-500 mb-14 md:mb-16 text-center leading-relaxed tracking-wide">
+        <p className="text-sm md:text-base lg:text-lg text-gray-500 mb-14 md:mb-16 lg:mb-20 text-center leading-relaxed tracking-wide">
           苏格拉底、尼采、维特根斯坦、康德、弗洛伊德
           <br className="hidden md:block" />
           <span className="md:inline-block md:ml-2">在此等你</span>
@@ -77,7 +77,7 @@ export default function Home() {
 
         {/* Logo - 可点击 */}
         <div
-          className="cursor-pointer transition-all duration-300 hover:scale-105 active:scale-95 mb-14 md:mb-16 group"
+          className="cursor-pointer transition-all duration-300 hover:scale-105 active:scale-95 mb-14 md:mb-16 lg:mb-20 group"
           onClick={handleLogoClick}
         >
           <img
@@ -88,7 +88,7 @@ export default function Home() {
         </div>
 
         {/* 底部区域 */}
-        <div className="text-center space-y-6 md:space-y-8 max-w-2xl">
+        <div className="text-center space-y-6 md:space-y-8 max-w-2xl mb-12 md:mb-0">
           {/* 品牌名称 */}
           <h3 className="text-lg md:text-xl lg:text-2xl font-light tracking-[0.35em] text-black uppercase">
             The Toxic Philosopher
@@ -106,8 +106,8 @@ export default function Home() {
         </div>
       </div>
 
-      {/* 页脚 */}
-      <div className="py-6 text-center">
+      {/* 页脚 - 固定在底部 */}
+      <div className="py-6 text-center mt-auto">
         <p className="text-xs text-gray-400 tracking-wide">
           Made by elisedai · Powered by GPT-4o
         </p>
