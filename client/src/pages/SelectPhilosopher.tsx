@@ -137,16 +137,13 @@ export default function SelectPhilosopher() {
             />
           );
         })}
-        
-        {/* 流星 - 带渐变尾巴 */}
+                {/* 流星 - 带渐变尾巴,有大有小,有亮有暗 */}
         {[
-          { top: 10, left: 20, delay: 0 },
-          { top: 25, left: 60, delay: 2.5 },
-          { top: 15, left: 80, delay: 5 },
-          { top: 45, left: 15, delay: 7.5 },
-          { top: 60, left: 70, delay: 10 },
-          { top: 75, left: 35, delay: 12.5 },
-          { top: 85, left: 85, delay: 15 },
+          { top: 10, left: 20, delay: 0, size: 3, opacity: 1, tailLength: 180 },
+          { top: 30, left: 65, delay: 3, size: 2, opacity: 0.7, tailLength: 120 },
+          { top: 18, left: 85, delay: 6, size: 2.5, opacity: 0.85, tailLength: 150 },
+          { top: 55, left: 25, delay: 9, size: 3.5, opacity: 0.95, tailLength: 200 },
+          { top: 78, left: 75, delay: 12, size: 2, opacity: 0.65, tailLength: 110 },
         ].map((meteor, i) => (
           <div
             key={`meteor-${i}`}
@@ -158,21 +155,26 @@ export default function SelectPhilosopher() {
             }}
           >
             <div className="relative">
-              {/* 流星头部 */}
-              <div className="w-3 h-3 bg-white rounded-full relative z-10" style={{
-                boxShadow: '0 0 10px 4px rgba(255,255,255,0.8), 0 0 20px 8px rgba(255,255,255,0.4)',
+              {/* 流星头部 - 动态大小和亮度 */}
+              <div className="bg-white rounded-full relative z-10" style={{
+                width: `${meteor.size * 4}px`,
+                height: `${meteor.size * 4}px`,
+                opacity: meteor.opacity,
+                boxShadow: `0 0 ${meteor.size * 3}px ${meteor.size * 1.5}px rgba(255,255,255,${meteor.opacity * 0.8}), 0 0 ${meteor.size * 6}px ${meteor.size * 3}px rgba(255,255,255,${meteor.opacity * 0.4})`,
               }} />
-              {/* 流星尾巴 - 在运动的反方向(左后方),从粗到细渐变 */}
-              <div className="absolute top-1/2 right-full w-[180px]" style={{
-                height: '3px',
-                background: 'linear-gradient(to left, rgba(255,255,255,0.95) 0%, rgba(255,255,255,0.8) 15%, rgba(255,255,255,0.5) 40%, rgba(255,255,255,0.2) 70%, transparent 100%)',
+              {/* 流星尾巴 - 动态长度和亮度 */}
+              <div className="absolute top-1/2 right-full" style={{
+                width: `${meteor.tailLength}px`,
+                height: `${meteor.size}px`,
+                background: `linear-gradient(to left, rgba(255,255,255,${meteor.opacity * 0.95}) 0%, rgba(255,255,255,${meteor.opacity * 0.7}) 15%, rgba(255,255,255,${meteor.opacity * 0.4}) 40%, rgba(255,255,255,${meteor.opacity * 0.15}) 70%, transparent 100%)`,
                 transform: 'translateY(-50%)',
                 filter: 'blur(0.5px)',
               }} />
-              {/* 尾巴内层 - 更亮更细 */}
-              <div className="absolute top-1/2 right-full w-[120px]" style={{
-                height: '1.5px',
-                background: 'linear-gradient(to left, rgba(255,255,255,1) 0%, rgba(255,255,255,0.9) 20%, rgba(255,255,255,0.6) 50%, rgba(255,255,255,0.2) 80%, transparent 100%)',
+              {/* 尾巴内层 - 动态亮度 */}
+              <div className="absolute top-1/2 right-full" style={{
+                width: `${meteor.tailLength * 0.67}px`,
+                height: `${meteor.size * 0.5}px`,
+                background: `linear-gradient(to left, rgba(255,255,255,${meteor.opacity}) 0%, rgba(255,255,255,${meteor.opacity * 0.85}) 20%, rgba(255,255,255,${meteor.opacity * 0.5}) 50%, rgba(255,255,255,${meteor.opacity * 0.15}) 80%, transparent 100%)`,
                 transform: 'translateY(-50%)',
               }} />
             </div>
