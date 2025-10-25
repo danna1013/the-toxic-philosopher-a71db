@@ -8,7 +8,8 @@ export default function SelectPhilosopher() {
     id: number;
     x: number;
     y: number;
-    angle: number;
+    endX: number;
+    endY: number;
     size: number;
     createdAt: number;
   }>>([]);
@@ -33,17 +34,23 @@ export default function SelectPhilosopher() {
     };
   }, []);
 
-  // 流星效果 - 增强版
+  // 流星效果 - 优化版(从斜上方到斜下方)
   useEffect(() => {
     const interval = setInterval(() => {
+      const startX = Math.random() * 100;
+      const startY = -10;
+      const endX = startX + (Math.random() * 40 - 20);
+      const endY = 110;
+      
       setMeteors((prev) => [
-        ...prev.filter((m) => Date.now() - m.createdAt < 2500),
+        ...prev.filter((m) => Date.now() - m.createdAt < 3500),
         {
           id: Date.now(),
-          x: Math.random() * 100,
-          y: Math.random() * 50,
-          angle: Math.random() * 60 - 30,
-          size: Math.random() * 0.5 + 1,
+          x: startX,
+          y: startY,
+          endX: endX,
+          endY: endY,
+          size: Math.random() * 1.5 + 3,
           createdAt: Date.now(),
         },
       ]);
@@ -79,7 +86,7 @@ export default function SelectPhilosopher() {
       y: Math.random() * 100,
       size,
       opacity: Math.random() * 0.5 + 0.5,
-      duration: Math.random() * 3 + 2,
+      duration: Math.random() * 2 + 3, // 3-5秒
     };
   });
 
@@ -99,157 +106,186 @@ export default function SelectPhilosopher() {
             <div className="text-lg font-bold tracking-wide text-white">毒舌哲学家</div>
             <div className="text-[10px] font-medium tracking-[0.2em] text-gray-400">THE TOXIC PHILOSOPHER</div>
           </button>
-          
-          {/* 右侧导航 */}
-          <div className="flex items-center gap-8">
+
+          {/* 右侧导航链接 */}
+          <div className="flex items-center gap-6">
             <button
               onClick={() => setLocation("/")}
-              className="relative text-base text-gray-400 hover:text-white transition-colors group"
+              className="text-sm text-white/80 hover:text-white transition-colors"
             >
               首页
-              <span className="absolute bottom-0 left-0 w-0 h-px bg-white group-hover:w-full transition-all duration-300"></span>
             </button>
-            <a href="#concept" className="relative text-base text-gray-400 hover:text-white transition-colors group">
+            <a
+              href="#"
+              className="text-sm text-white/80 hover:text-white transition-colors"
+            >
               设计理念
-              <span className="absolute bottom-0 left-0 w-0 h-px bg-white group-hover:w-full transition-all duration-300"></span>
             </a>
           </div>
         </div>
       </nav>
 
       {/* 星空背景 */}
-      <div className={`absolute inset-0 transition-opacity duration-1000 ${
-        animationStage >= 2 ? 'opacity-100' : 'opacity-0'
-      }`}>
-        {/* 星星 - 三层大小 */}
-        {stars.map((star) => (
+      <div className="fixed inset-0 pointer-events-none">
+        {/* 星星 */}
+        {animationStage >= 2 && stars.map((star) => (
           <div
-            key={`star-${star.id}`}
-            className="absolute rounded-full bg-white animate-twinkle"
+            key={star.id}
+            className="absolute rounded-full"
             style={{
               left: `${star.x}%`,
               top: `${star.y}%`,
               width: `${star.size}px`,
               height: `${star.size}px`,
+              backgroundColor: 'white',
+              boxShadow: star.size > 4 ? `0 0 ${star.size * 2}px rgba(255,255,255,0.8)` : 'none',
               opacity: star.opacity,
-              animationDelay: `${Math.random() * 3}s`,
-              animationDuration: `${star.duration}s`,
-              boxShadow: star.size >= 5 
-                ? '0 0 10px 2px rgba(255, 255, 255, 0.8)' 
-                : star.size >= 3 
-                ? '0 0 6px 1px rgba(255, 255, 255, 0.6)' 
-                : 'none',
+              animation: `twinkle ${star.duration}s ease-in-out infinite`,
+              willChange: 'opacity',
             }}
           />
         ))}
 
         {/* 流星 */}
-        {meteors.map((meteor) => (
-          <div
-            key={meteor.id}
-            className="absolute bg-white rounded-full animate-meteor"
-            style={{
-              left: `${meteor.x}%`,
-              top: `${meteor.y}%`,
-              width: `${meteor.size * 3}px`,
-              height: `${meteor.size * 3}px`,
-              transform: `rotate(${meteor.angle}deg)`,
-              boxShadow: `0 0 20px 4px rgba(255, 255, 255, 0.9), 0 0 40px 8px rgba(255, 255, 255, 0.5)`,
-            }}
-          />
-        ))}
+        {animationStage >= 3 && meteors.map((meteor) => {
+          const angle = Math.atan2(meteor.endY - meteor.y, meteor.endX - meteor.x) * 180 / Math.PI;
+          return (
+            <div
+              key={meteor.id}
+              className="absolute"
+              style={{
+                left: `${meteor.x}%`,
+                top: `${meteor.y}%`,
+                animation: `meteorMove-${meteor.id} 3.5s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards`,
+              }}
+            >
+              {/* 流星核心 */}
+              <div
+                className="absolute rounded-full"
+                style={{
+                  width: `${meteor.size}px`,
+                  height: `${meteor.size}px`,
+                  background: 'white',
+                  boxShadow: `0 0 ${meteor.size * 3}px ${meteor.size * 2}px rgba(255,255,255,0.8),
+                             0 0 ${meteor.size * 5}px ${meteor.size * 3}px rgba(255,255,255,0.4)`,
+                }}
+              />
+              {/* 流星尾迹 */}
+              <div
+                className="absolute"
+                style={{
+                  width: '150px',
+                  height: '2px',
+                  background: 'linear-gradient(90deg, rgba(255,255,255,0) 0%, rgba(255,255,255,0.8) 50%, rgba(255,255,255,0) 100%)',
+                  transformOrigin: 'left center',
+                  left: '0',
+                  top: '50%',
+                  filter: 'blur(1px)',
+                  transform: `rotate(${angle}deg)`,
+                }}
+              />
+              <style>{`
+                @keyframes meteorMove-${meteor.id} {
+                  0% {
+                    left: ${meteor.x}%;
+                    top: ${meteor.y}%;
+                    opacity: 1;
+                  }
+                  100% {
+                    left: ${meteor.endX}%;
+                    top: ${meteor.endY}%;
+                    opacity: 0;
+                  }
+                }
+              `}</style>
+            </div>
+          );
+        })}
 
         {/* 流动的白色曲线装饰 */}
-        {Array.from({ length: 5 }).map((_, i) => (
-          <svg
-            key={`curve-${i}`}
-            className="absolute opacity-10"
-            style={{
-              left: `${Math.random() * 80}%`,
-              top: `${Math.random() * 80}%`,
-              width: '400px',
-              height: '400px',
-            }}
-          >
-            <path
-              d={`M 0,200 Q ${100 + Math.random() * 100},${100 + Math.random() * 100} 200,200 T 400,200`}
-              fill="none"
-              stroke="white"
-              strokeWidth="1"
+        {animationStage >= 2 && (
+          <>
+            <div
+              className="absolute"
+              style={{
+                top: '20%',
+                left: '10%',
+                width: '300px',
+                height: '300px',
+                border: '1px solid rgba(255,255,255,0.03)',
+                borderRadius: '50%',
+                animation: 'float 20s ease-in-out infinite',
+              }}
             />
-          </svg>
-        ))}
+            <div
+              className="absolute"
+              style={{
+                top: '60%',
+                right: '15%',
+                width: '200px',
+                height: '200px',
+                border: '1px solid rgba(255,255,255,0.02)',
+                borderRadius: '50%',
+                animation: 'float 25s ease-in-out infinite reverse',
+              }}
+            />
+          </>
+        )}
       </div>
 
       {/* 主要内容 */}
-      <div className="flex-1 flex flex-col items-center justify-center px-6 py-12 pt-32 relative z-10">
+      <main className="flex-1 flex flex-col items-center justify-center px-8 pt-24 pb-16 relative z-10">
         {/* 标题 */}
-        <div className={`text-center mb-12 transition-all duration-1000 ${
-          animationStage >= 3 ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'
-        }`}>
-          <h1 className="text-5xl md:text-6xl lg:text-7xl font-bold text-white tracking-tight leading-tight mb-6">
+        <div 
+          className="text-center mb-12 transition-opacity duration-1000"
+          style={{ 
+            opacity: animationStage >= 3 ? 1 : 0,
+            transitionDelay: '0.3s'
+          }}
+        >
+          <h1 className="text-6xl font-bold mb-4 text-white">
             选择你的哲学导师
           </h1>
-          <p className="text-xl md:text-2xl text-gray-400 tracking-wide">
+          <p className="text-xl text-gray-400">
             五位思想之光,在宇宙中等待
           </p>
         </div>
 
         {/* 星球区域(已清空) */}
-        <div className={`text-center text-gray-500 text-lg transition-all duration-1000 ${
-          animationStage >= 3 ? 'opacity-100' : 'opacity-0'
-        }`}>
-          星球已清空,等待新的设计...
+        <div 
+          className="flex-1 flex items-center justify-center transition-opacity duration-1000"
+          style={{ 
+            opacity: animationStage >= 3 ? 1 : 0,
+            transitionDelay: '0.6s'
+          }}
+        >
+          <p className="text-gray-500 text-lg">
+            星球已清空,等待新的设计...
+          </p>
         </div>
-      </div>
+      </main>
 
-      {/* 页脚 */}
-      <div className="py-6 text-center relative z-10 bg-black">
-        <p className="text-xs text-gray-400 tracking-wide">
-          Made by CSIG 云产品一部 Elisedai · Powered by GPT-4o
-        </p>
-      </div>
+      {/* 底部信息 */}
+      <footer 
+        className="py-6 text-center text-sm text-gray-600 relative z-10 transition-opacity duration-1000"
+        style={{ 
+          opacity: animationStage >= 3 ? 1 : 0,
+          transitionDelay: '0.9s'
+        }}
+      >
+        Made by CSIG 云产品一部 Elisedai · Powered by GPT-4o
+      </footer>
 
+      {/* CSS动画 */}
       <style>{`
         @keyframes twinkle {
-          0%, 100% {
-            opacity: 0.3;
-          }
-          50% {
-            opacity: 1;
-          }
+          0%, 100% { opacity: 0.3; }
+          50% { opacity: 1; }
         }
         
-        .animate-twinkle {
-          animation: twinkle 3s ease-in-out infinite;
-        }
-        
-        @keyframes meteor {
-          0% {
-            transform: translateX(0) translateY(0) rotate(var(--angle));
-            opacity: 1;
-          }
-          100% {
-            transform: translateX(400px) translateY(400px) rotate(var(--angle));
-            opacity: 0;
-          }
-        }
-        
-        .animate-meteor {
-          animation: meteor 2.5s linear forwards;
-        }
-        
-        /* 流星尾迹 */
-        .animate-meteor::after {
-          content: '';
-          position: absolute;
-          top: 50%;
-          left: 50%;
-          width: 150px;
-          height: 2px;
-          background: linear-gradient(to right, rgba(255, 255, 255, 0.9), rgba(255, 255, 255, 0.5), transparent);
-          transform: translate(-100%, -50%);
-          filter: blur(1px);
+        @keyframes float {
+          0%, 100% { transform: translateY(0) rotate(0deg); }
+          50% { transform: translateY(-20px) rotate(5deg); }
         }
       `}</style>
     </div>
