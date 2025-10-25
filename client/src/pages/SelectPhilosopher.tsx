@@ -122,18 +122,38 @@ export default function SelectPhilosopher() {
           </button>
 
           {/* 右侧导航链接 */}
-          <div className="flex items-center gap-6">
+          <div className="flex items-center gap-8">
             <button
               onClick={() => setLocation("/")}
-              className="text-sm text-white/80 hover:text-white transition-colors"
+              className="relative text-base text-white/80 hover:text-white transition-colors group"
             >
               首页
+              <span className="absolute bottom-0 left-0 w-0 h-px bg-white group-hover:w-full transition-all duration-300"></span>
             </button>
             <a
-              href="#"
-              className="text-sm text-white/80 hover:text-white transition-colors"
+              href="#concept"
+              className="relative text-base text-white/80 hover:text-white transition-colors group"
             >
               设计理念
+              <span className="absolute bottom-0 left-0 w-0 h-px bg-white group-hover:w-full transition-all duration-300"></span>
+            </a>
+            <a 
+              href="https://nops.woa.com/pigeon/v1/tools/add_chat?chatId=ww235627801068712&msgContent=hi%EF%BC%8C%E6%AC%A2%E8%BF%8E%E5%8A%A0%E5%85%A5%E2%80%9C%E6%AF%92%E8%88%8C%E5%93%B2%E5%AD%A6%E5%AE%B6%E2%80%9D%E5%BB%BA%E8%AE%AE%E5%8F%8D%E9%A6%88%E7%BE%A4%EF%BD%9E%20" 
+              target="_blank" 
+              rel="noopener noreferrer"
+              className="relative text-base text-white/80 hover:text-white transition-colors group"
+            >
+              意见反馈 ↗
+              <span className="absolute bottom-0 left-0 w-0 h-px bg-white group-hover:w-full transition-all duration-300"></span>
+            </a>
+            <a 
+              href="https://km.woa.com/group/46663/articles/show/604677" 
+              target="_blank" 
+              rel="noopener noreferrer"
+              className="relative text-base text-white/80 hover:text-white transition-colors group"
+            >
+              求点赞评论 ↗
+              <span className="absolute bottom-0 left-0 w-0 h-px bg-white group-hover:w-full transition-all duration-300"></span>
             </a>
           </div>
         </div>
