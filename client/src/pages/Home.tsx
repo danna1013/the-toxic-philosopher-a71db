@@ -174,14 +174,6 @@ export default function Home() {
           <br className="hidden md:block" />
           <span className="md:inline-block md:ml-2">在此等你</span>
         </p>
-        {/* 哲学家简介 */}
-        <div className="text-sm md:text-base text-gray-600 mb-12 md:mb-16 lg:mb-20 text-center leading-relaxed max-w-3xl animate-fade-in-up" style={{animationDelay: '0.5s'}}>
-          <p className="mb-2"><span className="font-medium text-gray-800">苏格拉底:</span> 古希腊"街头杠精",专治各种不懂装懂。</p>
-          <p className="mb-2"><span className="font-medium text-gray-800">维特根斯坦:</span> 哲学界的"拆墙工",专拆语言骗局。</p>
-          <p className="mb-2"><span className="font-medium text-gray-800">尼采:</span> 宣布"上帝已死"的哲学摇滚巨星。</p>
-          <p className="mb-2"><span className="font-medium text-gray-800">康德:</span> 准时散步的"哥尼斯堡时钟",为理性划界。</p>
-          <p><span className="font-medium text-gray-800">弗洛伊德:</span> 告诉你"你并不完全是自己的主人"的老爷爷。</p>
-        </div>
 
         {/* Logo区域 - 可点击,增大尺寸 */}
         <div className="flex flex-col items-center mb-12 md:mb-16 lg:mb-20 animate-fade-in-up" style={{animationDelay: '0.6s'}}>
