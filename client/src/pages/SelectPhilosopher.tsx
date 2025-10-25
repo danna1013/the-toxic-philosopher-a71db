@@ -1,9 +1,64 @@
 import { useEffect, useState } from "react";
 import { useLocation } from "wouter";
 
+// 哲学家数据
+const philosophers = [
+  {
+    id: 'socrates',
+    name: '苏格拉底',
+    nameEn: 'Socrates',
+    toxic: '你真的懂吗?',
+    intro: '用反问拆穿你的无知',
+    position: { top: '8%' },
+    size: 140,
+    image: '/planet-1-socrates.png'
+  },
+  {
+    id: 'nietzsche',
+    name: '尼采',
+    nameEn: 'Nietzsche',
+    toxic: '别这么平庸',
+    intro: '用直言击碎你的幻想',
+    position: { top: '25%' },
+    size: 180,
+    image: '/planet-2-nietzsche.png'
+  },
+  {
+    id: 'wittgenstein',
+    name: '维特根斯坦',
+    nameEn: 'Wittgenstein',
+    toxic: '你的逻辑有问题',
+    intro: '用逻辑揭露你的混乱',
+    position: { top: '45%' },
+    size: 200,
+    image: '/planet-3-wittgenstein.png'
+  },
+  {
+    id: 'kant',
+    name: '康德',
+    nameEn: 'Kant',
+    toxic: '你配谈道德吗?',
+    intro: '用理性审判你的行为',
+    position: { top: '65%' },
+    size: 170,
+    image: '/planet-4-kant.png'
+  },
+  {
+    id: 'freud',
+    name: '弗洛伊德',
+    nameEn: 'Freud',
+    toxic: '你在压抑什么?',
+    intro: '用潜意识揭开你的伪装',
+    position: { top: '83%' },
+    size: 140,
+    image: '/planet-5-freud.png'
+  }
+];
+
 export default function SelectPhilosopher() {
   const [, setLocation] = useLocation();
   const [animationStage, setAnimationStage] = useState(0);
+  const [hoveredPlanet, setHoveredPlanet] = useState<string | null>(null);
   const [meteors, setMeteors] = useState<Array<{
     id: number;
     x: number;
@@ -15,15 +70,12 @@ export default function SelectPhilosopher() {
   }>>([]);
 
   useEffect(() => {
-    // 阶段1: 初始状态(白色背景)
     setAnimationStage(1);
     
-    // 阶段2: 开始渐变(0.1秒后)
     const timer1 = setTimeout(() => {
       setAnimationStage(2);
     }, 100);
 
-    // 阶段3: 完全显现(1秒后)
     const timer2 = setTimeout(() => {
       setAnimationStage(3);
     }, 1000);
@@ -34,7 +86,7 @@ export default function SelectPhilosopher() {
     };
   }, []);
 
-  // 流星效果 - 优化版(从斜上方到斜下方)
+  // 流星效果
   useEffect(() => {
     const interval = setInterval(() => {
       const startX = Math.random() * 100;
@@ -54,42 +106,37 @@ export default function SelectPhilosopher() {
           createdAt: Date.now(),
         },
       ]);
-    }, 2000); // 每2秒一颗
+    }, 2000);
 
     return () => clearInterval(interval);
   }, []);
 
-  // 根据动画阶段计算背景色
   const getBackgroundColor = () => {
-    if (animationStage === 1) return 'rgb(255, 255, 255)'; // 白色
-    if (animationStage === 2) return 'rgb(0, 0, 0)'; // 开始渐变到黑色
-    return 'rgb(0, 0, 0)'; // 纯黑
+    if (animationStage === 1) return 'rgb(255, 255, 255)';
+    if (animationStage === 2) return 'rgb(0, 0, 0)';
+    return 'rgb(0, 0, 0)';
   };
 
-  // 生成星星 - 三层大小 + 闪烁分类
+  // 生成星星
   const stars = Array.from({ length: 200 }, (_, i) => {
     const rand = Math.random();
     let size;
     if (rand < 0.7) {
-      // 70% 小星星 (2-3px)
       size = Math.random() * 1 + 2;
     } else if (rand < 0.95) {
-      // 25% 中星星 (3-4px)
       size = Math.random() * 1 + 3;
     } else {
-      // 5% 大星星 (5-6px)
       size = Math.random() * 1 + 5;
     }
     
-    // 闪烁分类: 60%稳定, 30%缓慢闪烁, 10%快速闪烁
     const twinkleRand = Math.random();
     let twinkleType;
     if (twinkleRand < 0.6) {
-      twinkleType = 'none'; // 60% 不闪烁
+      twinkleType = 'none';
     } else if (twinkleRand < 0.9) {
-      twinkleType = 'slow'; // 30% 缓慢闪烁
+      twinkleType = 'slow';
     } else {
-      twinkleType = 'fast'; // 10% 快速闪烁
+      twinkleType = 'fast';
     }
     
     return {
@@ -99,10 +146,63 @@ export default function SelectPhilosopher() {
       size,
       opacity: Math.random() * 0.5 + 0.5,
       twinkleType,
-      duration: twinkleType === 'slow' ? Math.random() * 3 + 5 : Math.random() * 1 + 2, // 慢:5-8秒, 快:2-3秒
-      delay: Math.random() * 10, // 0-10秒随机延迟
+      duration: twinkleType === 'slow' ? Math.random() * 3 + 5 : Math.random() * 1 + 2,
+      delay: Math.random() * 10,
     };
   });
+
+  // 渲染星球
+  const renderPlanet = (philosopher: typeof philosophers[0]) => {
+    const isHovered = hoveredPlanet === philosopher.id;
+    const isOtherHovered = hoveredPlanet && hoveredPlanet !== philosopher.id;
+
+    return (
+      <div
+        key={philosopher.id}
+        className="absolute left-1/2 transform -translate-x-1/2 cursor-pointer transition-all duration-500"
+        style={{
+          ...philosopher.position,
+          opacity: isOtherHovered ? 0.3 : 1,
+          filter: isOtherHovered ? 'blur(3px)' : 'none',
+          zIndex: isHovered ? 20 : 10,
+        }}
+        onMouseEnter={() => setHoveredPlanet(philosopher.id)}
+        onMouseLeave={() => setHoveredPlanet(null)}
+        onClick={() => setLocation(`/chat/${philosopher.id}`)}
+      >
+        <div className="relative" style={{ width: `${philosopher.size}px`, height: `${philosopher.size}px` }}>
+          {/* 星球图片 */}
+          <img
+            src={philosopher.image}
+            alt={philosopher.name}
+            className="w-full h-full object-contain transition-all duration-500"
+            style={{
+              transform: isHovered ? 'scale(1.2)' : 'scale(1)',
+              filter: isHovered ? 'brightness(1.15) drop-shadow(0 0 30px rgba(255,255,255,0.4))' : 'brightness(1)',
+            }}
+          />
+
+          {/* 悬停信息卡片 */}
+          {isHovered && (
+            <div
+              className="absolute left-full ml-8 top-1/2 transform -translate-y-1/2 bg-black/90 backdrop-blur-sm border border-white/20 rounded-lg p-4 min-w-[220px] animate-fadeIn"
+              style={{
+                boxShadow: '0 8px 32px rgba(0,0,0,0.5)',
+              }}
+            >
+              <div className="text-white font-bold text-lg mb-1">{philosopher.name}</div>
+              <div className="text-gray-400 text-sm mb-2">{philosopher.nameEn}</div>
+              <div className="text-red-400 text-sm font-medium mb-2">⚠️ {philosopher.toxic}</div>
+              <div className="text-gray-300 text-xs">{philosopher.intro}</div>
+              <div className="mt-3 text-center">
+                <span className="text-white/80 text-xs">点击进入对话 →</span>
+              </div>
+            </div>
+          )}
+        </div>
+      </div>
+    );
+  };
 
   return (
     <div 
@@ -112,7 +212,6 @@ export default function SelectPhilosopher() {
       {/* 导航栏 */}
       <nav className="fixed top-0 left-0 right-0 z-50 bg-black/90 backdrop-blur-sm">
         <div className="px-8 py-5 flex items-center justify-between">
-          {/* 左侧品牌名 */}
           <button
             onClick={() => setLocation("/")}
             className="flex flex-col gap-0.5 hover:opacity-70 transition-opacity"
@@ -121,7 +220,6 @@ export default function SelectPhilosopher() {
             <div className="text-[10px] font-medium tracking-[0.2em] text-gray-400">THE TOXIC PHILOSOPHER</div>
           </button>
 
-          {/* 右侧导航链接 */}
           <div className="flex items-center gap-8">
             <button
               onClick={() => setLocation("/")}
@@ -194,7 +292,6 @@ export default function SelectPhilosopher() {
                 animation: `meteorMove-${meteor.id} 3.5s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards`,
               }}
             >
-              {/* 流星核心 */}
               <div
                 className="absolute rounded-full"
                 style={{
@@ -205,7 +302,6 @@ export default function SelectPhilosopher() {
                              0 0 ${meteor.size * 5}px ${meteor.size * 3}px rgba(255,255,255,0.4)`,
                 }}
               />
-              {/* 流星尾迹 */}
               <div
                 className="absolute"
                 style={{
@@ -236,36 +332,6 @@ export default function SelectPhilosopher() {
             </div>
           );
         })}
-
-        {/* 流动的白色曲线装饰 */}
-        {animationStage >= 2 && (
-          <>
-            <div
-              className="absolute"
-              style={{
-                top: '20%',
-                left: '10%',
-                width: '300px',
-                height: '300px',
-                border: '1px solid rgba(255,255,255,0.03)',
-                borderRadius: '50%',
-                animation: 'float 20s ease-in-out infinite',
-              }}
-            />
-            <div
-              className="absolute"
-              style={{
-                top: '60%',
-                right: '15%',
-                width: '200px',
-                height: '200px',
-                border: '1px solid rgba(255,255,255,0.02)',
-                borderRadius: '50%',
-                animation: 'float 25s ease-in-out infinite reverse',
-              }}
-            />
-          </>
-        )}
       </div>
 
       {/* 主要内容 */}
@@ -279,24 +345,36 @@ export default function SelectPhilosopher() {
           }}
         >
           <h1 className="text-6xl font-bold mb-4 text-white">
-            选择你的哲学导师
+            宇宙不在乎你的困惑
           </h1>
           <p className="text-xl text-gray-400">
-            五位思想之光,在宇宙中等待
+            选一个,或者滚
           </p>
         </div>
 
-        {/* 星球区域(已清空) */}
+        {/* 星球项链区域 */}
         <div 
-          className="flex-1 flex items-center justify-center transition-opacity duration-1000"
+          className="flex-1 flex items-center justify-center py-12 transition-opacity duration-1000"
           style={{ 
             opacity: animationStage >= 3 ? 1 : 0,
             transitionDelay: '0.6s'
           }}
         >
-          <p className="text-gray-500 text-lg">
-            星球已清空,等待新的设计...
-          </p>
+          <div className="relative" style={{ width: '600px', height: '900px' }}>
+            {/* 竖直发光连接线 */}
+            <div 
+              className="absolute left-1/2 top-0 bottom-0 transform -translate-x-1/2"
+              style={{
+                width: '2px',
+                background: 'linear-gradient(to bottom, rgba(255,255,255,0) 0%, rgba(255,255,255,0.6) 10%, rgba(255,255,255,0.6) 90%, rgba(255,255,255,0) 100%)',
+                boxShadow: '0 0 20px rgba(255,255,255,0.5), 0 0 40px rgba(255,255,255,0.3)',
+                filter: 'blur(0.5px)',
+              }}
+            />
+
+            {/* 渲染所有星球 */}
+            {philosophers.map((philosopher) => renderPlanet(philosopher))}
+          </div>
         </div>
       </main>
 
@@ -318,9 +396,19 @@ export default function SelectPhilosopher() {
           50% { opacity: 1; }
         }
         
-        @keyframes float {
-          0%, 100% { transform: translateY(0) rotate(0deg); }
-          50% { transform: translateY(-20px) rotate(5deg); }
+        @keyframes fadeIn {
+          from {
+            opacity: 0;
+            transform: translateX(-10px) translateY(-50%);
+          }
+          to {
+            opacity: 1;
+            transform: translateX(0) translateY(-50%);
+          }
+        }
+
+        .animate-fadeIn {
+          animation: fadeIn 0.3s ease-out forwards;
         }
       `}</style>
     </div>
