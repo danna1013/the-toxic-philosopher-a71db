@@ -66,7 +66,7 @@ export default function SelectPhilosopher() {
     return 'rgb(0, 0, 0)'; // 纯黑
   };
 
-  // 生成星星 - 三层大小
+  // 生成星星 - 三层大小 + 闪烁分类
   const stars = Array.from({ length: 200 }, (_, i) => {
     const rand = Math.random();
     let size;
@@ -80,13 +80,27 @@ export default function SelectPhilosopher() {
       // 5% 大星星 (5-6px)
       size = Math.random() * 1 + 5;
     }
+    
+    // 闪烁分类: 60%稳定, 30%缓慢闪烁, 10%快速闪烁
+    const twinkleRand = Math.random();
+    let twinkleType;
+    if (twinkleRand < 0.6) {
+      twinkleType = 'none'; // 60% 不闪烁
+    } else if (twinkleRand < 0.9) {
+      twinkleType = 'slow'; // 30% 缓慢闪烁
+    } else {
+      twinkleType = 'fast'; // 10% 快速闪烁
+    }
+    
     return {
       id: i,
       x: Math.random() * 100,
       y: Math.random() * 100,
       size,
       opacity: Math.random() * 0.5 + 0.5,
-      duration: Math.random() * 2 + 3, // 3-5秒
+      twinkleType,
+      duration: twinkleType === 'slow' ? Math.random() * 3 + 5 : Math.random() * 1 + 2, // 慢:5-8秒, 快:2-3秒
+      delay: Math.random() * 10, // 0-10秒随机延迟
     };
   });
 
@@ -140,8 +154,9 @@ export default function SelectPhilosopher() {
               backgroundColor: 'white',
               boxShadow: star.size > 4 ? `0 0 ${star.size * 2}px rgba(255,255,255,0.8)` : 'none',
               opacity: star.opacity,
-              animation: `twinkle ${star.duration}s ease-in-out infinite`,
-              willChange: 'opacity',
+              animation: star.twinkleType !== 'none' ? `twinkle ${star.duration}s ease-in-out infinite` : 'none',
+              animationDelay: `${star.delay}s`,
+              willChange: star.twinkleType !== 'none' ? 'opacity' : 'auto',
             }}
           />
         ))}
