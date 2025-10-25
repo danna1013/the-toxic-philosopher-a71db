@@ -10,6 +10,7 @@ interface Philosopher {
   image: string;
   size: number;
   top: string;
+  color: string;
 }
 
 const philosophers: Philosopher[] = [
@@ -18,50 +19,55 @@ const philosophers: Philosopher[] = [
     name: '苏格拉底',
     nameEn: 'Socrates',
     warning: '⚠️ 你真的懂吗?',
-    description: '古希腊"街头杠精",专治各种不懂装懂。',
+    description: '古希腊“街头杠精”,专治各种不懂装懂。',
     image: '/web-socrates.webp',
     size: 120,
     top: '15%',
+    color: '#fcd34d',
   },
   {
     id: 'nietzsche',
     name: '尼采',
     nameEn: 'Nietzsche',
     warning: '⚠️ 别这么平庸',
-    description: '宣布"上帝已死"的哲学摇滚巨星。',
+    description: '宣布“上帝已死”的哲学摇滚巨星。',
     image: '/web-nietzsche.webp',
     size: 240,
     top: '30%',
+    color: '#fb923c',
   },
   {
     id: 'wittgenstein',
     name: '维特根斯坦',
     nameEn: 'Wittgenstein',
     warning: '⚠️ 你的逻辑有问题',
-    description: '哲学界的"拆墙工",专拆语言骗局。',
+    description: '哲学界的“拆墙工”,专拆语言骗局。',
     image: '/web-wittgenstein.webp',
     size: 300,
     top: '50%',
+    color: '#d4a574',
   },
   {
     id: 'kant',
     name: '康德',
     nameEn: 'Kant',
     warning: '⚠️ 你配谈道德吗?',
-    description: '准时散步的"哥尼斯堡时钟",为理性划界。',
+    description: '准时散步的“哥尼斯堡时钟”,为理性划界。',
     image: '/web-kant.webp',
     size: 200,
     top: '72%',
+    color: '#60a5fa',
   },
   {
     id: 'freud',
     name: '弗洛伊德',
     nameEn: 'Freud',
     warning: '⚠️ 你在压抑什么?',
-    description: '告诉你"你并不完全是自己的主人"的老爷爷。',
+    description: '告诉你“你并不完全是自己的主人”的老爷爷。',
     image: '/web-freud.webp',
     size: 160,
     top: '88%',
+    color: '#34d399',
   },
 ];
 
@@ -96,8 +102,8 @@ export default function SelectPhilosopher() {
   return (
     <div className="min-h-screen bg-black text-white relative overflow-hidden">
       {/* 星空背景 */}
-      <div className="absolute inset-0">
-        {/* 星星 */}
+      <div className="absolute inset-0 overflow-hidden">
+        {/* 背景星星 */}
         {[...Array(200)].map((_, i) => {
           const size = Math.random();
           const shouldTwinkle = Math.random();
@@ -135,8 +141,12 @@ export default function SelectPhilosopher() {
         {/* 流星 - 带渐变尾巴 */}
         {[
           { top: 10, left: 20, delay: 0 },
-          { top: 25, left: 60, delay: 2 },
-          { top: 15, left: 80, delay: 4 },
+          { top: 25, left: 60, delay: 2.5 },
+          { top: 15, left: 80, delay: 5 },
+          { top: 45, left: 15, delay: 7.5 },
+          { top: 60, left: 70, delay: 10 },
+          { top: 75, left: 35, delay: 12.5 },
+          { top: 85, left: 85, delay: 15 },
         ].map((meteor, i) => (
           <div
             key={`meteor-${i}`}
@@ -221,14 +231,36 @@ export default function SelectPhilosopher() {
             onMouseLeave={() => setHoveredId(null)}
             onClick={() => handleSelect(phil.id)}
           >
+            {/* 光晕层 - 默认脉动 */}
+            <div 
+              className="absolute inset-0 rounded-full animate-glow-pulse"
+              style={{
+                background: `radial-gradient(circle, ${phil.color}50 0%, ${phil.color}30 40%, ${phil.color}15 70%, transparent 100%)`,
+                filter: 'blur(15px)',
+                pointerEvents: 'none',
+              }}
+            />
+            
+            {/* 光晕层 - 悬停增强 */}
+            {hoveredId === phil.id && (
+              <div 
+                className="absolute inset-0 rounded-full animate-glow-strong"
+                style={{
+                  background: `radial-gradient(circle, ${phil.color}70 0%, ${phil.color}40 50%, ${phil.color}20 75%, transparent 100%)`,
+                  filter: 'blur(20px)',
+                  pointerEvents: 'none',
+                }}
+              />
+            )}
+            
             {/* 星球图片 */}
             <img
               src={phil.image}
               alt={phil.name}
-              className="w-full h-full object-contain"
+              className="relative w-full h-full object-contain z-10"
               loading="eager"
               style={{
-                filter: hoveredId === phil.id ? 'brightness(1.2) drop-shadow(0 0 30px currentColor)' : 'brightness(1)',
+                filter: hoveredId === phil.id ? 'brightness(1.2) drop-shadow(0 0 30px currentColor)' : 'brightness(1) drop-shadow(0 0 10px rgba(255,255,255,0.3))',
                 opacity: imagesLoaded ? 1 : 0,
                 transition: 'filter 0.3s ease, opacity 0.5s ease',
               }}
@@ -289,6 +321,9 @@ export default function SelectPhilosopher() {
         }
         .animate-meteor {
           animation: meteor 3.5s cubic-bezier(0.55, 0.085, 0.68, 0.53) infinite;
+          /* 初始状态保持45度旋转 */
+          transform: rotate(45deg);
+          opacity: 0;
         }
         
         /* 分步入场动画 */
@@ -315,6 +350,40 @@ export default function SelectPhilosopher() {
           animation: fadeInStep3 1s ease-out 2.3s both;
         }
         
+        /* 星云和光云动画 */
+        @keyframes pulse-slow {
+          0%, 100% { opacity: 0.25; transform: scale(1); }
+          50% { opacity: 0.45; transform: scale(1.15); }
+        }
+        @keyframes pulse-slower {
+          0%, 100% { opacity: 0.2; transform: scale(1); }
+          50% { opacity: 0.4; transform: scale(1.2); }
+        }
+        @keyframes float {
+          0%, 100% { transform: translate(0, 0); }
+          25% { transform: translate(10px, -10px); }
+          50% { transform: translate(20px, 0); }
+          75% { transform: translate(10px, 10px); }
+        }
+        @keyframes float-delayed {
+          0%, 100% { transform: translate(0, 0); }
+          25% { transform: translate(-10px, 10px); }
+          50% { transform: translate(-20px, 0); }
+          75% { transform: translate(-10px, -10px); }
+        }
+        .animate-pulse-slow {
+          animation: pulse-slow 8s ease-in-out infinite;
+        }
+        .animate-pulse-slower {
+          animation: pulse-slower 10s ease-in-out infinite;
+        }
+        .animate-float {
+          animation: float 20s ease-in-out infinite;
+        }
+        .animate-float-delayed {
+          animation: float-delayed 25s ease-in-out infinite;
+        }
+        
         /* 信息卡片动画 */
         @keyframes fadeIn {
           from { opacity: 0; transform: translateY(-50%) translateX(20px); }
@@ -322,6 +391,34 @@ export default function SelectPhilosopher() {
         }
         .animate-fadeIn {
           animation: fadeIn 0.3s ease-out;
+        }
+        
+        /* 星球光晕动画 */
+        @keyframes glow-pulse {
+          0%, 100% { 
+            opacity: 0.4; 
+            transform: scale(1.08); 
+          }
+          50% { 
+            opacity: 0.6; 
+            transform: scale(1.12); 
+          }
+        }
+        @keyframes glow-strong {
+          0%, 100% { 
+            opacity: 0.6; 
+            transform: scale(1.15); 
+          }
+          50% { 
+            opacity: 0.8; 
+            transform: scale(1.2); 
+          }
+        }
+        .animate-glow-pulse {
+          animation: glow-pulse 2.5s ease-in-out infinite;
+        }
+        .animate-glow-strong {
+          animation: glow-strong 1.2s ease-in-out infinite;
         }
       `}</style>
     </div>
