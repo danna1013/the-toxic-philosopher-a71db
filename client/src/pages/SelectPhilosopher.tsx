@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { useLocation } from 'wouter';
 
 interface Philosopher {
@@ -68,6 +68,26 @@ const philosophers: Philosopher[] = [
 export default function SelectPhilosopher() {
   const [, setLocation] = useLocation();
   const [hoveredId, setHoveredId] = useState<string | null>(null);
+  const [imagesLoaded, setImagesLoaded] = useState(false);
+
+  // 预加载所有图片
+  useEffect(() => {
+    const imagePromises = philosophers.map((phil) => {
+      return new Promise((resolve, reject) => {
+        const img = new Image();
+        img.onload = resolve;
+        img.onerror = reject;
+        img.src = phil.image;
+      });
+    });
+
+    Promise.all(imagePromises)
+      .then(() => setImagesLoaded(true))
+      .catch((err) => {
+        console.error('Failed to preload images:', err);
+        setImagesLoaded(true); // 即使失败也显示
+      });
+  }, []);
 
   const handleSelect = (id: string) => {
     setLocation(`/chat/${id}`);
@@ -77,19 +97,67 @@ export default function SelectPhilosopher() {
     <div className="min-h-screen bg-black text-white relative overflow-hidden">
       {/* 星空背景 */}
       <div className="absolute inset-0">
-        {[...Array(200)].map((_, i) => (
+        {/* 星星 */}
+        {[...Array(200)].map((_, i) => {
+          const size = Math.random();
+          const shouldTwinkle = Math.random();
+          let twinkleClass = '';
+          let twinkleDelay = 0;
+          
+          if (shouldTwinkle > 0.6) {
+            // 40% 星星保持稳定
+            twinkleClass = '';
+          } else if (shouldTwinkle > 0.3) {
+            // 30% 缓慢闪烁
+            twinkleClass = 'animate-twinkle-slow';
+            twinkleDelay = Math.random() * 10;
+          } else {
+            // 30% 快速闪烁
+            twinkleClass = 'animate-twinkle-fast';
+            twinkleDelay = Math.random() * 10;
+          }
+          
+          return (
+            <div
+              key={`star-${i}`}
+              className={`absolute rounded-full bg-white ${twinkleClass}`}
+              style={{
+                width: size > 0.7 ? '6px' : size > 0.4 ? '4px' : '2px',
+                height: size > 0.7 ? '6px' : size > 0.4 ? '4px' : '2px',
+                top: Math.random() * 100 + '%',
+                left: Math.random() * 100 + '%',
+                animationDelay: twinkleDelay + 's',
+              }}
+            />
+          );
+        })}
+        
+        {/* 流星 - 带渐变尾巴 */}
+        {[...Array(3)].map((_, i) => (
           <div
-            key={i}
-            className="absolute rounded-full bg-white animate-twinkle"
+            key={`meteor-${i}`}
+            className="absolute animate-meteor"
             style={{
-              width: Math.random() * 3 + 1 + 'px',
-              height: Math.random() * 3 + 1 + 'px',
-              top: Math.random() * 100 + '%',
+              top: Math.random() * 30 + '%',
               left: Math.random() * 100 + '%',
-              animationDelay: Math.random() * 3 + 's',
-              opacity: Math.random() * 0.7 + 0.3,
+              animationDelay: i * 2 + 's',
             }}
-          />
+          >
+            {/* 流星头部 */}
+            <div className="w-2 h-2 bg-white rounded-full" style={{
+              boxShadow: '0 0 8px 3px rgba(255,255,255,0.9)',
+            }} />
+            {/* 流星尾巴 - 多层渐变 */}
+            <div className="absolute top-0 left-0 w-[200px] h-[2px]" style={{
+              background: 'linear-gradient(to right, rgba(255,255,255,0.9) 0%, rgba(255,255,255,0.7) 20%, rgba(255,255,255,0.4) 50%, rgba(255,255,255,0.1) 80%, transparent 100%)',
+              filter: 'blur(1px)',
+              transformOrigin: 'left center',
+            }} />
+            <div className="absolute top-0 left-0 w-[150px] h-[1px]" style={{
+              background: 'linear-gradient(to right, rgba(255,255,255,1) 0%, rgba(255,255,255,0.8) 30%, rgba(255,255,255,0.3) 70%, transparent 100%)',
+              transformOrigin: 'left center',
+            }} />
+          </div>
         ))}
       </div>
 
@@ -107,12 +175,12 @@ export default function SelectPhilosopher() {
         </div>
       </nav>
 
-      {/* 标题 */}
+      {/* 标题 - 分步动画 */}
       <div className="relative z-10 text-center pt-12 pb-8">
-        <h1 className="text-5xl font-bold mb-4 tracking-wider">
+        <h1 className="text-5xl font-bold mb-4 tracking-wider animate-fadeInStep1">
           宇宙不在乎你的困惑
         </h1>
-        <p className="text-gray-400 text-lg tracking-wider">选一个,或者滚</p>
+        <p className="text-gray-400 text-2xl md:text-3xl tracking-wider font-light animate-fadeInStep2">选一个,或者滚</p>
       </div>
 
       {/* 竖直发光连接线 */}
@@ -126,8 +194,8 @@ export default function SelectPhilosopher() {
         />
       </div>
 
-      {/* 星球容器 */}
-      <div className="relative h-[1200px] w-full">
+      {/* 星球容器 - 延迟显示 */}
+      <div className="relative h-[1200px] w-full animate-fadeInStep3">
         {philosophers.map((phil) => (
           <div
             key={phil.id}
@@ -136,7 +204,7 @@ export default function SelectPhilosopher() {
               top: phil.top,
               width: phil.size + 'px',
               height: phil.size + 'px',
-              transform: `translate(calc(-50% + ${phil.id === 'wittgenstein' ? '45px' : '0px'}), -50%) scale(${hoveredId === phil.id ? 1.15 : hoveredId && hoveredId !== phil.id ? 0.85 : 1})`,
+              transform: `translate(-50%, -50%) scale(${hoveredId === phil.id ? 1.15 : hoveredId && hoveredId !== phil.id ? 0.85 : 1})`,
               opacity: hoveredId && hoveredId !== phil.id ? 0.3 : 1,
               filter: hoveredId && hoveredId !== phil.id ? 'blur(3px)' : 'none',
             }}
@@ -146,12 +214,14 @@ export default function SelectPhilosopher() {
           >
             {/* 星球图片 */}
             <img
-              src={`${phil.image}?t=${Date.now()}`}
+              src={phil.image}
               alt={phil.name}
               className="w-full h-full object-contain"
+              loading="eager"
               style={{
                 filter: hoveredId === phil.id ? 'brightness(1.2) drop-shadow(0 0 30px currentColor)' : 'brightness(1)',
-                transition: 'filter 0.3s ease',
+                opacity: imagesLoaded ? 1 : 0,
+                transition: 'filter 0.3s ease, opacity 0.5s ease',
               }}
             />
 
@@ -175,16 +245,71 @@ export default function SelectPhilosopher() {
       </footer>
 
       <style>{`
-        @keyframes twinkle {
+        /* 星星闪烁动画 */
+        @keyframes twinkleSlow {
           0%, 100% { opacity: 0.3; }
           50% { opacity: 1; }
         }
+        @keyframes twinkleFast {
+          0%, 100% { opacity: 0.2; }
+          50% { opacity: 0.9; }
+        }
+        .animate-twinkle-slow {
+          animation: twinkleSlow 5s ease-in-out infinite;
+        }
+        .animate-twinkle-fast {
+          animation: twinkleFast 2.5s ease-in-out infinite;
+        }
+        
+        /* 流星动画 - 从左上到右下 */
+        @keyframes meteor {
+          0% {
+            transform: translate(0, 0) rotate(45deg);
+            opacity: 0;
+          }
+          10% {
+            opacity: 1;
+          }
+          90% {
+            opacity: 1;
+          }
+          100% {
+            transform: translate(400px, 400px) rotate(45deg);
+            opacity: 0;
+          }
+        }
+        .animate-meteor {
+          animation: meteor 3.5s cubic-bezier(0.55, 0.085, 0.68, 0.53) infinite;
+        }
+        
+        /* 分步入场动画 */
+        @keyframes fadeInStep1 {
+          0% { opacity: 0; transform: translateY(20px); }
+          100% { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes fadeInStep2 {
+          0% { opacity: 0; transform: translateY(20px); }
+          100% { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes fadeInStep3 {
+          0% { opacity: 0; }
+          100% { opacity: 1; }
+        }
+        
+        .animate-fadeInStep1 {
+          animation: fadeInStep1 0.8s ease-out 0.3s both;
+        }
+        .animate-fadeInStep2 {
+          animation: fadeInStep2 0.8s ease-out 1.3s both;
+        }
+        .animate-fadeInStep3 {
+          animation: fadeInStep3 1s ease-out 2.3s both;
+        }
+        
+        /* 信息卡片动画 */
         @keyframes fadeIn {
           from { opacity: 0; transform: translateY(-50%) translateX(20px); }
           to { opacity: 1; transform: translateY(-50%) translateX(0); }
-        }
-        .animate-twinkle {
-          animation: twinkle 3s ease-in-out infinite;
         }
         .animate-fadeIn {
           animation: fadeIn 0.3s ease-out;
