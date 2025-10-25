@@ -149,20 +149,21 @@ export default function SelectPhilosopher() {
           >
             <div className="relative">
               {/* 流星头部 */}
-              <div className="w-2 h-2 bg-white rounded-full relative z-10" style={{
-                boxShadow: '0 0 8px 3px rgba(255,255,255,0.9)',
+              <div className="w-3 h-3 bg-white rounded-full relative z-10" style={{
+                boxShadow: '0 0 10px 4px rgba(255,255,255,0.8), 0 0 20px 8px rgba(255,255,255,0.4)',
               }} />
-              {/* 流星尾巴 - 多层渐变,从头部正中心向后延伸 */}
-              <div className="absolute top-1/2 left-1/2 w-[200px] h-[2px]" style={{
-                background: 'linear-gradient(to left, rgba(255,255,255,0.9) 0%, rgba(255,255,255,0.7) 20%, rgba(255,255,255,0.4) 50%, rgba(255,255,255,0.1) 80%, transparent 100%)',
-                filter: 'blur(1px)',
-                transform: 'translate(-50%, -50%)',
-                transformOrigin: 'right center',
+              {/* 流星尾巴 - 在运动的反方向(左后方),从粗到细渐变 */}
+              <div className="absolute top-1/2 right-full w-[180px]" style={{
+                height: '3px',
+                background: 'linear-gradient(to left, rgba(255,255,255,0.95) 0%, rgba(255,255,255,0.8) 15%, rgba(255,255,255,0.5) 40%, rgba(255,255,255,0.2) 70%, transparent 100%)',
+                transform: 'translateY(-50%)',
+                filter: 'blur(0.5px)',
               }} />
-              <div className="absolute top-1/2 left-1/2 w-[150px] h-[1px]" style={{
-                background: 'linear-gradient(to left, rgba(255,255,255,1) 0%, rgba(255,255,255,0.8) 30%, rgba(255,255,255,0.3) 70%, transparent 100%)',
-                transform: 'translate(-50%, -50%)',
-                transformOrigin: 'right center',
+              {/* 尾巴内层 - 更亮更细 */}
+              <div className="absolute top-1/2 right-full w-[120px]" style={{
+                height: '1.5px',
+                background: 'linear-gradient(to left, rgba(255,255,255,1) 0%, rgba(255,255,255,0.9) 20%, rgba(255,255,255,0.6) 50%, rgba(255,255,255,0.2) 80%, transparent 100%)',
+                transform: 'translateY(-50%)',
               }} />
             </div>
           </div>
@@ -188,7 +189,7 @@ export default function SelectPhilosopher() {
         <h1 className="text-5xl font-bold mb-4 tracking-wider animate-fadeInStep1">
           宇宙不在乎你的困惑
         </h1>
-        <p className="text-gray-400 text-2xl md:text-3xl tracking-wider font-light animate-fadeInStep2">选一个,或者滚</p>
+        <p className="text-gray-400 text-2xl md:text-3xl tracking-wider font-light animate-fadeInStep2">选一个，或者JUST GO</p>
       </div>
 
       {/* 竖直发光连接线 */}
@@ -249,7 +250,7 @@ export default function SelectPhilosopher() {
 
       {/* 底部信息 */}
       <footer className="relative z-10 text-center pb-8 text-xs text-gray-500">
-        <p>Made by CSTG 云产品一部 Eliseblai · Powered by GPT-4o</p>
+        <p>Made by CSIG 云产品一部 Elisedai · Powered by GPT-4o</p>
       </footer>
 
       <style>{`
