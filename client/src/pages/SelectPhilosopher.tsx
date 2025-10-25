@@ -38,9 +38,7 @@ export default function SelectPhilosopher() {
       style={{ backgroundColor: getBackgroundColor() }}
     >
       {/* 导航栏 */}
-      <nav className={`fixed top-0 left-0 right-0 z-50 backdrop-blur-sm transition-all duration-500 ${
-        animationStage >= 2 ? 'bg-black/90 opacity-100' : 'bg-white/90 opacity-0'
-      }`}>
+      <nav className="fixed top-0 left-0 right-0 z-50 bg-black/90 backdrop-blur-sm">
         <div className="px-8 py-5 flex items-center justify-between">
           {/* 左侧品牌名 */}
           <button
@@ -133,11 +131,9 @@ export default function SelectPhilosopher() {
       </div>
 
       {/* 页脚 */}
-      <div className={`py-6 text-center relative z-10 transition-all duration-500 ${
-        animationStage >= 3 ? 'opacity-100' : 'opacity-0'
-      }`}>
-        <p className="text-xs text-gray-600 tracking-wide">
-          点击首页按钮返回
+      <div className="py-6 text-center relative z-10 bg-black">
+        <p className="text-xs text-gray-400 tracking-wide">
+          Made by CSIG 云产品一部 Elisedai · Powered by GPT-4o
         </p>
       </div>
 
