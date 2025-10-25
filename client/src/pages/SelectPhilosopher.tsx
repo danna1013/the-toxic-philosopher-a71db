@@ -5,108 +5,94 @@ const philosophers = [
     id: 'socrates',
     name: '苏格拉底',
     fullName: 'Socrates',
-    years: '前470-前399',
-    warning: '你真的懂吗?',
-    description: '用反问法拆穿你的自以为是',
-    quote: '"未经审视的人生不值得过"',
-    position: { top: '45%', left: '20%' }
+    size: 'large', // 180px
+    position: { top: '35%', left: '15%' }
   },
   {
     id: 'nietzsche',
     name: '尼采',
     fullName: 'Friedrich Nietzsche',
-    years: '1844-1900',
-    warning: '别这么平庸',
-    description: '用超人哲学碾压你的平庸',
-    quote: '"上帝已死"',
-    position: { top: '25%', right: '25%' }
+    size: 'medium', // 140px
+    position: { top: '20%', right: '20%' }
   },
   {
     id: 'wittgenstein',
     name: '维特根斯坦',
     fullName: 'Ludwig Wittgenstein',
-    years: '1889-1951',
-    warning: '你在说废话',
-    description: '用语言哲学揭露你的逻辑混乱',
-    quote: '"凡能够说的,都能够说清楚"',
-    position: { top: '55%', left: '50%' }
+    size: 'large', // 180px
+    position: { top: '50%', left: '45%' }
   },
   {
     id: 'kant',
     name: '康德',
     fullName: 'Immanuel Kant',
-    years: '1724-1804',
-    warning: '你的理由呢?',
-    description: '用理性批判质疑你的每个论断',
-    quote: '"有两样东西,越思考越敬畏"',
-    position: { top: '65%', right: '20%' }
+    size: 'small', // 100px
+    position: { top: '60%', right: '15%' }
   },
   {
     id: 'freud',
     name: '弗洛伊德',
     fullName: 'Sigmund Freud',
-    years: '1856-1939',
-    warning: '你在逃避什么',
-    description: '用精神分析挖出你的潜意识',
-    quote: '"梦是通往潜意识的捷径"',
-    position: { top: '70%', left: '15%' }
+    size: 'medium', // 140px
+    position: { top: '70%', left: '25%' }
   }
 ];
 
-interface Meteor {
-  id: number;
-  startX: number;
-  startY: number;
-  angle: number;
-  duration: number;
-}
-
 export default function SelectPhilosopher() {
-  const [hoveredId, setHoveredId] = useState<string | null>(null);
   const [isLoaded, setIsLoaded] = useState(false);
-  const [meteors, setMeteors] = useState<Meteor[]>([]);
 
   useEffect(() => {
     setTimeout(() => setIsLoaded(true), 100);
   }, []);
 
-  // 流星生成
-  useEffect(() => {
-    const generateMeteor = () => {
-      const newMeteor: Meteor = {
-        id: Date.now(),
-        startX: Math.random() * 100,
-        startY: Math.random() * 50,
-        angle: Math.random() * 60 - 30, // -30 to 30 degrees
-        duration: Math.random() * 1 + 1.5 // 1.5-2.5s
-      };
-      
-      setMeteors(prev => [...prev, newMeteor]);
-      
-      // 移除已完成的流星
-      setTimeout(() => {
-        setMeteors(prev => prev.filter(m => m.id !== newMeteor.id));
-      }, newMeteor.duration * 1000);
-    };
-
-    const interval = setInterval(generateMeteor, 3000);
-    return () => clearInterval(interval);
-  }, []);
-
-  const handleClick = (id: string) => {
-    window.location.href = `/chat/${id}`;
-  };
-
   // 生成星星
-  const stars = Array.from({ length: 350 }, (_, i) => ({
+  const stars = Array.from({ length: 200 }, (_, i) => ({
     id: i,
     x: Math.random() * 100,
     y: Math.random() * 100,
-    size: Math.random() * 2 + 1,
-    opacity: Math.random() * 0.5 + 0.3,
-    delay: Math.random() * 3,
-    layer: i < 200 ? 'far' : i < 300 ? 'mid' : 'near'
+    size: Math.random() * 3 + 1,
+    hasCross: Math.random() > 0.9 // 10%的星星有十字光芒
   }));
+
+  // 生成流动曲线路径
+  const generateFlowingPath = (index: number) => {
+    const startX = Math.random() * 100;
+    const startY = Math.random() * 100;
+    const curves = [];
+    
+    let x = startX;
+    let y = startY;
+    
+    for (let i = 0; i < 8; i++) {
+      const dx = (Math.random() - 0.5) * 30;
+      const dy = (Math.random() - 0.5) * 30;
+      const cx1 = x + (Math.random() - 0.5) * 20;
+      const cy1 = y + (Math.random() - 0.5) * 20;
+      const cx2 = x + dx + (Math.random() - 0.5) * 20;
+      const cy2 = y + dy + (Math.random() - 0.5) * 20;
+      
+      curves.push(`C ${cx1} ${cy1}, ${cx2} ${cy2}, ${x + dx} ${y + dy}`);
+      x += dx;
+      y += dy;
+    }
+    
+    return `M ${startX} ${startY} ${curves.join(' ')}`;
+  };
+
+  const flowingPaths = Array.from({ length: 15 }, (_, i) => ({
+    id: i,
+    path: generateFlowingPath(i),
+    opacity: Math.random() * 0.3 + 0.1
+  }));
+
+  const getSizeInPx = (size: string) => {
+    switch (size) {
+      case 'large': return 180;
+      case 'medium': return 140;
+      case 'small': return 100;
+      default: return 140;
+    }
+  };
 
   return (
     <div className={`min-h-screen bg-black text-white overflow-hidden relative transition-opacity duration-1000 ${isLoaded ? 'opacity-100' : 'opacity-0'}`}>
@@ -132,57 +118,61 @@ export default function SelectPhilosopher() {
 
       {/* 宇宙背景 */}
       <div className="absolute inset-0 pointer-events-none overflow-hidden">
+        {/* SVG流动曲线 */}
+        <svg className="absolute inset-0 w-full h-full" viewBox="0 0 100 100" preserveAspectRatio="none">
+          {flowingPaths.map(flow => (
+            <path
+              key={flow.id}
+              d={flow.path}
+              fill="none"
+              stroke="white"
+              strokeWidth="0.05"
+              opacity={flow.opacity}
+              className="animate-flow-drift"
+              style={{ animationDelay: `${flow.id * 0.5}s` }}
+            />
+          ))}
+        </svg>
+
         {/* 星星 */}
         {stars.map(star => (
           <div
             key={star.id}
-            className={`absolute rounded-full bg-white animate-twinkle-${star.layer}`}
-            style={{
-              left: `${star.x}%`,
-              top: `${star.y}%`,
-              width: `${star.size}px`,
-              height: `${star.size}px`,
-              opacity: star.opacity,
-              animationDelay: `${star.delay}s`
-            }}
-          />
-        ))}
-
-        {/* 流星 */}
-        {meteors.map(meteor => (
-          <div
-            key={meteor.id}
             className="absolute"
             style={{
-              left: `${meteor.startX}%`,
-              top: `${meteor.startY}%`,
-              transform: `rotate(${meteor.angle}deg)`
+              left: `${star.x}%`,
+              top: `${star.y}%`
             }}
           >
-            <div 
-              className="w-1 h-1 bg-white rounded-full"
+            {/* 星星圆点 */}
+            <div
+              className="bg-white rounded-full"
               style={{
-                animation: `meteor-move ${meteor.duration}s linear forwards`,
-                boxShadow: '0 0 6px 2px rgba(255,255,255,0.8)'
+                width: `${star.size}px`,
+                height: `${star.size}px`
               }}
-            >
-              {/* 流星尾迹 */}
-              <div 
-                className="absolute right-0 top-1/2 -translate-y-1/2 h-px"
-                style={{
-                  width: '80px',
-                  background: 'linear-gradient(to left, rgba(255,255,255,0.9), transparent)',
-                  animation: `meteor-tail ${meteor.duration}s linear forwards`
-                }}
-              />
-            </div>
+            />
+            {/* 十字光芒 */}
+            {star.hasCross && (
+              <>
+                <div
+                  className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 bg-white"
+                  style={{
+                    width: `${star.size * 3}px`,
+                    height: '1px'
+                  }}
+                />
+                <div
+                  className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 bg-white"
+                  style={{
+                    width: '1px',
+                    height: `${star.size * 3}px`
+                  }}
+                />
+              </>
+            )}
           </div>
         ))}
-
-        {/* 星云/光雾 */}
-        <div className="absolute top-[20%] left-[15%] w-96 h-96 bg-white/[0.02] rounded-full blur-3xl animate-nebula-1" />
-        <div className="absolute top-[60%] right-[20%] w-80 h-80 bg-white/[0.03] rounded-full blur-3xl animate-nebula-2" />
-        <div className="absolute bottom-[30%] left-[40%] w-72 h-72 bg-white/[0.02] rounded-full blur-3xl animate-nebula-3" />
       </div>
 
       {/* 主内容区 */}
@@ -198,173 +188,108 @@ export default function SelectPhilosopher() {
         </div>
 
         {/* 哲学家星球 */}
-        <div className="relative w-full max-w-6xl mx-auto" style={{ minHeight: '600px' }}>
+        <div className="relative w-full max-w-6xl mx-auto" style={{ minHeight: '700px' }}>
           {philosophers.map((phil, index) => {
-            const isHovered = hoveredId === phil.id;
+            const sizeInPx = getSizeInPx(phil.size);
             
             return (
               <div
                 key={phil.id}
-                className="absolute transition-all duration-700 cursor-pointer"
+                className="absolute transition-all duration-700 cursor-pointer animate-planet-enter"
                 style={{
                   ...phil.position,
-                  transform: isHovered ? 'translate(-50%, -50%) scale(1.2)' : 'translate(-50%, -50%)',
-                  zIndex: isHovered ? 30 : 10,
-                  filter: hoveredId && !isHovered ? 'opacity(0.3) blur(3px)' : 'none',
-                  animationDelay: `${index * 0.2}s`
+                  transform: 'translate(-50%, -50%)',
+                  animationDelay: `${index * 0.15}s`
                 }}
-                onMouseEnter={() => setHoveredId(phil.id)}
-                onMouseLeave={() => setHoveredId(null)}
-                onClick={() => handleClick(phil.id)}
               >
-                <div className="relative animate-planet-enter">
+                <div className="relative">
                   {/* 星球主体 */}
                   <div 
-                    className={`relative transition-all duration-700 ${isHovered ? '' : 'animate-planet-breathe'}`}
+                    className="relative animate-planet-float"
                     style={{
-                      width: isHovered ? '200px' : '120px',
-                      height: isHovered ? '200px' : '120px'
+                      width: `${sizeInPx}px`,
+                      height: `${sizeInPx}px`,
+                      animationDelay: `${index * 0.3}s`
                     }}
                   >
-                    {/* 外围光晕圈(多层) */}
-                    {isHovered && (
-                      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2">
-                        {[1, 2, 3, 4, 5].map(i => (
-                          <div
-                            key={i}
-                            className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 border border-white/20 rounded-full animate-glow-expand"
-                            style={{
-                              width: `${200 + i * 40}px`,
-                              height: `${200 + i * 40}px`,
-                              animationDelay: `${i * 0.1}s`
-                            }}
-                          />
-                        ))}
-                      </div>
-                    )}
-
-                    {/* 主光晕圈(椭圆) */}
+                    {/* 椭圆光圈 */}
                     <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2">
                       <div 
-                        className={`border-2 border-white rounded-full ${isHovered ? 'animate-ring-rotate-fast' : 'animate-ring-rotate-slow'}`}
+                        className="border border-white/60 rounded-full animate-ring-rotate"
                         style={{
-                          width: isHovered ? '320px' : '180px',
-                          height: isHovered ? '120px' : '70px',
+                          width: `${sizeInPx * 1.8}px`,
+                          height: `${sizeInPx * 0.6}px`,
                           transformStyle: 'preserve-3d',
                           transform: 'rotateX(75deg)',
-                          boxShadow: '0 0 20px rgba(255,255,255,0.5)'
-                        }}
-                      />
-                      {/* 内层光晕 */}
-                      <div 
-                        className={`absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 border border-white/60 rounded-full ${isHovered ? 'animate-ring-rotate-fast-reverse' : 'animate-ring-rotate-slow-reverse'}`}
-                        style={{
-                          width: isHovered ? '280px' : '160px',
-                          height: isHovered ? '105px' : '60px',
-                          transformStyle: 'preserve-3d',
-                          transform: 'rotateX(75deg)',
-                          boxShadow: '0 0 15px rgba(255,255,255,0.3)'
+                          animationDelay: `${index * 0.2}s`
                         }}
                       />
                     </div>
 
-                    {/* 星球核心 */}
+                    {/* 星球核心(带同心圆纹理) */}
                     <div 
-                      className="relative w-full h-full rounded-full bg-white border-2 border-white overflow-hidden"
+                      className="relative w-full h-full rounded-full overflow-hidden"
                       style={{
+                        background: 'linear-gradient(135deg, #ffffff 0%, #e0e0e0 50%, #c0c0c0 100%)',
                         boxShadow: `
-                          0 0 40px rgba(255,255,255,0.6),
-                          inset -10px -10px 30px rgba(0,0,0,0.3),
-                          inset 10px 10px 30px rgba(255,255,255,0.2)
+                          0 0 30px rgba(255,255,255,0.3),
+                          inset -15px -15px 40px rgba(0,0,0,0.2),
+                          inset 15px 15px 40px rgba(255,255,255,0.3)
                         `
                       }}
                     >
-                      {/* 肖像或首字 */}
-                      {isHovered ? (
-                        <div className="absolute inset-0 flex items-center justify-center bg-white animate-fade-in">
-                          <img 
-                            src={`/portrait-minimal-${phil.id}.png`}
-                            alt={phil.name}
-                            className="w-[70%] h-[70%] object-contain"
-                            style={{
-                              filter: 'grayscale(100%) contrast(1.2)'
-                            }}
-                          />
-                        </div>
-                      ) : (
-                        <div className="absolute inset-0 flex items-center justify-center bg-black">
-                          <span className="text-4xl font-bold text-white">
-                            {phil.name.charAt(0)}
-                          </span>
-                        </div>
-                      )}
+                      {/* 同心圆纹理 */}
+                      <svg className="absolute inset-0 w-full h-full" viewBox="0 0 100 100">
+                        {Array.from({ length: 40 }, (_, i) => {
+                          const radius = (i + 1) * 2.5;
+                          return (
+                            <circle
+                              key={i}
+                              cx="50"
+                              cy="50"
+                              r={radius}
+                              fill="none"
+                              stroke="black"
+                              strokeWidth="0.15"
+                              opacity={0.15 + (i % 3) * 0.05}
+                            />
+                          );
+                        })}
+                      </svg>
+
+                      {/* 首字 */}
+                      <div className="absolute inset-0 flex items-center justify-center">
+                        <span 
+                          className="font-bold text-black"
+                          style={{
+                            fontSize: `${sizeInPx * 0.35}px`
+                          }}
+                        >
+                          {phil.name.charAt(0)}
+                        </span>
+                      </div>
                     </div>
                   </div>
 
-                  {/* 未悬停时显示名字 */}
-                  {!isHovered && (
-                    <div className="absolute top-full left-1/2 -translate-x-1/2 mt-6 text-center whitespace-nowrap animate-fade-in">
-                      <div className="text-xl font-bold mb-1 text-white">
-                        {phil.name}
-                      </div>
-                      <div className="text-xs text-gray-400 tracking-wider">
-                        {phil.fullName}
-                      </div>
-                    </div>
-                  )}
-
-                  {/* 悬停信息面板 */}
-                  {isHovered && (
+                  {/* 名字 */}
+                  <div className="absolute top-full left-1/2 -translate-x-1/2 mt-6 text-center whitespace-nowrap animate-fade-in">
                     <div 
-                      className="absolute top-full left-1/2 -translate-x-1/2 mt-12 w-[400px] bg-black/90 border-2 border-white p-8 shadow-2xl animate-slide-up backdrop-blur-sm"
+                      className="font-bold mb-1 text-white"
+                      style={{
+                        fontSize: `${sizeInPx * 0.12}px`
+                      }}
                     >
-                      {/* 顶部装饰 */}
-                      <div className="flex items-center gap-2 mb-6">
-                        <div className="w-2 h-2 bg-white"></div>
-                        <div className="flex-1 h-px bg-white"></div>
-                        <div className="w-2 h-2 bg-white"></div>
-                      </div>
-
-                      {/* 名字 */}
-                      <h3 className="text-4xl font-bold mb-2 text-white">
-                        {phil.name}
-                      </h3>
-                      <p className="text-lg text-gray-300 mb-1 tracking-wide">{phil.fullName}</p>
-                      <p className="text-sm text-gray-500 mb-6 font-mono">{phil.years}</p>
-                      
-                      {/* 警告 */}
-                      <div className="inline-block px-5 py-2 border-2 border-white mb-6 font-bold text-sm bg-white text-black">
-                        ⚠️ 毒舌预警: {phil.warning}
-                      </div>
-
-                      {/* 分隔线 */}
-                      <div className="h-px bg-white mb-6"></div>
-
-                      {/* 描述 */}
-                      <p className="text-gray-300 mb-6 leading-relaxed">
-                        {phil.description}
-                      </p>
-
-                      {/* 名言 */}
-                      <blockquote className="border-l-4 border-white pl-4 py-3 mb-8 italic text-gray-400 text-sm bg-white/5">
-                        {phil.quote}
-                      </blockquote>
-
-                      {/* 按钮 */}
-                      <button 
-                        className="w-full bg-white text-black py-4 px-8 font-bold text-lg hover:bg-gray-200 transition-all duration-300"
-                      >
-                        准备被怼 →
-                      </button>
-
-                      {/* 底部装饰 */}
-                      <div className="flex items-center gap-2 mt-6">
-                        <div className="w-2 h-2 bg-white"></div>
-                        <div className="flex-1 h-px bg-white"></div>
-                        <div className="w-2 h-2 bg-white"></div>
-                      </div>
+                      {phil.name}
                     </div>
-                  )}
+                    <div 
+                      className="text-gray-400 tracking-wider"
+                      style={{
+                        fontSize: `${sizeInPx * 0.08}px`
+                      }}
+                    >
+                      {phil.fullName}
+                    </div>
+                  </div>
                 </div>
               </div>
             );
@@ -382,139 +307,45 @@ export default function SelectPhilosopher() {
       </div>
 
       <style>{`
-        /* 星星闪烁动画 */
-        @keyframes twinkle-far {
-          0%, 100% { opacity: 0.3; }
-          50% { opacity: 0.8; }
+        /* 流动曲线动画 */
+        @keyframes flow-drift {
+          0%, 100% { transform: translate(0, 0); }
+          50% { transform: translate(2%, -2%); }
         }
         
-        @keyframes twinkle-mid {
-          0%, 100% { opacity: 0.4; }
-          50% { opacity: 1; }
-        }
-        
-        @keyframes twinkle-near {
-          0%, 100% { opacity: 0.5; }
-          50% { opacity: 1; }
-        }
-        
-        .animate-twinkle-far {
-          animation: twinkle-far 4s ease-in-out infinite;
-        }
-        
-        .animate-twinkle-mid {
-          animation: twinkle-mid 3s ease-in-out infinite;
-        }
-        
-        .animate-twinkle-near {
-          animation: twinkle-near 2s ease-in-out infinite;
+        .animate-flow-drift {
+          animation: flow-drift 20s ease-in-out infinite;
         }
 
-        /* 流星动画 */
-        @keyframes meteor-move {
-          0% { transform: translateX(0) translateY(0); opacity: 1; }
-          100% { transform: translateX(300px) translateY(300px); opacity: 0; }
+        /* 星球浮动 */
+        @keyframes planet-float {
+          0%, 100% { transform: translateY(0); }
+          50% { transform: translateY(-10px); }
         }
         
-        @keyframes meteor-tail {
-          0% { opacity: 0.9; }
-          100% { opacity: 0; }
+        .animate-planet-float {
+          animation: planet-float 6s ease-in-out infinite;
         }
 
-        /* 星云漂移 */
-        @keyframes nebula-1 {
-          0%, 100% { transform: translate(0, 0); }
-          50% { transform: translate(30px, -20px); }
-        }
-        
-        @keyframes nebula-2 {
-          0%, 100% { transform: translate(0, 0); }
-          50% { transform: translate(-25px, 15px); }
-        }
-        
-        @keyframes nebula-3 {
-          0%, 100% { transform: translate(0, 0); }
-          50% { transform: translate(20px, 25px); }
-        }
-        
-        .animate-nebula-1 {
-          animation: nebula-1 60s ease-in-out infinite;
-        }
-        
-        .animate-nebula-2 {
-          animation: nebula-2 70s ease-in-out infinite;
-        }
-        
-        .animate-nebula-3 {
-          animation: nebula-3 80s ease-in-out infinite;
-        }
-
-        /* 星球动画 */
-        @keyframes planet-breathe {
-          0%, 100% { transform: scale(0.98); }
-          50% { transform: scale(1.02); }
-        }
-        
+        /* 星球进入 */
         @keyframes planet-enter {
-          0% { transform: scale(0); opacity: 0; }
-          60% { transform: scale(1.1); }
-          100% { transform: scale(1); opacity: 1; }
-        }
-        
-        .animate-planet-breathe {
-          animation: planet-breathe 4s ease-in-out infinite;
+          0% { transform: translate(-50%, -50%) scale(0); opacity: 0; }
+          60% { transform: translate(-50%, -50%) scale(1.1); }
+          100% { transform: translate(-50%, -50%) scale(1); opacity: 1; }
         }
         
         .animate-planet-enter {
-          animation: planet-enter 0.8s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+          animation: planet-enter 1s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
         }
 
         /* 光圈旋转 */
-        @keyframes ring-rotate-slow {
+        @keyframes ring-rotate {
           0% { transform: rotateX(75deg) rotateZ(0deg); }
           100% { transform: rotateX(75deg) rotateZ(360deg); }
         }
         
-        @keyframes ring-rotate-slow-reverse {
-          0% { transform: rotateX(75deg) rotateZ(0deg); }
-          100% { transform: rotateX(75deg) rotateZ(-360deg); }
-        }
-        
-        @keyframes ring-rotate-fast {
-          0% { transform: rotateX(75deg) rotateZ(0deg); }
-          100% { transform: rotateX(75deg) rotateZ(360deg); }
-        }
-        
-        @keyframes ring-rotate-fast-reverse {
-          0% { transform: rotateX(75deg) rotateZ(0deg); }
-          100% { transform: rotateX(75deg) rotateZ(-360deg); }
-        }
-        
-        .animate-ring-rotate-slow {
-          animation: ring-rotate-slow 40s linear infinite;
-        }
-        
-        .animate-ring-rotate-slow-reverse {
-          animation: ring-rotate-slow-reverse 35s linear infinite;
-        }
-        
-        .animate-ring-rotate-fast {
-          animation: ring-rotate-fast 20s linear infinite;
-        }
-        
-        .animate-ring-rotate-fast-reverse {
-          animation: ring-rotate-fast-reverse 15s linear infinite;
-        }
-
-        /* 光晕扩散 */
-        @keyframes glow-expand {
-          0% { transform: translate(-50%, -50%) scale(0.8); opacity: 0; }
-          50% { opacity: 0.3; }
-          100% { transform: translate(-50%, -50%) scale(1.2); opacity: 0; }
-        }
-        
-        .animate-glow-expand {
-          animation: glow-expand 2s ease-out infinite;
+        .animate-ring-rotate {
+          animation: ring-rotate 40s linear infinite;
         }
 
         /* 通用动画 */
@@ -528,21 +359,13 @@ export default function SelectPhilosopher() {
           to { opacity: 1; }
         }
         
-        @keyframes slide-up {
-          from { opacity: 0; transform: translate(-50%, 30px); }
-          to { opacity: 1; transform: translate(-50%, 0); }
-        }
-        
         .animate-fade-in-up {
           animation: fade-in-up 0.8s ease-out forwards;
         }
         
         .animate-fade-in {
-          animation: fade-in 0.4s ease-out forwards;
-        }
-        
-        .animate-slide-up {
-          animation: slide-up 0.5s ease-out forwards;
+          animation: fade-in 0.6s ease-out forwards 0.5s;
+          opacity: 0;
         }
       `}</style>
     </div>
