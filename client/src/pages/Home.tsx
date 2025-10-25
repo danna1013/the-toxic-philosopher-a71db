@@ -1,30 +1,21 @@
-import { useEffect, useState } from "react";
+import { useState, useEffect } from "react";
 import { useLocation } from "wouter";
-import ParticleExplosion from "../components/ParticleExplosion";
 
 export default function Home() {
   const [isExploding, setIsExploding] = useState(false);
   const [, setLocation] = useLocation();
   const [isLoaded, setIsLoaded] = useState(false);
-  const [clickPos, setClickPos] = useState({ x: 0, y: 0 });
 
   useEffect(() => {
     // 页面加载动画
     setTimeout(() => setIsLoaded(true), 100);
   }, []);
 
-  const handleLogoClick = (e: React.MouseEvent) => {
-    // 记录点击位置
-    setClickPos({ x: e.clientX, y: e.clientY });
+  const handleLogoClick = () => {
     setIsExploding(true);
-    // 1.5秒后跳转
     setTimeout(() => {
       setLocation("/select");
     }, 1500);
-  };
-
-  const handleExplosionComplete = () => {
-    // 动画完成后的回调
   };
 
   return (
@@ -254,14 +245,6 @@ export default function Home() {
           Made by CSIG 云产品一部 Elisedai · Powered by GPT-4o
         </p>
       </div>
-
-      {/* 粒子爆炸动画 */}
-      <ParticleExplosion 
-        isActive={isExploding} 
-        onComplete={handleExplosionComplete}
-        clickX={clickPos.x}
-        clickY={clickPos.y}
-      />
 
       <style>{`
         @keyframes explode {
