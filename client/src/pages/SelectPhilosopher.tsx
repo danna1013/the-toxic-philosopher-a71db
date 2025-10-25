@@ -10,8 +10,8 @@ const philosophers = [
     toxic: '你真的懂吗?',
     intro: '用反问拆穿你的无知',
     position: { top: '8%' },
-    size: 140,
-    image: '/planet-1-socrates.png'
+    size: 160,
+    image: '/web-socrates.png'
   },
   {
     id: 'nietzsche',
@@ -20,8 +20,8 @@ const philosophers = [
     toxic: '别这么平庸',
     intro: '用直言击碎你的幻想',
     position: { top: '25%' },
-    size: 180,
-    image: '/planet-2-nietzsche.png'
+    size: 200,
+    image: '/web-nietzsche.png'
   },
   {
     id: 'wittgenstein',
@@ -30,8 +30,8 @@ const philosophers = [
     toxic: '你的逻辑有问题',
     intro: '用逻辑揭露你的混乱',
     position: { top: '45%' },
-    size: 200,
-    image: '/planet-3-wittgenstein.png'
+    size: 220,
+    image: '/web-wittgenstein.png'
   },
   {
     id: 'kant',
@@ -40,8 +40,8 @@ const philosophers = [
     toxic: '你配谈道德吗?',
     intro: '用理性审判你的行为',
     position: { top: '65%' },
-    size: 170,
-    image: '/planet-4-kant.png'
+    size: 190,
+    image: '/web-kant.png'
   },
   {
     id: 'freud',
@@ -50,8 +50,8 @@ const philosophers = [
     toxic: '你在压抑什么?',
     intro: '用潜意识揭开你的伪装',
     position: { top: '83%' },
-    size: 140,
-    image: '/planet-5-freud.png'
+    size: 160,
+    image: '/web-freud.png'
   }
 ];
 
@@ -177,8 +177,8 @@ export default function SelectPhilosopher() {
             alt={philosopher.name}
             className="w-full h-full object-contain transition-all duration-500"
             style={{
-              transform: isHovered ? 'scale(1.2)' : 'scale(1)',
-              filter: isHovered ? 'brightness(1.15) drop-shadow(0 0 30px rgba(255,255,255,0.4))' : 'brightness(1)',
+              transform: isHovered ? 'scale(1.15)' : 'scale(1)',
+              filter: isHovered ? 'brightness(1.1) drop-shadow(0 0 25px rgba(255,255,255,0.3))' : 'brightness(1)',
             }}
           />
 
