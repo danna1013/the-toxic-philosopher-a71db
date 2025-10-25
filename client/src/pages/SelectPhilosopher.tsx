@@ -10,6 +10,7 @@ interface Philosopher {
   image: string;
   size: number; // 星球大小(px)
   top: number; // 距离容器顶部的距离(%)
+  offsetX: number; // 水平偏移量(px),用于对齐视觉中心
 }
 
 const philosophers: Philosopher[] = [
@@ -22,6 +23,7 @@ const philosophers: Philosopher[] = [
     image: '/web-socrates.png?v=2',
     size: 120,
     top: 8,
+    offsetX: 0,
   },
   {
     id: 'nietzsche',
@@ -32,6 +34,7 @@ const philosophers: Philosopher[] = [
     image: '/web-nietzsche.png?v=2',
     size: 240,
     top: 22,
+    offsetX: 0,
   },
   {
     id: 'wittgenstein',
@@ -42,6 +45,7 @@ const philosophers: Philosopher[] = [
     image: '/web-wittgenstein.png?v=4',
     size: 300,
     top: 42,
+    offsetX: 30,
   },
   {
     id: 'kant',
@@ -52,6 +56,7 @@ const philosophers: Philosopher[] = [
     image: '/web-kant.png?v=4',
     size: 200,
     top: 68,
+    offsetX: 0,
   },
   {
     id: 'freud',
@@ -62,6 +67,7 @@ const philosophers: Philosopher[] = [
     image: '/web-freud.png?v=2',
     size: 160,
     top: 85,
+    offsetX: 0,
   },
 ];
 
@@ -119,13 +125,14 @@ export default function SelectPhilosopher() {
             className="absolute left-1/2 transform -translate-x-1/2 transition-all duration-500 ease-out cursor-pointer"
             style={{
               top: `${phil.top}%`,
+              left: `calc(50% + ${phil.offsetX}px)`,
               width: `${phil.size}px`,
               height: `${phil.size}px`,
               opacity: hoveredId && hoveredId !== phil.id ? 0.3 : 1,
               filter: hoveredId && hoveredId !== phil.id ? 'blur(3px)' : 'none',
               transform: hoveredId === phil.id 
-                ? 'translateX(-50%) scale(1.15)' 
-                : 'translateX(-50%) scale(1)',
+                ? `translateX(calc(-50% - ${phil.offsetX}px)) scale(1.15)` 
+                : `translateX(calc(-50% - ${phil.offsetX}px)) scale(1)`,
               zIndex: hoveredId === phil.id ? 20 : 10,
             }}
             onMouseEnter={() => setHoveredId(phil.id)}
