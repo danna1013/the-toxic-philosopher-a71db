@@ -212,46 +212,136 @@ export default function SelectPhilosopher() {
                       animationDelay: `${index * 0.3}s`
                     }}
                   >
-                    {/* 椭圆光圈 */}
+                    {/* 多层曲线光圈 - 顶级优化 */}
                     <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2">
-                      <div 
-                        className="border border-white/60 rounded-full animate-ring-rotate"
-                        style={{
-                          width: `${sizeInPx * 1.8}px`,
-                          height: `${sizeInPx * 0.6}px`,
-                          transformStyle: 'preserve-3d',
-                          transform: 'rotateX(75deg)',
-                          animationDelay: `${index * 0.2}s`
-                        }}
-                      />
+                      {/* 生成多层密集光圈 */}
+                      {Array.from({ length: 12 }, (_, ringIndex) => {
+                        const scale = 1.5 + ringIndex * 0.12;
+                        const opacity = 0.7 - ringIndex * 0.05;
+                        const rotationSpeed = 35 + ringIndex * 3;
+                        
+                        return (
+                          <div
+                            key={ringIndex}
+                            className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 animate-ring-rotate"
+                            style={{
+                              width: `${sizeInPx * scale}px`,
+                              height: `${sizeInPx * scale * 0.32}px`,
+                              transformStyle: 'preserve-3d',
+                              transform: 'rotateX(75deg)',
+                              animationDelay: `${index * 0.15 + ringIndex * 0.08}s`,
+                              animationDuration: `${rotationSpeed}s`
+                            }}
+                          >
+                            {/* 曲线光圈 - 添加波浪效果 */}
+                            <svg
+                              className="absolute inset-0 w-full h-full"
+                              viewBox="0 0 200 64"
+                              preserveAspectRatio="none"
+                            >
+                              {/* 主光圈 */}
+                              <ellipse
+                                cx="100"
+                                cy="32"
+                                rx="97"
+                                ry="30"
+                                fill="none"
+                                stroke="white"
+                                strokeWidth={0.4 + ringIndex * 0.05}
+                                opacity={opacity}
+                                style={{
+                                  filter: `blur(${ringIndex * 0.1}px)`
+                                }}
+                              />
+                              {/* 内层光晕 */}
+                              {ringIndex < 6 && (
+                                <ellipse
+                                  cx="100"
+                                  cy="32"
+                                  rx="97"
+                                  ry="30"
+                                  fill="none"
+                                  stroke="white"
+                                  strokeWidth="1.5"
+                                  opacity={opacity * 0.3}
+                                  style={{
+                                    filter: `blur(${2 + ringIndex * 0.5}px)`
+                                  }}
+                                />
+                              )}
+                            </svg>
+                          </div>
+                        );
+                      })}
                     </div>
 
-                    {/* 星球核心(带同心圆纹理) */}
+                    {/* 星球核心(流动曲线纹理) */}
                     <div 
                       className="relative w-full h-full rounded-full overflow-hidden"
                       style={{
-                        background: 'linear-gradient(135deg, #ffffff 0%, #e0e0e0 50%, #c0c0c0 100%)',
+                        background: 'radial-gradient(circle at 30% 30%, #ffffff 0%, #f0f0f0 20%, #d0d0d0 40%, #b0b0b0 60%, #909090 80%, #707070 100%)',
                         boxShadow: `
-                          0 0 30px rgba(255,255,255,0.3),
-                          inset -15px -15px 40px rgba(0,0,0,0.2),
-                          inset 15px 15px 40px rgba(255,255,255,0.3)
+                          0 0 40px rgba(255,255,255,0.4),
+                          inset -20px -20px 50px rgba(0,0,0,0.3),
+                          inset 20px 20px 50px rgba(255,255,255,0.2)
                         `
                       }}
                     >
-                      {/* 同心圆纹理 */}
-                      <svg className="absolute inset-0 w-full h-full" viewBox="0 0 100 100">
-                        {Array.from({ length: 40 }, (_, i) => {
-                          const radius = (i + 1) * 2.5;
+                      {/* 流动曲线纹理 - 顶级优化 */}
+                      <svg className="absolute inset-0 w-full h-full" viewBox="0 0 100 100" preserveAspectRatio="none">
+                        <defs>
+                          {/* 定义多个渐变层 */}
+                          <radialGradient id={`radial-grad-${phil.id}`}>
+                            <stop offset="0%" style={{ stopColor: '#000000', stopOpacity: 0.05 }} />
+                            <stop offset="30%" style={{ stopColor: '#000000', stopOpacity: 0.2 }} />
+                            <stop offset="60%" style={{ stopColor: '#000000', stopOpacity: 0.4 }} />
+                            <stop offset="100%" style={{ stopColor: '#000000', stopOpacity: 0.6 }} />
+                          </radialGradient>
+                        </defs>
+                        
+                        {/* 生成高密度不规则曲线 */}
+                        {Array.from({ length: 150 }, (_, i) => {
+                          const y = (i / 150) * 100;
+                          
+                          // 更复杂的波浪算法
+                          const baseAmplitude = 2 + Math.sin(i * 0.15) * 1.5;
+                          const turbulence = Math.sin(i * 0.5) * Math.cos(i * 0.3) * 2;
+                          const amplitude = baseAmplitude + turbulence;
+                          
+                          const frequency1 = 0.1 + (i % 7) * 0.015;
+                          const frequency2 = 0.05 + (i % 5) * 0.01;
+                          const phase1 = i * 0.08;
+                          const phase2 = i * 0.12;
+                          
+                          // 生成高度不规则的波浪路径
+                          let path = `M 0 ${y}`;
+                          for (let x = 0; x <= 100; x += 1) {
+                            // 叠加多个波浪创造不规则性
+                            const wave1 = Math.sin(x * frequency1 + phase1) * amplitude;
+                            const wave2 = Math.sin(x * frequency2 + phase2) * (amplitude * 0.5);
+                            const noise = (Math.random() - 0.5) * 0.3; // 添加微小噪声
+                            const totalWave = wave1 + wave2 + noise;
+                            path += ` L ${x} ${y + totalWave}`;
+                          }
+                          
+                          // 根据位置调整透明度和粗细，创造强烈对比
+                          const distanceFromCenter = Math.abs(50 - y);
+                          const baseOpacity = 0.15 + distanceFromCenter / 100;
+                          const opacityVariation = (i % 5) * 0.08;
+                          const opacity = Math.min(baseOpacity + opacityVariation, 0.7);
+                          
+                          const baseStrokeWidth = 0.12;
+                          const strokeVariation = (i % 6) * 0.04;
+                          const strokeWidth = baseStrokeWidth + strokeVariation;
+                          
                           return (
-                            <circle
+                            <path
                               key={i}
-                              cx="50"
-                              cy="50"
-                              r={radius}
+                              d={path}
                               fill="none"
-                              stroke="black"
-                              strokeWidth="0.15"
-                              opacity={0.15 + (i % 3) * 0.05}
+                              stroke={`url(#grad-${phil.id})`}
+                              strokeWidth={strokeWidth}
+                              opacity={opacity}
                             />
                           );
                         })}
@@ -260,9 +350,10 @@ export default function SelectPhilosopher() {
                       {/* 首字 */}
                       <div className="absolute inset-0 flex items-center justify-center">
                         <span 
-                          className="font-bold text-black"
+                          className="font-bold text-black drop-shadow-lg"
                           style={{
-                            fontSize: `${sizeInPx * 0.35}px`
+                            fontSize: `${sizeInPx * 0.35}px`,
+                            textShadow: '0 2px 10px rgba(255,255,255,0.5)'
                           }}
                         >
                           {phil.name.charAt(0)}
