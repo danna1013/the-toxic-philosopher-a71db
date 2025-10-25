@@ -172,9 +172,9 @@ export default function SelectPhilosopher() {
 
       {/* 导航栏 */}
       <nav className="relative z-50 flex items-center justify-between px-8 py-6">
-        <div className="flex items-center gap-2">
-          <h1 className="text-xl font-bold tracking-wider">毒舌哲学家</h1>
-          <p className="text-xs text-gray-400 tracking-widest">THE TOXIC PHILOSOPHER</p>
+        <div className="flex flex-col gap-0.5">
+          <h1 className="text-lg font-bold tracking-wide">毒舌哲学家</h1>
+          <p className="text-[10px] font-medium tracking-[0.2em] text-gray-400">THE TOXIC PHILOSOPHER</p>
         </div>
         <div className="flex items-center gap-8 text-sm">
           <a href="/" className="hover:text-gray-300 transition-colors">首页</a>
@@ -189,7 +189,7 @@ export default function SelectPhilosopher() {
         <h1 className="text-5xl font-bold mb-4 tracking-wider animate-fadeInStep1">
           宇宙不在乎你的困惑
         </h1>
-        <p className="text-gray-400 text-2xl md:text-3xl tracking-wider font-light animate-fadeInStep2">选一个，或者JUST GO</p>
+        <p className="text-gray-400 text-2xl md:text-3xl tracking-wider font-light animate-fadeInStep2">选一个，或者OUT</p>
       </div>
 
       {/* 竖直发光连接线 */}
