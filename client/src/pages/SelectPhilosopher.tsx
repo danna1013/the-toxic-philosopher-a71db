@@ -133,30 +133,38 @@ export default function SelectPhilosopher() {
         })}
         
         {/* 流星 - 带渐变尾巴 */}
-        {[...Array(3)].map((_, i) => (
+        {[
+          { top: 10, left: 20, delay: 0 },
+          { top: 25, left: 60, delay: 2 },
+          { top: 15, left: 80, delay: 4 },
+        ].map((meteor, i) => (
           <div
             key={`meteor-${i}`}
             className="absolute animate-meteor"
             style={{
-              top: Math.random() * 30 + '%',
-              left: Math.random() * 100 + '%',
-              animationDelay: i * 2 + 's',
+              top: `${meteor.top}%`,
+              left: `${meteor.left}%`,
+              animationDelay: `${meteor.delay}s`,
             }}
           >
-            {/* 流星头部 */}
-            <div className="w-2 h-2 bg-white rounded-full" style={{
-              boxShadow: '0 0 8px 3px rgba(255,255,255,0.9)',
-            }} />
-            {/* 流星尾巴 - 多层渐变 */}
-            <div className="absolute top-0 left-0 w-[200px] h-[2px]" style={{
-              background: 'linear-gradient(to right, rgba(255,255,255,0.9) 0%, rgba(255,255,255,0.7) 20%, rgba(255,255,255,0.4) 50%, rgba(255,255,255,0.1) 80%, transparent 100%)',
-              filter: 'blur(1px)',
-              transformOrigin: 'left center',
-            }} />
-            <div className="absolute top-0 left-0 w-[150px] h-[1px]" style={{
-              background: 'linear-gradient(to right, rgba(255,255,255,1) 0%, rgba(255,255,255,0.8) 30%, rgba(255,255,255,0.3) 70%, transparent 100%)',
-              transformOrigin: 'left center',
-            }} />
+            <div className="relative">
+              {/* 流星头部 */}
+              <div className="w-2 h-2 bg-white rounded-full relative z-10" style={{
+                boxShadow: '0 0 8px 3px rgba(255,255,255,0.9)',
+              }} />
+              {/* 流星尾巴 - 多层渐变,从头部正中心向后延伸 */}
+              <div className="absolute top-1/2 left-1/2 w-[200px] h-[2px]" style={{
+                background: 'linear-gradient(to left, rgba(255,255,255,0.9) 0%, rgba(255,255,255,0.7) 20%, rgba(255,255,255,0.4) 50%, rgba(255,255,255,0.1) 80%, transparent 100%)',
+                filter: 'blur(1px)',
+                transform: 'translate(-50%, -50%)',
+                transformOrigin: 'right center',
+              }} />
+              <div className="absolute top-1/2 left-1/2 w-[150px] h-[1px]" style={{
+                background: 'linear-gradient(to left, rgba(255,255,255,1) 0%, rgba(255,255,255,0.8) 30%, rgba(255,255,255,0.3) 70%, transparent 100%)',
+                transform: 'translate(-50%, -50%)',
+                transformOrigin: 'right center',
+              }} />
+            </div>
           </div>
         ))}
       </div>
@@ -267,10 +275,10 @@ export default function SelectPhilosopher() {
             transform: translate(0, 0) rotate(45deg);
             opacity: 0;
           }
-          10% {
+          5% {
             opacity: 1;
           }
-          90% {
+          95% {
             opacity: 1;
           }
           100% {
