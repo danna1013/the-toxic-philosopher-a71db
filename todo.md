@@ -549,8 +549,18 @@
 
 
 ## 修改构建脚本以支持 Vercel 静态部署
-- [ ] 将 build 脚本拆分为 build:client 和 build:server
-- [ ] Vercel 只使用 build:client（纯静态构建）
-- [ ] 更新 vercel.json 指定正确的构建命令
-- [ ] 推送更新到 GitHub
+- [x] 将 build 脚本改为纯静态构建（vite build）
+- [x] 将原 build 脚本重命名为 build:full（包含服务器构建）
+- [x] 更新 vercel.json 明确指定构建命令和输出目录
+- [x] Vercel 现在只构建静态文件，不包含 Express 服务器
+- [x] 推送更新到 GitHub
+
+
+
+
+## 修复页面尺寸过大问题
+- [ ] 检查所有页面的宽高设置
+- [ ] 将固定像素值改为响应式单位（vw/vh/%）
+- [ ] 确保所有元素自适应屏幕尺寸
+- [ ] 测试并推送到 GitHub
 
