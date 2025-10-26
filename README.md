@@ -46,7 +46,17 @@
 - 支持对话历史上下文
 - 个性化哲学家回复风格
 
-## 快速开始
+## 🚀 一键部署
+
+点击下面的按钮，2分钟完成部署：
+
+[![Deploy to Netlify](https://www.netlify.com/img/deploy/button.svg)](https://app.netlify.com/start/deploy?repository=https://github.com/danna1013/the-toxic-philosopher)
+
+或查看 [Netlify 部署指南](./NETLIFY_DEPLOYMENT.md) 和 [Cloudflare Pages 部署指南](./CLOUDFLARE_DEPLOYMENT.md)
+
+---
+
+## 💻 本地开发
 
 ### 环境要求
 - Node.js >= 18
