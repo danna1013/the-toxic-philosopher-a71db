@@ -1,421 +1,360 @@
-# 部署文档 - 毒舌哲学家
+# 部署指南
 
-本文档提供完整的部署和复现指南,确保您可以在任何环境中完美运行本项目。
+本文档详细说明如何部署"毒舌哲学家"项目。
 
-## 📋 目录
+## 前置要求
 
-- [环境要求](#环境要求)
-- [本地开发](#本地开发)
-- [环境变量配置](#环境变量配置)
-- [生产部署](#生产部署)
-- [GitHub部署](#github部署)
-- [故障排查](#故障排查)
+- Node.js >= 18.0.0
+- pnpm >= 10.4.1
+- Git
 
-## 🔧 环境要求
+## 本地开发部署
 
-### 必需软件
-- **Node.js**: >= 18.0.0 (推荐使用 18.x 或 20.x LTS版本)
-- **包管理器**: pnpm (推荐) / npm / yarn
-- **Git**: >= 2.0.0
+### 1. 克隆仓库
 
-### 推荐配置
-- **操作系统**: macOS / Linux / Windows 10+
-- **内存**: >= 4GB RAM
-- **磁盘空间**: >= 500MB
-
-### 安装Node.js
-
-#### macOS (使用Homebrew)
 ```bash
-brew install node@20
-```
-
-#### Ubuntu/Debian
-```bash
-curl -fsSL https://deb.nodesource.com/setup_20.x | sudo -E bash -
-sudo apt-get install -y nodejs
-```
-
-#### Windows
-从 [Node.js官网](https://nodejs.org/) 下载安装包
-
-### 安装pnpm (推荐)
-```bash
-npm install -g pnpm
-```
-
-## 🚀 本地开发
-
-### 1. 克隆项目
-```bash
-# 从GitHub克隆
-git clone https://github.com/YOUR_USERNAME/toxic-philosopher.git
-cd toxic-philosopher
+git clone https://github.com/danna1013/the-toxic-philosopher.git
+cd the-toxic-philosopher
 ```
 
 ### 2. 安装依赖
+
 ```bash
-# 使用pnpm (推荐)
 pnpm install
-
-# 或使用npm
-npm install
-
-# 或使用yarn
-yarn install
 ```
 
-### 3. 配置环境变量
-创建 `.env` 文件:
+### 3. 启动开发服务器
+
 ```bash
-cp .env.example .env
+pnpm dev
 ```
 
-编辑 `.env` 文件,填入您的API配置:
-```env
-# OpenAI API配置
-BUILT_IN_FORGE_API_URL=https://your-api-endpoint.com
-BUILT_IN_FORGE_API_KEY=your_api_key_here
+访问 http://localhost:3000
 
-# JWT密钥 (可选,用于用户认证)
-JWT_SECRET=your_jwt_secret_here
+## 生产环境部署
 
-# 应用配置
-VITE_APP_TITLE=毒舌哲学家
-VITE_APP_LOGO=/logo.png
+### 方法一：Vercel 部署（推荐）
+
+1. **Fork 仓库**
+   - 访问 https://github.com/danna1013/the-toxic-philosopher
+   - 点击右上角 "Fork" 按钮
+
+2. **导入到 Vercel**
+   - 访问 https://vercel.com
+   - 点击 "New Project"
+   - 选择刚才 Fork 的仓库
+   - 点击 "Import"
+
+3. **配置构建设置**
+   - Framework Preset: Vite
+   - Build Command: `pnpm build`
+   - Output Directory: `dist/public`
+   - Install Command: `pnpm install`
+
+4. **配置环境变量（可选）**
+   ```
+   VITE_AI_API_URL=your_api_url
+   VITE_AI_API_KEY=your_api_key
+   ```
+
+5. **部署**
+   - 点击 "Deploy"
+   - 等待构建完成
+   - 访问生成的 URL
+
+### 方法二：Netlify 部署
+
+1. **连接仓库**
+   - 访问 https://app.netlify.com
+   - 点击 "New site from Git"
+   - 选择 GitHub 并授权
+   - 选择仓库
+
+2. **配置构建设置**
+   - Build command: `pnpm build`
+   - Publish directory: `dist/public`
+   - Base directory: (留空)
+
+3. **部署**
+   - 点击 "Deploy site"
+   - 等待构建完成
+
+### 方法三：Docker 部署
+
+1. **创建 Dockerfile**
+
+```dockerfile
+FROM node:18-alpine AS builder
+
+WORKDIR /app
+
+# 安装 pnpm
+RUN npm install -g pnpm@10.4.1
+
+# 复制依赖文件
+COPY package.json pnpm-lock.yaml ./
+
+# 安装依赖
+RUN pnpm install --frozen-lockfile
+
+# 复制源代码
+COPY . .
+
+# 构建项目
+RUN pnpm build
+
+# 生产环境镜像
+FROM node:18-alpine
+
+WORKDIR /app
+
+RUN npm install -g pnpm@10.4.1
+
+COPY --from=builder /app/dist ./dist
+COPY --from=builder /app/package.json ./
+COPY --from=builder /app/pnpm-lock.yaml ./
+
+RUN pnpm install --prod --frozen-lockfile
+
+EXPOSE 3000
+
+CMD ["pnpm", "start"]
 ```
 
-### 4. 启动开发服务器
+2. **构建镜像**
+
 ```bash
-pnpm run dev
+docker build -t toxic-philosopher .
 ```
 
-访问 `http://localhost:3000` 查看效果
+3. **运行容器**
 
-### 5. 构建生产版本
 ```bash
-pnpm run build
+docker run -p 3000:3000 toxic-philosopher
 ```
 
-构建产物输出到 `dist/` 目录
+### 方法四：传统服务器部署
 
-## 🔐 环境变量配置
+1. **连接服务器**
 
-### 必需变量
-
-| 变量名 | 说明 | 示例 |
-|--------|------|------|
-| `BUILT_IN_FORGE_API_URL` | OpenAI API端点 | `https://api.openai.com/v1` |
-| `BUILT_IN_FORGE_API_KEY` | OpenAI API密钥 | `sk-...` |
-
-### 可选变量
-
-| 变量名 | 说明 | 默认值 |
-|--------|------|--------|
-| `JWT_SECRET` | JWT签名密钥 | 随机生成 |
-| `VITE_APP_TITLE` | 应用标题 | `毒舌哲学家` |
-| `VITE_APP_LOGO` | Logo路径 | `/logo.png` |
-
-### 获取OpenAI API密钥
-
-1. 访问 [OpenAI Platform](https://platform.openai.com/)
-2. 注册/登录账号
-3. 进入 API Keys 页面
-4. 创建新的API密钥
-5. 复制密钥到 `.env` 文件
-
-## 🌐 生产部署
-
-### Vercel部署 (推荐)
-
-#### 方式1: 通过GitHub自动部署
-1. 将代码推送到GitHub
-2. 访问 [Vercel](https://vercel.com/)
-3. 点击 "Import Project"
-4. 选择您的GitHub仓库
-5. 配置环境变量
-6. 点击 "Deploy"
-
-#### 方式2: 使用Vercel CLI
 ```bash
-# 安装Vercel CLI
-npm install -g vercel
-
-# 登录
-vercel login
-
-# 部署
-vercel
-
-# 部署到生产环境
-vercel --prod
+ssh user@your-server.com
 ```
 
-### Netlify部署
+2. **安装 Node.js 和 pnpm**
 
-#### 通过GitHub自动部署
-1. 访问 [Netlify](https://www.netlify.com/)
-2. 点击 "New site from Git"
-3. 选择GitHub仓库
-4. 配置构建设置:
-   - Build command: `pnpm run build`
-   - Publish directory: `dist`
-5. 添加环境变量
-6. 点击 "Deploy site"
-
-#### 使用Netlify CLI
 ```bash
-# 安装Netlify CLI
-npm install -g netlify-cli
+# 安装 Node.js 18
+curl -fsSL https://deb.nodesource.com/setup_18.x | sudo -E bash -
+sudo apt-get install -y nodejs
 
-# 登录
-netlify login
-
-# 部署
-netlify deploy
-
-# 部署到生产环境
-netlify deploy --prod
+# 安装 pnpm
+npm install -g pnpm@10.4.1
 ```
 
-### 自托管 (Nginx)
+3. **克隆仓库**
 
-#### 1. 构建项目
 ```bash
-pnpm run build
+git clone https://github.com/danna1013/the-toxic-philosopher.git
+cd the-toxic-philosopher
 ```
 
-#### 2. 上传到服务器
+4. **安装依赖并构建**
+
 ```bash
-# 使用scp
-scp -r dist/* user@your-server:/var/www/toxic-philosopher/
-
-# 或使用rsync
-rsync -avz dist/ user@your-server:/var/www/toxic-philosopher/
+pnpm install
+pnpm build
 ```
 
-#### 3. 配置Nginx
-创建 `/etc/nginx/sites-available/toxic-philosopher`:
+5. **使用 PM2 运行（推荐）**
+
+```bash
+# 安装 PM2
+npm install -g pm2
+
+# 启动应用
+pm2 start npm --name "toxic-philosopher" -- start
+
+# 设置开机自启
+pm2 startup
+pm2 save
+```
+
+6. **配置 Nginx 反向代理**
+
 ```nginx
 server {
     listen 80;
     server_name your-domain.com;
-    root /var/www/toxic-philosopher;
-    index index.html;
 
-    # 启用gzip压缩
-    gzip on;
-    gzip_vary on;
-    gzip_min_length 1024;
-    gzip_types text/plain text/css text/xml text/javascript application/javascript application/xml+rss application/json;
-
-    # SPA路由支持
     location / {
-        try_files $uri $uri/ /index.html;
-    }
-
-    # 静态资源缓存
-    location ~* \.(jpg|jpeg|png|gif|ico|css|js|webp)$ {
-        expires 1y;
-        add_header Cache-Control "public, immutable";
+        proxy_pass http://localhost:3000;
+        proxy_http_version 1.1;
+        proxy_set_header Upgrade $http_upgrade;
+        proxy_set_header Connection 'upgrade';
+        proxy_set_header Host $host;
+        proxy_cache_bypass $http_upgrade;
     }
 }
 ```
 
-#### 4. 启用站点
-```bash
-sudo ln -s /etc/nginx/sites-available/toxic-philosopher /etc/nginx/sites-enabled/
-sudo nginx -t
-sudo systemctl reload nginx
-```
+## 环境变量配置
 
-#### 5. 配置HTTPS (可选但推荐)
-```bash
-# 使用Certbot
-sudo apt-get install certbot python3-certbot-nginx
-sudo certbot --nginx -d your-domain.com
-```
+### 必需的环境变量
 
-## 📦 GitHub部署
+无必需的环境变量，项目可以开箱即用。
 
-### 1. 创建GitHub仓库
-```bash
-# 初始化Git (如果还没有)
-git init
+### 可选的环境变量
 
-# 添加远程仓库
-git remote add origin https://github.com/YOUR_USERNAME/toxic-philosopher.git
+如果需要集成自定义 AI 服务：
 
-# 添加所有文件
-git add .
-
-# 提交
-git commit -m "Initial commit: 毒舌哲学家完整版本"
-
-# 推送到GitHub
-git push -u origin master
-```
-
-### 2. 仓库结构建议
-确保包含以下文件:
-- `README.md` - 项目说明
-- `DEPLOYMENT.md` - 本部署文档
-- `.gitignore` - 忽略文件配置
-- `.env.example` - 环境变量示例
-- `package.json` - 依赖配置
-- `LICENSE` - 开源许可证
-
-### 3. .gitignore配置
-```gitignore
-# 依赖
-node_modules/
-.pnpm-store/
-
-# 构建产物
-dist/
-build/
-
-# 环境变量
-.env
-.env.local
-.env.production
-
-# 日志
-*.log
-npm-debug.log*
-pnpm-debug.log*
-
-# 编辑器
-.vscode/
-.idea/
-*.swp
-*.swo
-
-# 系统文件
-.DS_Store
-Thumbs.db
-
-# 临时文件
-*.tmp
-.cache/
-```
-
-### 4. 创建.env.example
 ```env
-# OpenAI API配置 (必需)
-BUILT_IN_FORGE_API_URL=https://api.openai.com/v1
-BUILT_IN_FORGE_API_KEY=your_api_key_here
-
-# JWT密钥 (可选)
-JWT_SECRET=your_jwt_secret_here
-
-# 应用配置 (可选)
-VITE_APP_TITLE=毒舌哲学家
-VITE_APP_LOGO=/logo.png
+VITE_AI_API_URL=https://your-api-url.com
+VITE_AI_API_KEY=your_api_key_here
 ```
 
-## 🐛 故障排查
+## 性能优化建议
 
-### 问题1: 依赖安装失败
+### 1. 启用 Gzip 压缩
+
+在 Nginx 配置中添加：
+
+```nginx
+gzip on;
+gzip_types text/plain text/css application/json application/javascript text/xml application/xml application/xml+rss text/javascript;
+```
+
+### 2. 配置 CDN
+
+将静态资源（图片、字体等）上传到 CDN：
+
+- 使用 Cloudflare CDN
+- 或使用 AWS CloudFront
+- 或使用阿里云 CDN
+
+### 3. 启用缓存
+
+在 Nginx 配置中添加：
+
+```nginx
+location ~* \.(jpg|jpeg|png|gif|ico|css|js|webp)$ {
+    expires 1y;
+    add_header Cache-Control "public, immutable";
+}
+```
+
+## 监控和日志
+
+### 使用 PM2 查看日志
+
 ```bash
-# 清除缓存
-pnpm store prune
-rm -rf node_modules
-rm pnpm-lock.yaml
+# 查看所有日志
+pm2 logs
 
-# 重新安装
+# 查看特定应用日志
+pm2 logs toxic-philosopher
+
+# 清空日志
+pm2 flush
+```
+
+### 使用 PM2 监控
+
+```bash
+# 查看应用状态
+pm2 status
+
+# 查看详细监控
+pm2 monit
+```
+
+## 故障排查
+
+### 构建失败
+
+1. 检查 Node.js 版本：`node -v`（应该 >= 18）
+2. 检查 pnpm 版本：`pnpm -v`（应该 >= 10.4）
+3. 清除缓存：`pnpm store prune && rm -rf node_modules && pnpm install`
+
+### 运行时错误
+
+1. 检查端口占用：`lsof -i :3000`
+2. 查看日志：`pm2 logs toxic-philosopher`
+3. 重启应用：`pm2 restart toxic-philosopher`
+
+### 图片加载失败
+
+1. 检查 `client/public/` 目录下图片文件是否存在
+2. 检查文件权限：`chmod 644 client/public/*.png`
+3. 检查 Nginx 配置是否正确代理静态文件
+
+## 更新部署
+
+### Vercel/Netlify
+
+推送到 GitHub 仓库后自动部署：
+
+```bash
+git pull origin master
+git push origin master
+```
+
+### 传统服务器
+
+```bash
+cd the-toxic-philosopher
+git pull origin master
 pnpm install
+pnpm build
+pm2 restart toxic-philosopher
 ```
 
-### 问题2: 构建失败
+## 回滚部署
+
+### Vercel
+
+在 Vercel Dashboard 中选择之前的部署版本并回滚。
+
+### 传统服务器
+
 ```bash
-# 检查Node.js版本
-node --version  # 应该 >= 18.0.0
-
-# 检查TypeScript错误
-pnpm run type-check
-
-# 清除构建缓存
-rm -rf dist
-pnpm run build
+git log  # 查看提交历史
+git checkout <commit-hash>
+pnpm install
+pnpm build
+pm2 restart toxic-philosopher
 ```
 
-### 问题3: API调用失败
-检查环境变量:
-```bash
-# 确认.env文件存在
-ls -la .env
+## 安全建议
 
-# 检查环境变量是否正确加载
-echo $BUILT_IN_FORGE_API_KEY
-```
+1. **使用 HTTPS**
+   - 使用 Let's Encrypt 免费证书
+   - 或使用 Cloudflare SSL
 
-### 问题4: 图片加载失败
-确保图片文件存在:
-```bash
-ls -lh client/public/*.webp
-```
+2. **配置防火墙**
+   ```bash
+   sudo ufw allow 80/tcp
+   sudo ufw allow 443/tcp
+   sudo ufw enable
+   ```
 
-### 问题5: 端口被占用
-```bash
-# 查找占用端口的进程
-lsof -i :3000
+3. **定期更新依赖**
+   ```bash
+   pnpm update
+   ```
 
-# 杀死进程
-kill -9 <PID>
+4. **环境变量保护**
+   - 不要将 `.env` 文件提交到 Git
+   - 使用环境变量管理工具
 
-# 或使用不同端口
-PORT=3001 pnpm run dev
-```
+## 支持
 
-## 📊 性能优化建议
-
-### 1. 图片优化
-- 使用WebP格式
-- 启用懒加载
-- 设置合适的图片尺寸
-
-### 2. 代码分割
-- 使用动态import
-- 按路由分割代码
-- 提取公共依赖
-
-### 3. CDN加速
-- 使用CDN托管静态资源
-- 启用HTTP/2
-- 配置合适的缓存策略
-
-### 4. 压缩优化
-- 启用Gzip/Brotli压缩
-- 压缩JavaScript和CSS
-- 优化SVG文件
-
-## 🔒 安全建议
-
-1. **保护API密钥**
-   - 不要提交`.env`文件到Git
-   - 使用环境变量管理敏感信息
-   - 定期轮换API密钥
-
-2. **HTTPS配置**
-   - 生产环境必须使用HTTPS
-   - 配置HSTS头
-   - 使用Let's Encrypt免费证书
-
-3. **依赖更新**
-   - 定期更新依赖包
-   - 使用`pnpm audit`检查漏洞
-   - 及时修复安全问题
-
-## 📞 支持与反馈
-
-如果您在部署过程中遇到问题:
-
-1. 查看本文档的故障排查部分
-2. 查看项目的GitHub Issues
-3. 提交新的Issue描述问题
+如有问题，请：
+1. 查看 [GitHub Issues](https://github.com/danna1013/the-toxic-philosopher/issues)
+2. 提交新的 Issue
+3. 查看项目 README.md
 
 ---
 
-**祝您部署顺利!** 🎉
+**祝部署顺利！**
 
