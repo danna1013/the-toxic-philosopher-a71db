@@ -580,7 +580,16 @@
 
 
 ## 进一步减小首页字体大小
-- [ ] 主标题再减小：text-6xl → text-5xl（60px → 48px）
-- [ ] 副标题再减小：text-4xl → text-3xl（36px → 30px）
+- [x] 主标题再减小：text-6xl → text-5xl（60px → 48px）
+- [x] 副标题再减小：text-4xl → text-3xl（36px → 30px）
+- [x] 测试并推送到 GitHub
+
+
+
+
+## 将字体大小改为自适应视口单位
+- [ ] 主标题使用 clamp() 和 vw 单位自适应
+- [ ] 副标题使用 clamp() 和 vw 单位自适应
+- [ ] 确保在不同屏幕尺寸下都显示合理
 - [ ] 测试并推送到 GitHub
 
