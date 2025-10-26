@@ -530,8 +530,17 @@
 
 
 ## 添加 Vercel 部署配置
-- [ ] 创建 vercel.json 配置文件
-- [ ] 配置构建输出目录
-- [ ] 配置路由重写规则
-- [ ] 推送到 GitHub 触发重新部署
+- [x] 创建 vercel.json 配置文件
+- [x] 配置构建输出目录：dist/public
+- [x] 配置路由重写规则（SPA 支持）
+- [x] 配置静态资源缓存策略
+- [x] 推送到 GitHub 触发重新部署
+
+
+
+
+## 修复 Vercel 部署问题
+- [ ] 重新生成 pnpm-lock.yaml 文件
+- [ ] 确保 lockfile 与 package.json 同步
+- [ ] 推送更新到 GitHub
 
