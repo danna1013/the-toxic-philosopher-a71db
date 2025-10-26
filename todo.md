@@ -540,7 +540,17 @@
 
 
 ## 修复 Vercel 部署问题
-- [ ] 重新生成 pnpm-lock.yaml 文件
-- [ ] 确保 lockfile 与 package.json 同步
+- [x] 重新生成 pnpm-lock.yaml 文件
+- [x] 确保 lockfile 与 package.json 同步
+- [x] 简化 vercel.json 配置
+- [x] 推送更新到 GitHub
+
+
+
+
+## 修改构建脚本以支持 Vercel 静态部署
+- [ ] 将 build 脚本拆分为 build:client 和 build:server
+- [ ] Vercel 只使用 build:client（纯静态构建）
+- [ ] 更新 vercel.json 指定正确的构建命令
 - [ ] 推送更新到 GitHub
 
