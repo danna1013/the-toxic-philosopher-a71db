@@ -75,6 +75,18 @@ export default function SelectPhilosopher() {
   const [, setLocation] = useLocation();
   const [hoveredId, setHoveredId] = useState<string | null>(null);
   const [imagesLoaded, setImagesLoaded] = useState(false);
+  const [explodingId, setExplodingId] = useState<string | null>(null);
+  const [isReturning, setIsReturning] = useState(false);
+  
+  // 检测是否从其他页面返回
+  useEffect(() => {
+    const hasVisited = sessionStorage.getItem('hasVisitedSelect');
+    if (hasVisited) {
+      setIsReturning(true);
+    } else {
+      sessionStorage.setItem('hasVisitedSelect', 'true');
+    }
+  }, []);
 
   // 预加载所有图片
   useEffect(() => {
@@ -96,13 +108,25 @@ export default function SelectPhilosopher() {
   }, []);
 
   const handleSelect = (id: string) => {
-    setLocation(`/chat/${id}`);
+    // 触发爆炸动画
+    setExplodingId(id);
+    
+    // 延迟跳转，让粒子爆炸和背景渐变动画播放完
+    setTimeout(() => {
+      setLocation(`/intro/${id}`);
+    }, 2500);
   };
 
   return (
-    <div className="min-h-screen bg-black text-white relative overflow-hidden">
+    <div className="min-h-screen text-white relative overflow-hidden" style={{
+      backgroundColor: explodingId ? '#FAFAFA' : '#000000',
+      transition: explodingId ? 'background-color 1.8s ease-in-out 0.5s' : 'none',
+    }}>
       {/* 星空背景 */}
-      <div className="absolute inset-0 overflow-hidden">
+      <div className="absolute inset-0 overflow-hidden" style={{
+        opacity: explodingId ? 0 : 1,
+        transition: explodingId ? 'opacity 1.2s ease-out 0.6s' : 'none',
+      }}>
         {/* 背景星星 */}
         {[...Array(200)].map((_, i) => {
           const size = Math.random();
@@ -183,7 +207,10 @@ export default function SelectPhilosopher() {
       </div>
 
       {/* 导航栏 */}
-      <nav className="relative z-50 flex items-center justify-between px-8 py-6">
+      <nav className="relative z-50 flex items-center justify-between px-8 py-6" style={{
+        opacity: explodingId ? 0 : 1,
+        transition: explodingId ? 'opacity 0.8s ease-out 0.5s' : 'none',
+      }}>
         <div className="flex flex-col gap-0.5">
           <h1 className="text-lg font-bold tracking-wide">毒舌哲学家</h1>
           <p className="text-[10px] font-medium tracking-[0.2em] text-gray-400">THE TOXIC PHILOSOPHER</p>
@@ -197,15 +224,21 @@ export default function SelectPhilosopher() {
       </nav>
 
       {/* 标题 - 分步动画 */}
-      <div className="relative z-10 text-center pt-12 pb-8">
-        <h1 className="text-5xl font-bold mb-4 tracking-wider animate-fadeInStep1">
+      <div className="relative z-10 text-center pt-12 pb-8" style={{
+        opacity: explodingId ? 0 : 1,
+        transition: explodingId ? 'opacity 0.8s ease-out 0.5s' : 'none',
+      }}>
+        <h1 className={`text-5xl font-bold mb-4 tracking-wider ${isReturning ? '' : 'animate-fadeInStep1'}`}>
           宇宙不在乎你的困惑
         </h1>
-        <p className="text-gray-400 text-2xl md:text-3xl tracking-wider font-light animate-fadeInStep2">选一个，或者OUT</p>
+        <p className={`text-gray-400 text-2xl md:text-3xl tracking-wider font-light ${isReturning ? '' : 'animate-fadeInStep2'}`}>选一个，或者OUT</p>
       </div>
 
       {/* 竖直发光连接线 */}
-      <div className="absolute left-1/2 top-0 bottom-0 w-px transform -translate-x-1/2 z-0">
+      <div className="absolute left-1/2 top-0 bottom-0 w-px transform -translate-x-1/2 z-0" style={{
+        opacity: explodingId ? 0 : 1,
+        transition: explodingId ? 'opacity 0.8s ease-out 0.5s' : 'none',
+      }}>
         <div
           className="w-full h-full"
           style={{
@@ -216,7 +249,10 @@ export default function SelectPhilosopher() {
       </div>
 
       {/* 星球容器 - 延迟显示 */}
-      <div className="relative h-[1200px] w-full animate-fadeInStep3">
+      <div className={`relative h-[1200px] w-full ${isReturning ? '' : 'animate-fadeInStep3'}`} style={{
+        opacity: explodingId ? 0 : 1,
+        transition: explodingId ? 'opacity 1s ease-out 0.6s' : 'none',
+      }}>
         {philosophers.map((phil) => (
           <div
             key={phil.id}
@@ -233,27 +269,6 @@ export default function SelectPhilosopher() {
             onMouseLeave={() => setHoveredId(null)}
             onClick={() => handleSelect(phil.id)}
           >
-            {/* 光晕层 - 默认脉动 */}
-            <div 
-              className="absolute inset-0 rounded-full animate-glow-pulse"
-              style={{
-                background: `radial-gradient(circle, ${phil.color}50 0%, ${phil.color}30 40%, ${phil.color}15 70%, transparent 100%)`,
-                filter: 'blur(15px)',
-                pointerEvents: 'none',
-              }}
-            />
-            
-            {/* 光晕层 - 悬停增强 */}
-            {hoveredId === phil.id && (
-              <div 
-                className="absolute inset-0 rounded-full animate-glow-strong"
-                style={{
-                  background: `radial-gradient(circle, ${phil.color}70 0%, ${phil.color}40 50%, ${phil.color}20 75%, transparent 100%)`,
-                  filter: 'blur(20px)',
-                  pointerEvents: 'none',
-                }}
-              />
-            )}
             
             {/* 星球图片 */}
             <img
@@ -263,10 +278,56 @@ export default function SelectPhilosopher() {
               loading="eager"
               style={{
                 filter: hoveredId === phil.id ? 'brightness(1.2) drop-shadow(0 0 30px currentColor)' : 'brightness(1) drop-shadow(0 0 10px rgba(255,255,255,0.3))',
-                opacity: imagesLoaded ? 1 : 0,
-                transition: 'filter 0.3s ease, opacity 0.5s ease',
+                opacity: explodingId === phil.id ? 0 : (imagesLoaded ? 1 : 0),
+                transform: explodingId === phil.id ? 'scale(2)' : 'scale(1)',
+                transition: explodingId === phil.id ? 'all 0.6s cubic-bezier(0.22, 1, 0.36, 1)' : 'filter 0.3s ease, opacity 0.5s ease',
               }}
             />
+            
+            {/* 黑白墨水扩散动画 */}
+            {explodingId === phil.id && (
+              <div className="absolute inset-0 pointer-events-none flex items-center justify-center">
+                {/* 中心黑白墨水扩散波纹 - 减弱光晕 */}
+                {[...Array(4)].map((_, i) => (
+                  <div
+                    key={`ink-${i}`}
+                    className="absolute rounded-full"
+                    style={{
+                      background: `radial-gradient(circle, rgba(255, 255, 255, ${0.3 - i * 0.05}) 0%, rgba(255, 255, 255, 0) 70%)`,
+                      animation: `inkSpreadBWReduced 1.5s cubic-bezier(0.22, 1, 0.36, 1) forwards`,
+                      animationDelay: `${i * 0.08}s`,
+                    }}
+                  />
+                ))}
+                
+                {/* 黑白粒子全屏爆炸 - 增强视觉效果 */}
+                {[...Array(80)].map((_, i) => {
+                  const angle = (i / 80) * Math.PI * 2;
+                  const distance = 1000 + Math.random() * 800; // 更远的全屏距离
+                  const size = 4 + Math.random() * 10; // 更大的粒子
+                  const isWhite = Math.random() > 0.4; // 60%白色，40%黑色
+                  return (
+                    <div
+                      key={`dot-${i}`}
+                      className="absolute rounded-full"
+                      style={{
+                        left: '50%',
+                        top: '50%',
+                        width: size + 'px',
+                        height: size + 'px',
+                        backgroundColor: isWhite ? '#FFFFFF' : '#000000',
+                        opacity: 0.9,
+                        boxShadow: isWhite ? '0 0 8px rgba(255,255,255,0.6)' : '0 0 6px rgba(0,0,0,0.4)',
+                        animation: `inkDotBW 2.2s ease-out forwards`,
+                        animationDelay: `${0.1 + i * 0.008}s`,
+                        '--dot-x': `${Math.cos(angle) * distance}px`,
+                        '--dot-y': `${Math.sin(angle) * distance}px`,
+                      } as React.CSSProperties}
+                    />
+                  );
+                })}
+              </div>
+            )}
 
             {/* 信息卡片 */}
             {hoveredId === phil.id && (
@@ -283,7 +344,10 @@ export default function SelectPhilosopher() {
       </div>
 
       {/* 底部信息 */}
-      <footer className="relative z-10 text-center pb-8 text-xs text-gray-500">
+      <footer className="relative z-10 text-center pb-8 text-xs text-gray-500" style={{
+        opacity: explodingId ? 0 : 1,
+        transition: explodingId ? 'opacity 0.8s ease-out 0.5s' : 'none',
+      }}>
         <p>Made by CSIG 云产品一部 Elisedai · Powered by GPT-4o</p>
       </footer>
 
@@ -326,6 +390,78 @@ export default function SelectPhilosopher() {
           /* 初始状态保持45度旋转 */
           transform: rotate(45deg);
           opacity: 0;
+        }
+        
+        /* 黑白墨水扩散动画 */
+        @keyframes inkSpreadBW {
+          0% {
+            width: 0;
+            height: 0;
+            opacity: 0;
+          }
+          30% {
+            width: 600px;
+            height: 600px;
+            opacity: 0.8;
+          }
+          100% {
+            width: 1000px;
+            height: 1000px;
+            opacity: 0;
+          }
+        }
+        
+        /* 黑白墨水全屏扩散动画 */
+        @keyframes inkSpreadBWFullscreen {
+          0% {
+            width: 0;
+            height: 0;
+            opacity: 0;
+          }
+          20% {
+            width: 1200px;
+            height: 1200px;
+            opacity: 0.9;
+          }
+          100% {
+            width: 3000px;
+            height: 3000px;
+            opacity: 0;
+          }
+        }
+        
+        /* 黑白墨水减弱扩散动画 */
+        @keyframes inkSpreadBWReduced {
+          0% {
+            width: 0;
+            height: 0;
+            opacity: 0;
+          }
+          25% {
+            width: 800px;
+            height: 800px;
+            opacity: 0.3;
+          }
+          100% {
+            width: 1500px;
+            height: 1500px;
+            opacity: 0;
+          }
+        }
+        
+        /* 黑白墨点飘散动画 */
+        @keyframes inkDotBW {
+          0% {
+            transform: translate(-50%, -50%) translate(0, 0);
+            opacity: 0;
+          }
+          30% {
+            opacity: 0.8;
+          }
+          100% {
+            transform: translate(-50%, -50%) translate(var(--dot-x), var(--dot-y));
+            opacity: 0;
+          }
         }
         
         /* 分步入场动画 */
